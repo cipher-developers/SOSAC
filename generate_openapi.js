@@ -23,7 +23,7 @@ const startGenerator = async () => {
 
     generate({
       input: response?.data,
-      output: "./api",
+      output: "./generated",
       httpClient: "axios",
     });
   } catch (error) {
