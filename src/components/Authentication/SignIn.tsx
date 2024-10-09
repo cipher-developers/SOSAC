@@ -3,11 +3,13 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { AuthenticationService } from "../../../generated/services/AuthenticationService";
 import { useNavigate } from "react-router-dom";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { GlobalContext } from "../../Context/Context";
-import { LoginDTO } from "../../../generated/models/LoginDTO";
+import Button from "../../UIElements/Button";
 
 const SignIn = () => {
+  const [loading, setLoading] = useState<boolean>(false);
+
   const { loginUser } = useContext(GlobalContext);
 
   const navigate = useNavigate();
@@ -16,9 +18,7 @@ const SignIn = () => {
     email: Yup.string()
       .email("Invalid email address")
       .required("Email is required"),
-    password: Yup.string()
-      .min(8, "Password must be at least 8 characters")
-      .required("Password is required"),
+    password: Yup.string().required("Password is required"),
   });
 
   const initialValues = {
@@ -26,8 +26,9 @@ const SignIn = () => {
     password: "",
   };
 
-  const handleSubmit = async (values: LoginDTO) => {
-    console.log("Form values:", values);
+  const handleSubmit = async (values: any, { setSubmitting }: any) => {
+    setLoading(true);
+    setSubmitting(true);
 
     try {
       const response = await AuthenticationService.authControllerLogin(values);
@@ -47,12 +48,14 @@ const SignIn = () => {
 
         loginUser(userData);
 
-        console.log("API response:", response);
 
         navigate("/dashboard");
       }
     } catch (error) {
       console.error("Error during signup:", error);
+    } finally {
+      setLoading(false);
+      setSubmitting(false);
     }
   };
 
@@ -70,7 +73,7 @@ const SignIn = () => {
               validationSchema={validationSchema}
               onSubmit={handleSubmit}
             >
-              {({ isSubmitting }) => (
+              {({ isSubmitting, handleSubmit }) => (
                 <Form className="space-y-4 md:space-y-6">
                   <div>
                     <label
@@ -114,13 +117,12 @@ const SignIn = () => {
                     />
                   </div>
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full text-white bg-[#333] hover:bg-primary-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
-                  >
-                    Sign In
-                  </button>
+                  {/* Submit button */}
+                  <Button
+                    loading={loading || isSubmitting}
+                    onClick={handleSubmit}
+                    value={<span className="ml-3">Sign In</span>}
+                  />
 
                   <p className="text-sm font-light text-gray-500">
                     Doesn't have an account?{" "}

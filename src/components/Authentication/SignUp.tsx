@@ -3,9 +3,12 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import { AuthenticationService } from "../../../generated/services/AuthenticationService";
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import Button from "../../UIElements/Button";
 
 const SignUp = () => {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState<boolean>(false);
 
   const validationSchema = Yup.object({
     email: Yup.string()
@@ -32,19 +35,19 @@ const SignUp = () => {
     terms: false,
   };
 
-  const handleSubmit = async (values: any) => {
+  const handleSubmit = async (values: any, { setSubmitting }: any) => {
+    setLoading(true);
+    setSubmitting(true);
     try {
-      console.log("Form submitted", values);
-
       const response = await AuthenticationService.authControllerSignup(values);
-
       if (response) {
-        console.log("API response:", response);
-
         navigate("/login");
       }
     } catch (error) {
       console.error("Error during signup:", error);
+    } finally {
+      setLoading(false);
+      setSubmitting(false);
     }
   };
 
@@ -62,7 +65,7 @@ const SignUp = () => {
               validationSchema={validationSchema}
               onSubmit={handleSubmit}
             >
-              {({ isSubmitting }) => (
+              {({ isSubmitting, handleSubmit }) => (
                 <Form className="space-y-4 md:space-y-6">
                   {/* name */}
                   <div>
@@ -206,13 +209,12 @@ const SignUp = () => {
                     className="text-red-500 text-sm mt-1"
                   />
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full text-white bg-[#333] hover:bg-primary-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
-                  >
-                    Sign Up
-                  </button>
+                  {/* Submit button */}
+                  <Button
+                    loading={loading || isSubmitting}
+                    onClick={handleSubmit}
+                    value={<span className="ml-3">Sign Up</span>}
+                  />
 
                   <p className="text-sm font-light text-gray-500">
                     Already have an account?{" "}
