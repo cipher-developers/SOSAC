@@ -13,32 +13,30 @@ import VerifyOtp from "./components/Authentication/VerifyOtp";
 export interface RouteConfig {
   path: string;
   element: ReactNode;
+  children?: RouteConfig[];
 }
 
-const DashboardRoutes = [
-  { path: "/dashboard", element: <Dashboard /> },
-];
+const DashboardRoutes = [{ path: "/dashboard", element: <Dashboard /> }];
 
 const routes = (currentUser: any): RouteConfig[] => [
-  
   { path: "*", element: <Navigate to="/login" /> },
 
   {
-    path: '/',
-    element: !currentUser ? <Outlet /> : <Navigate to='/dashboard' />,
+    path: "/",
+    element: !currentUser ? <Outlet /> : <Navigate to="/dashboard" />,
     children: [
-      { path: 'forgotpassword', element: <ForgotPassword /> },
-      { path: 'resetpassword/:email', element: <ResetPassword /> },
-      { path: 'verifyotp/:email', element: <VerifyOtp /> },
-      { path: 'login', element: <SignIn /> },
-      { path: 'signup', element: <SignUp /> },
-      { path: '', element: <Navigate to='/login' /> },
+      { path: "forgotpassword", element: <ForgotPassword /> },
+      { path: "resetpassword/:email", element: <ResetPassword /> },
+      { path: "verifyotp/:email", element: <VerifyOtp /> },
+      { path: "login", element: <SignIn /> },
+      { path: "signup", element: <SignUp /> },
+      { path: "", element: <Navigate to="/login" /> },
     ],
   },
 
   {
-    path: '/',
-    element: currentUser ? <Outlet /> : <Navigate to='/login' />,
+    path: "/",
+    element: currentUser ? <Outlet /> : <Navigate to="/login" />,
     children: DashboardRoutes,
   },
 
