@@ -7,6 +7,7 @@ import { useContext, useState } from "react";
 import { GlobalContext } from "../../Context/Context";
 import Button from "../../UIElements/Button";
 import { LoginDTO } from "../../../generated/models/LoginDTO";
+import { toast } from "react-toastify";
 
 const SignIn = () => {
   const [loading, setLoading] = useState<boolean>(false);
@@ -22,7 +23,7 @@ const SignIn = () => {
     password: Yup.string().required("Password is required"),
   });
 
-  const initialValues = {
+  const initialValues: LoginDTO = {
     email: "",
     password: "",
   };
@@ -50,10 +51,13 @@ const SignIn = () => {
 
         loginUser(userData);
 
+        toast.success("Login successful");
+
         navigate("/dashboard");
       }
     } catch (error) {
       console.error("Error during signup:", error);
+      toast.error("Login Failed!");
     } finally {
       setLoading(false);
       setSubmitting(false);
@@ -117,7 +121,14 @@ const SignIn = () => {
                       className="text-red-500 text-sm mt-1"
                     />
                   </div>
-
+                  <div className="flex items-end justify-end">
+                    <Link
+                      to="/forgotpassword"
+                      className="text-sm font-medium text-primary-600 hover:underline dark:text-primary-500"
+                    >
+                      Forgot password?
+                    </Link>
+                  </div>
                   {/* Submit button */}
                   <Button
                     loading={loading || isSubmitting}

@@ -3,7 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type User = {
-    data: any;
     userId: string;
     name: string;
     email: string;

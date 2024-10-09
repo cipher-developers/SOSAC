@@ -2,6 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { ChangePasswordDTO } from '../models/ChangePasswordDTO';
 import type { ForgetPasswordDTO } from '../models/ForgetPasswordDTO';
 import type { LoginDTO } from '../models/LoginDTO';
 import type { LoginReturnType } from '../models/LoginReturnType';
@@ -70,13 +71,18 @@ export class AuthenticationService {
         });
     }
     /**
+     * @param requestBody
      * @returns any
      * @throws ApiError
      */
-    public static authControllerPasswordUpdate(): CancelablePromise<any> {
+    public static authControllerPasswordUpdate(
+        requestBody: ChangePasswordDTO,
+    ): CancelablePromise<any> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/update-password',
+            body: requestBody,
+            mediaType: 'application/json',
         });
     }
     /**

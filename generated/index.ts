@@ -10,6 +10,7 @@ export type { OpenAPIConfig } from './core/OpenAPI';
 export type { Address } from './models/Address';
 export type { BillingDetails } from './models/BillingDetails';
 export type { Card } from './models/Card';
+export type { ChangePasswordDTO } from './models/ChangePasswordDTO';
 export type { Checks } from './models/Checks';
 export type { DetachPmDTO } from './models/DetachPmDTO';
 export type { ForgetPasswordDTO } from './models/ForgetPasswordDTO';

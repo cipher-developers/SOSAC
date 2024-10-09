@@ -6,8 +6,9 @@ import { ReactNode } from "react";
 import SignIn from "./components/Authentication/SignIn";
 import SignUp from "./components/Authentication/SignUp";
 import Dashboard from "./components/Dashboard/Dashboard";
-// import ForgotPassword from "./components/Authentication/ForgotPassword";
-// import ResetPassword from "./components/Authentication/ResetPassword";
+import ForgotPassword from "./components/Authentication/ForgotPassword";
+import ResetPassword from "./components/Authentication/ResetPassword";
+import VerifyOtp from "./components/Authentication/VerifyOtp";
 
 export interface RouteConfig {
   path: string;
@@ -26,8 +27,9 @@ const routes = (currentUser: any): RouteConfig[] => [
     path: '/',
     element: !currentUser ? <Outlet /> : <Navigate to='/dashboard' />,
     children: [
-      // { path: 'forget-password', element: <ForgotPassword /> },
-      // { path: 'reset-password', element: <ResetPassword /> },
+      { path: 'forgotpassword', element: <ForgotPassword /> },
+      { path: 'resetpassword/:email', element: <ResetPassword /> },
+      { path: 'verifyotp/:email', element: <VerifyOtp /> },
       { path: 'login', element: <SignIn /> },
       { path: 'signup', element: <SignUp /> },
       { path: '', element: <Navigate to='/login' /> },

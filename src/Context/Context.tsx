@@ -31,6 +31,7 @@ const Context = ({ children }: { children: React.ReactNode }) => {
 
     localStorage.setItem("currentUser", JSON.stringify(loginData.data));
     localStorage.setItem("currentUserToken", JSON.stringify(loginData.token));
+
   };
 
   return (

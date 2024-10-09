@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Button from "../../UIElements/Button";
 import { SignupDTO } from "../../../generated/models/SignupDTO";
+import { toast } from "react-toastify";
 
 const SignUp = () => {
   const navigate = useNavigate();
@@ -27,12 +28,11 @@ const SignUp = () => {
     ),
   });
 
-  const initialValues = {
+  const initialValues: SignupDTO = {
     name: "",
     email: "",
     address: "",
     password: "",
-    confirmPassword: "",
     terms: false,
   };
 
@@ -42,10 +42,12 @@ const SignUp = () => {
     try {
       const response = await AuthenticationService.authControllerSignup(values);
       if (response) {
+        toast.success("Registeration Successfull!");
         navigate("/login");
       }
     } catch (error) {
       console.error("Error during signup:", error);
+      toast.error("Registeration Successfull!");
     } finally {
       setLoading(false);
       setSubmitting(false);
