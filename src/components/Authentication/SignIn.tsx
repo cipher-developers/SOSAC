@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { useContext, useState } from "react";
 import { GlobalContext } from "../../Context/Context";
 import Button from "../../UIElements/Button";
+import { LoginDTO } from "../../../generated/models/LoginDTO";
 
 const SignIn = () => {
   const [loading, setLoading] = useState<boolean>(false);
@@ -26,7 +27,7 @@ const SignIn = () => {
     password: "",
   };
 
-  const handleSubmit = async (values: any, { setSubmitting }: any) => {
+  const handleSubmit = async (values: LoginDTO, { setSubmitting }: any) => {
     setLoading(true);
     setSubmitting(true);
 
@@ -37,17 +38,17 @@ const SignIn = () => {
         const { data } = response;
 
         const userData = {
-          user: {
-            _id: data._id,
-            name: data.name,
-            email: data.email,
-            role: data.role,
+          data: {
+            userId: data.data.userId,
+            name: data.data.name,
+            email: data.data.email,
+            profilePicture: data.data.profilePicture,
+            address: data.data.address,
           },
           token: data.token,
         };
 
         loginUser(userData);
-
 
         navigate("/dashboard");
       }

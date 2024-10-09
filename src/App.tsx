@@ -8,7 +8,7 @@ import { GlobalContext } from "./Context/Context";
 
 
 
-axios.defaults.baseURL = "http://192.168.1.9:8100/";
+axios.defaults.baseURL = "http://localhost:8100/";
 
 const App = () => {
 

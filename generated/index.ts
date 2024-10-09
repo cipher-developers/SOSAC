@@ -14,6 +14,7 @@ export type { Checks } from './models/Checks';
 export type { DetachPmDTO } from './models/DetachPmDTO';
 export type { ForgetPasswordDTO } from './models/ForgetPasswordDTO';
 export { LoginDTO } from './models/LoginDTO';
+export type { LoginReturnType } from './models/LoginReturnType';
 export type { Networks } from './models/Networks';
 export type { ResendOtpDTO } from './models/ResendOtpDTO';
 export type { ResetPasswordDTO } from './models/ResetPasswordDTO';
@@ -21,6 +22,7 @@ export type { SignupDTO } from './models/SignupDTO';
 export type { StripePaymentMethodDTO } from './models/StripePaymentMethodDTO';
 export type { ThreeDSecureUsage } from './models/ThreeDSecureUsage';
 export type { UpdatePaymentMethodDTO } from './models/UpdatePaymentMethodDTO';
+export type { User } from './models/User';
 export type { VerifyOTPDTO } from './models/VerifyOTPDTO';
 
 export { AuthenticationService } from './services/AuthenticationService';

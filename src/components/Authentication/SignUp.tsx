@@ -5,6 +5,7 @@ import { AuthenticationService } from "../../../generated/services/Authenticatio
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import Button from "../../UIElements/Button";
+import { SignupDTO } from "../../../generated/models/SignupDTO";
 
 const SignUp = () => {
   const navigate = useNavigate();
@@ -35,7 +36,7 @@ const SignUp = () => {
     terms: false,
   };
 
-  const handleSubmit = async (values: any, { setSubmitting }: any) => {
+  const handleSubmit = async (values: SignupDTO, { setSubmitting }: any) => {
     setLoading(true);
     setSubmitting(true);
     try {
