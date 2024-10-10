@@ -12,7 +12,7 @@ const startGenerator = async () => {
 
   try {
     const response = await axios.get(
-      `http://192.168.1.7:8100/api/docs-json`
+      `http://localhost:8100/api/docs-json`
       // {
       //   headers: {
       //     Authorization: `Basic ${encodedCredentials}`

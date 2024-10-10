@@ -5,6 +5,7 @@
 import type { ChangePasswordDTO } from '../models/ChangePasswordDTO';
 import type { ForgetPasswordDTO } from '../models/ForgetPasswordDTO';
 import type { LoginDTO } from '../models/LoginDTO';
+import type { LoginReturnType } from '../models/LoginReturnType';
 import type { ResendOtpDTO } from '../models/ResendOtpDTO';
 import type { ResetPasswordDTO } from '../models/ResetPasswordDTO';
 import type { SignupDTO } from '../models/SignupDTO';
@@ -15,12 +16,12 @@ import { request as __request } from '../core/request';
 export class AuthenticationService {
     /**
      * @param requestBody
-     * @returns any
+     * @returns LoginReturnType
      * @throws ApiError
      */
     public static authControllerLogin(
         requestBody: LoginDTO,
-    ): CancelablePromise<Record<string, any>> {
+    ): CancelablePromise<LoginReturnType> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/login',
