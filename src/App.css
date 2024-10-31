@@ -1,0 +1,19 @@
+.custom-scrollbar {
+  overflow: hidden; /* Hide scrollbar */
+  overflow-y: scroll; /* Allow vertical scrolling */
+}
+
+/* Optional: Style for when content is scrollable */
+.custom-scrollbar::-webkit-scrollbar {
+  display: none; /* Hide scrollbar */
+}
+
+/* For Firefox */
+.custom-scrollbar {
+  scrollbar-width: none; /* Firefox */
+}
+
+/* For Edge and Internet Explorer */
+.custom-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+}

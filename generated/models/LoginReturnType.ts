@@ -2,12 +2,15 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { User } from './User';
+import type { UserType } from './UserType';
 export type LoginReturnType = {
-    success: boolean;
-    data: User;
+    /**
+     * User information
+     */
+    user: UserType;
+    /**
+     * Authentication token
+     */
     token: string;
-    message: string;
-    status: number;
 };
 

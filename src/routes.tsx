@@ -1,14 +1,15 @@
 // routesConfig.js
-import Home from "./Home";
-import About from "./About";
+import Home from "./pages/Home";
+import About from "./pages/About";
 import { Navigate, Outlet } from "react-router-dom";
 import { ReactNode } from "react";
-import SignIn from "./components/Authentication/SignIn";
-import SignUp from "./components/Authentication/SignUp";
-import Dashboard from "./components/Dashboard/Dashboard";
-import ForgotPassword from "./components/Authentication/ForgotPassword";
-import ResetPassword from "./components/Authentication/ResetPassword";
-import VerifyOtp from "./components/Authentication/VerifyOtp";
+import SignIn from "./pages/Authentication/SignIn";
+import SignUp from "./pages/Authentication/SignUp";
+import Dashboard from "./pages/Dashboard/Dashboard";
+import ForgotPassword from "./pages/Authentication/ForgotPassword";
+import ResetPassword from "./pages/Authentication/ResetPassword";
+import VerifyOtp from "./pages/Authentication/VerifyOtp";
+import DefaultLayout from "./Layout/DefaultLayout";
 
 export interface RouteConfig {
   path: string;
@@ -16,7 +17,7 @@ export interface RouteConfig {
   children?: RouteConfig[];
 }
 
-const DashboardRoutes = [{ path: "/dashboard", element: <Dashboard /> }];
+const DashboardRoutes = [{ path: "dashboard", element: <Dashboard /> }];
 
 const routes = (currentUser: any): RouteConfig[] => [
   { path: "*", element: <Navigate to="/login" /> },
@@ -25,7 +26,7 @@ const routes = (currentUser: any): RouteConfig[] => [
     path: "/",
     element: !currentUser ? <Outlet /> : <Navigate to="/dashboard" />,
     children: [
-      { path: "forgotpassword", element: <ForgotPassword /> },
+      { path: "forgotPassword", element: <ForgotPassword /> },
       { path: "resetpassword/:email", element: <ResetPassword /> },
       { path: "verifyotp/:email", element: <VerifyOtp /> },
       { path: "login", element: <SignIn /> },
@@ -36,7 +37,7 @@ const routes = (currentUser: any): RouteConfig[] => [
 
   {
     path: "/",
-    element: currentUser ? <Outlet /> : <Navigate to="/login" />,
+    element: currentUser ? <DefaultLayout /> : <Navigate to="/login" />,
     children: DashboardRoutes,
   },
 

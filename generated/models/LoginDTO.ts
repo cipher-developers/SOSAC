@@ -3,10 +3,8 @@
 /* tslint:disable */
 /* eslint-disable */
 export type LoginDTO = {
-    name?: string;
     email: string;
     password: string;
-    phone?: number;
     provider: LoginDTO.provider;
 };
 export namespace LoginDTO {

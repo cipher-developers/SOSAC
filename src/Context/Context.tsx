@@ -1,47 +1,130 @@
 import axios from "axios";
-import React, { createContext, useEffect, useState } from "react";
-import { LoginReturnType } from "../../generated/models/LoginReturnType";
-import { User } from "../../generated/models/User";
+import React, { createContext, useEffect, useRef, useState } from "react";
+import { io } from "socket.io-client";
+import { socketListeners } from "../interfaces/socket.interface";
 
 interface GlobalContextType {
-  user: User | null;
-  loginUser: (data: LoginReturnType) => void;
+  user: any | null;
+  loginUser: (data: any) => void;
+  loading: boolean;
+  socket: any;
+  logoutUser: () => void;
+}
+
+function useForceUpdate() {
+  const [value, setValue] = useState(0);
+  return () => setValue((value) => value + 1);
+  console.log(value);
 }
 
 export const GlobalContext = createContext<GlobalContextType>({
   user: null,
   loginUser: () => {},
+  loading: false,
+  socket: null,
+  logoutUser: () => {},
 });
 
 const Context = ({ children }: { children: React.ReactNode }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<any | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const socketRef = useRef<any>(null);
+  // const forceUpdate = useForceUpdate();
+  const [forceUpdateState, setForceUpdate] = useState(false);
 
   useEffect(() => {
+    setLoading(true);
     const currentUser = localStorage.getItem("currentUser");
+    const currentToken = localStorage.getItem("currentUserToken");
 
     if (currentUser) {
-      setUser(JSON.parse(currentUser)); 
+      setUser(JSON.parse(currentUser));
+      if (currentToken) {
+        axios.defaults.headers.Authorization = `Bearer ${currentToken}`;
+      }
     }
+    setLoading(false);
   }, []);
 
-  const loginUser = (loginData: LoginReturnType) => {
-    setUser(loginData.data);
+  // Connect Socket when `user` changes
+  useEffect(() => {
+    if (user) {
+      connectSocket();
+    } else if (socketRef.current) {
+      socketRef.current.disconnect(); // Disconnect when `user` is null or undefined
+      socketRef.current = null;
+    }
 
+    return () => {
+      if (socketRef.current) {
+        socketRef.current.disconnect(); // Clean up socket on unmount
+        socketRef.current = null;
+      }
+    };
+  }, [user]);
+
+  const connectSocket = () => {
+    const currentToken = localStorage.getItem("currentUserToken");
+
+    const socket = io(
+      `${import.meta.env.VITE_APP_SOCKET_BASE_URL}?token=${currentToken}`,
+      { transports: ["websocket", "polling"] }
+    );
+
+    // Attach the socket to the ref
+    socketRef.current = socket;
+
+    // Example of handling socket events
+    socket.on("connect", () => {
+      console.log("Socket connected with id:", socket.id);
+      setForceUpdate(!forceUpdateState); // Trigger re-render if socket connected
+    });
+
+    socket.on("disconnect", () => {
+      console.log("Socket disconnected");
+      socketRef.current = null;
+    });
+
+    socket.on(socketListeners.JOIN, (data) => {
+      console.log("Joined:", data);
+    });
+
+    socket.on(socketListeners.MESSAGE, (data) => {
+      console.log("New message received:", data);
+    });
+  };
+
+  const loginUser = (loginData: any) => {
+    setUser(loginData.data);
     axios.defaults.headers.Authorization = `Bearer ${loginData.token}`;
 
     localStorage.setItem("currentUser", JSON.stringify(loginData.data));
-    localStorage.setItem("currentUserToken", JSON.stringify(loginData.token));
-
+    localStorage.setItem("currentUserToken", loginData.token);
   };
 
+  const logoutUser = () => {
+    socketRef.current?.disconnect();
+    socketRef.current = null;
+
+    setUser(null);
+    localStorage.removeItem("currentUser");
+    localStorage.removeItem("currentUserToken");
+
+    // Remove authorization header
+    delete axios.defaults.headers.Authorization;
+  };
   return (
     <GlobalContext.Provider
       value={{
+        socket: socketRef.current, // for some reason socketRef isn't changing, so we had to pass socket.curent
         user,
+        logoutUser,
         loginUser,
+        loading,
       }}
     >
-      {children}
+      {/* Here we want children to not-mount, so we can first load user properly then routes will stay same */}
+      {!loading && children}
     </GlobalContext.Provider>
   );
 };

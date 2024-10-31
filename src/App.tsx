@@ -7,7 +7,7 @@ import { GlobalContext } from "./Context/Context";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-axios.defaults.baseURL = "http://localhost:8100/";
+axios.defaults.baseURL = import.meta.env.VITE_APP_API_BASE_URL;
 
 const App = () => {
   const { user } = useContext(GlobalContext);

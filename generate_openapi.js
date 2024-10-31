@@ -1,4 +1,3 @@
-
 import { generate } from "openapi-typescript-codegen";
 import axios from "axios";
 import dotenv from "dotenv";
@@ -10,26 +9,21 @@ const startGenerator = async () => {
   //   `${process.env.VITE_CLOUD_API_OPEN_AI_JSON_USER}:${process.env.VITE_CLOUD_API_OPEN_AI_JSON_PASSWORD}`
   // ).toString('base64');
 
-  try {
-    const response = await axios.get(
-      `http://localhost:8100/api/docs-json`
-      // {
-      //   headers: {
-      //     Authorization: `Basic ${encodedCredentials}`
-      //   }
-      // }
-    );
-    // Extract the data from the response
+  const response = await axios.get(
+    `http://localhost:8100/api/docs-json`
+    // {
+    //   headers: {
+    //     Authorization: `Basic ${encodedCredentials}`
+    //   }
+    // }
+  );
+  // Extract the data from the response
 
-    generate({
-      input: response?.data,
-      output: "./generated",
-      httpClient: "axios",
-    });
-  } catch (error) {
-    // eslint-disable-next-line no-console
-    console.debug(error.message);
-  }
+  generate({
+    input: response?.data,
+    output: "./generated",
+    httpClient: "axios",
+  });
 };
 
 startGenerator();

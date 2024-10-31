@@ -1,0 +1,36 @@
+name: Development Server | Build on GH and Deploy on our server
+on:
+  pull_request:
+    branches:
+      - main # Adjust the branch name as needed
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # - name: Install sshx
+      #   run: |
+      #     curl -sSf https://sshx.io/get | sh
+
+      # - name: Run sshx
+      #   run: |
+      #     sshx
+      - name: Install SSH Client
+        run: sudo apt-get install openssh-client -y
+      - name: SSH into Server and Pull Changes
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.DEV_SSH_HOST }}
+          username: ${{ secrets.DEV_SSH_USERNAME }}
+          key: ${{ secrets.DEV_SSH_KEY }}
+          port: 22 # Adjust if needed
+          script: |
+            cd ~/ranavo/ranavo-chatapp
+            git pull
+            set -e
+            cd ~/ranavo/ranavo-chatapp
+            git stash
+            git fetch
+            git checkout ${{ github.head_ref }}
+            git pull origin ${{ github.head_ref }}
+            npm install 
+            npm run build:dev

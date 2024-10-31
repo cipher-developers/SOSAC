@@ -4,11 +4,13 @@
 /* eslint-disable */
 import type { ChangePasswordDTO } from '../models/ChangePasswordDTO';
 import type { ForgetPasswordDTO } from '../models/ForgetPasswordDTO';
+import type { GetLoginResponse } from '../models/GetLoginResponse';
 import type { LoginDTO } from '../models/LoginDTO';
-import type { LoginReturnType } from '../models/LoginReturnType';
 import type { ResendOtpDTO } from '../models/ResendOtpDTO';
 import type { ResetPasswordDTO } from '../models/ResetPasswordDTO';
 import type { SignupDTO } from '../models/SignupDTO';
+import type { SuccessResponse } from '../models/SuccessResponse';
+import type { UserReturnResponse } from '../models/UserReturnResponse';
 import type { VerifyOTPDTO } from '../models/VerifyOTPDTO';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
@@ -16,12 +18,12 @@ import { request as __request } from '../core/request';
 export class AuthenticationService {
     /**
      * @param requestBody
-     * @returns LoginReturnType
+     * @returns GetLoginResponse User successfully logged in
      * @throws ApiError
      */
     public static authControllerLogin(
         requestBody: LoginDTO,
-    ): CancelablePromise<LoginReturnType> {
+    ): CancelablePromise<GetLoginResponse> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/login',
@@ -31,12 +33,13 @@ export class AuthenticationService {
     }
     /**
      * @param requestBody
+     * @returns UserReturnResponse User successfully logged in
      * @returns any
      * @throws ApiError
      */
     public static authControllerSignup(
         requestBody: SignupDTO,
-    ): CancelablePromise<any> {
+    ): CancelablePromise<UserReturnResponse | any> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/signup',
@@ -46,12 +49,12 @@ export class AuthenticationService {
     }
     /**
      * @param encodedString
-     * @returns any
+     * @returns SuccessResponse User successfully logged in
      * @throws ApiError
      */
     public static authControllerUserVerified(
         encodedString: string,
-    ): CancelablePromise<any> {
+    ): CancelablePromise<SuccessResponse> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/user-verified/{encodedString}',
@@ -61,10 +64,10 @@ export class AuthenticationService {
         });
     }
     /**
-     * @returns any
+     * @returns SuccessResponse User successfully logged out
      * @throws ApiError
      */
-    public static authControllerLogoutSession(): CancelablePromise<any> {
+    public static authControllerLogoutSession(): CancelablePromise<SuccessResponse> {
         return __request(OpenAPI, {
             method: 'GET',
             url: '/api/v1/auth/logout',
@@ -72,12 +75,12 @@ export class AuthenticationService {
     }
     /**
      * @param requestBody
-     * @returns any
+     * @returns SuccessResponse Password Changed Successfully
      * @throws ApiError
      */
     public static authControllerPasswordUpdate(
         requestBody: ChangePasswordDTO,
-    ): CancelablePromise<any> {
+    ): CancelablePromise<SuccessResponse> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/update-password',
@@ -88,13 +91,13 @@ export class AuthenticationService {
     /**
      * @param type
      * @param requestBody
-     * @returns any
+     * @returns SuccessResponse Password Reset Successfully
      * @throws ApiError
      */
     public static authControllerForgetPassword(
         type: string,
         requestBody: ForgetPasswordDTO,
-    ): CancelablePromise<Record<string, any>> {
+    ): CancelablePromise<SuccessResponse> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/forget-password',
@@ -107,12 +110,12 @@ export class AuthenticationService {
     }
     /**
      * @param encodedString
-     * @returns any
+     * @returns SuccessResponse Validation Passed Successfully
      * @throws ApiError
      */
     public static authControllerVerifyLink(
         encodedString: string,
-    ): CancelablePromise<any> {
+    ): CancelablePromise<SuccessResponse> {
         return __request(OpenAPI, {
             method: 'GET',
             url: '/api/v1/auth/verify-link/{encodedString}',
@@ -123,12 +126,12 @@ export class AuthenticationService {
     }
     /**
      * @param requestBody
-     * @returns any
+     * @returns SuccessResponse Password has been reset successfully
      * @throws ApiError
      */
     public static authControllerResetPassword(
         requestBody: ResetPasswordDTO,
-    ): CancelablePromise<any> {
+    ): CancelablePromise<SuccessResponse> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/reset-password',
@@ -145,7 +148,7 @@ export class AuthenticationService {
     public static authControllerResendOtp(
         type: string,
         requestBody: ResendOtpDTO,
-    ): CancelablePromise<Record<string, any>> {
+    ): CancelablePromise<any> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/resend-otp',
@@ -158,12 +161,12 @@ export class AuthenticationService {
     }
     /**
      * @param requestBody
-     * @returns any
+     * @returns SuccessResponse OTP has been verified successfully
      * @throws ApiError
      */
     public static authControllerVerifyPasswordResetOtp(
         requestBody: VerifyOTPDTO,
-    ): CancelablePromise<any> {
+    ): CancelablePromise<SuccessResponse> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/verify-otp',
