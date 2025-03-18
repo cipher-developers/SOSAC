@@ -1,6 +1,4 @@
 // routesConfig.js
-import Home from "./pages/Home";
-import About from "./pages/About";
 import { Navigate, Outlet } from "react-router-dom";
 import { ReactNode } from "react";
 import SignIn from "./pages/Authentication/SignIn";
@@ -42,8 +40,7 @@ const routes = (currentUser: any): RouteConfig[] => [
   },
 
   // Additional Public Routes
-  { path: "/home", element: <Home /> },
-  { path: "/about", element: <About /> },
+  { path: "/", element: <div /> },
 ];
 
 export default routes;
