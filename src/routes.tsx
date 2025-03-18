@@ -1,14 +1,15 @@
 // routesConfig.js
 import { Navigate, Outlet } from "react-router-dom";
 import { ReactNode } from "react";
-import SignIn from "./pages/Authentication/SignIn";
-import Signup from "./pages/Authentication/SignUp";
+import SignIn from "./pages/Authentication/Signin";
+import Signup from "./pages/Authentication/Signup";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import ForgotPassword from "./pages/Authentication/ForgotPassword";
 import ResetPassword from "./pages/Authentication/ResetPassword";
 import VerifyOtp from "./pages/Authentication/VerifyOtp";
 import DefaultLayout from "./Layout/DefaultLayout";
 import AuthLayout from "./components/AuthLayout/AuthLayout";
+import PasswordReset from "./pages/Authentication/PasswordReset";
 
 export interface RouteConfig {
   path: string;
@@ -23,14 +24,21 @@ const routes = (currentUser: any): RouteConfig[] => [
 
   {
     path: "/",
-    element: !currentUser ? <AuthLayout /> : <Navigate to="/dashboard" />,
+    element: !currentUser ? <Outlet /> : <Navigate to="/dashboard" />,
     children: [
       { path: "forgotPassword", element: <ForgotPassword /> },
-      { path: "resetpassword/:email", element: <ResetPassword /> },
+      { path: "resetpassword/:email", element: <PasswordReset /> },
       { path: "verifyotp/:email", element: <VerifyOtp /> },
-      { path: "login", element: <SignIn /> },
-      { path: "signup", element: <Signup /> },
-      { path: "", element: <Navigate to="/login" /> },
+      {
+        path: "auth",
+        element: <AuthLayout />,
+        children: [
+          { path: "", element: <SignIn /> },
+          { path: "signup", element: <Signup /> },
+        ],
+      },
+
+      { path: "", element: <Navigate to="/auth" /> },
     ],
   },
 
