@@ -63,8 +63,23 @@ import Trash from "./assets/Live-preview-icons/trash.svg?react";
 import Edit from "./assets/Live-preview-icons/edit.svg?react";
 import Cross from "./assets/Live-preview-icons/cross.svg?react";
 import MessageIcon from "./assets/Live-preview-icons/message.svg?react";
+import Google from "./assets/Auth/google.svg?react";
+import LeftArrow from "./assets/Auth/arrow-left-2.svg?react";
+import RIghtArrow from "./assets/Auth/arrow-right-3.svg?react";
+
+// images
+import AuthImage from "./assets/Auth/Pict Group.png";
+import AuthImage1 from "./assets/Auth/Pict Group_1.png";
 
 export const images = {
+  AuthImage,
+  AuthImage1,
+  // svgs
+  Google: (props: React.SVGProps<SVGSVGElement>) => <Google {...props} />,
+  LeftArrow: (props: React.SVGProps<SVGSVGElement>) => <LeftArrow {...props} />,
+  RIghtArrow: (props: React.SVGProps<SVGSVGElement>) => (
+    <RIghtArrow {...props} />
+  ),
   Logo: (props: React.SVGProps<SVGSVGElement>) => <Logo {...props} />,
   Analytics: (props: React.SVGProps<SVGSVGElement>) => <Analytics {...props} />,
   Conversation: (props: React.SVGProps<SVGSVGElement>) => (
