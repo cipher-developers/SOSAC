@@ -6,26 +6,38 @@ import { AuthenticationService } from "../../../generated/services/Authenticatio
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
-import { LoginDTO } from "../../../generated/models/LoginDTO";
+
+enum PROVIDER {
+  GOOGLE = "google",
+  EMAIL = "email",
+}
+
+type LoginDTO = {
+  email: string;
+  password: string;
+  provider?: PROVIDER;
+};
+
 const SignIn = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState<boolean>(false);
   const validationSchema = Yup.object({
     email: Yup.string()
       .email("Invalid email address")
-      .required("Email is required"),
+      .required("Sorry, this email can't be registered"),
     password: Yup.string()
       .min(8, "Password must be at least 8 characters")
-      .required("Password is required"),
-    confirmPassword: Yup.string()
-      .oneOf([Yup.ref("password"), undefined], "Passwords must match")
-      .required("Confirm password is required"),
+      .required("Sorry, this password is incorrect"),
+    provider: Yup.mixed<PROVIDER>().oneOf(Object.values(PROVIDER)).optional(),
+    // confirmPassword: Yup.string()
+    //   .oneOf([Yup.ref("password"), undefined], "Passwords must match")
+    //   .required("Confirm password is required"),
   });
 
   const initialValues: LoginDTO = {
     email: "",
     password: "",
-    provider: LoginDTO.provider.EMAIL,
+    provider: PROVIDER.EMAIL,
   };
 
   const handleSubmit = async (values: LoginDTO, { setSubmitting }: any) => {
@@ -33,14 +45,14 @@ const SignIn = () => {
     setLoading(true);
     setSubmitting(true);
     try {
-      const response = await AuthenticationService.authControllerLogin(values);
+      const response = values; // await AuthenticationService.authControllerLogin(values);
 
       if (response) {
-        toast.success("Registration successful!");
+        toast.success("Login successful!");
         navigate("/login");
       }
     } catch (error) {
-      toast.error("Registration Failed!");
+      toast.error("Login Failed!");
     } finally {
       setLoading(false);
       setSubmitting(false);
@@ -49,11 +61,13 @@ const SignIn = () => {
 
   const formik = useFormik({
     initialValues: initialValues,
-    validationSchem: validationSchema,
+    validationSchema: validationSchema,
     onSubmit: handleSubmit,
   });
 
-  return <SignInUi />;
+  console.log("formik", formik.values);
+
+  return <SignInUi formik={formik} />;
 };
 
 export default SignIn;

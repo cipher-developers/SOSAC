@@ -9,6 +9,9 @@ interface InputProps {
   required?: boolean;
   className?: string;
   label: string;
+  onBlur?: any;
+  error?: any;
+  touched?: any;
 }
 const Input: React.FC<InputProps> = ({
   id,
@@ -20,6 +23,9 @@ const Input: React.FC<InputProps> = ({
   required = false,
   className,
   label,
+  onBlur,
+  error,
+  touched,
 }) => {
   return (
     <div className="flex items-start flex-col">
@@ -32,11 +38,15 @@ const Input: React.FC<InputProps> = ({
         name={name}
         type={type}
         placeholder={placeholder}
-        value={value}
-        onChange={onChange}
-        required={required}
+        value={value} // Bind to Formik's state
+        onChange={onChange} // Set specific field value
+        onBlur={onBlur}
+        // required={required}
         className={`${className} p-2 border border-gray-200 rounded-xl outline-0 h-[3rem] w-full`}
       />
+      {error && touched && (
+        <p className="text-red-500 text-xs mt-1">{error}</p> // ✅ Display error
+      )}
     </div>
   );
 };
