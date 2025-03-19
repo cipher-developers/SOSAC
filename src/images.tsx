@@ -70,11 +70,23 @@ import RIghtArrow from "./assets/Auth/arrow-right-3.svg?react";
 // images
 import AuthImage from "./assets/Auth/Pict Group.png";
 import AuthImage1 from "./assets/Auth/Pict Group_1.png";
+import AuthImage2 from "./assets/Auth/illustration1.png";
+import AuthImage3 from "./assets/Auth/illustration2.png";
+import AuthImage4 from "./assets/Auth/illustration.png";
+
+// auth svg
+import InfoCircle from "./assets/Auth/info-circle.svg?react";
 
 export const images = {
   AuthImage,
   AuthImage1,
+  AuthImage2,
+  AuthImage3,
+  AuthImage4,
   // svgs
+  InfoCircle: (props: React.SVGProps<SVGSVGElement>) => (
+    <InfoCircle {...props} />
+  ),
   Google: (props: React.SVGProps<SVGSVGElement>) => <Google {...props} />,
   LeftArrow: (props: React.SVGProps<SVGSVGElement>) => <LeftArrow {...props} />,
   RIghtArrow: (props: React.SVGProps<SVGSVGElement>) => (
