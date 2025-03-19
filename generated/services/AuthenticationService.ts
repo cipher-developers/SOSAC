@@ -4,6 +4,7 @@
 /* eslint-disable */
 import type { ChangePasswordDTO } from '../models/ChangePasswordDTO';
 import type { ForgetPasswordDTO } from '../models/ForgetPasswordDTO';
+import type { GeneralResponse } from '../models/GeneralResponse';
 import type { GetLoginResponse } from '../models/GetLoginResponse';
 import type { LoginDTO } from '../models/LoginDTO';
 import type { ResendOtpDTO } from '../models/ResendOtpDTO';
@@ -91,13 +92,13 @@ export class AuthenticationService {
     /**
      * @param type
      * @param requestBody
-     * @returns SuccessResponse Password Reset Successfully
+     * @returns GeneralResponse Password Reset Successfully
      * @throws ApiError
      */
     public static authControllerForgetPassword(
         type: string,
         requestBody: ForgetPasswordDTO,
-    ): CancelablePromise<SuccessResponse> {
+    ): CancelablePromise<GeneralResponse> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/forget-password',

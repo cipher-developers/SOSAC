@@ -3,6 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type SignupDTO = {
+    termAndCondition: boolean;
     email: string;
     name: string;
     phone?: number;
