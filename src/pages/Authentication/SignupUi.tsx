@@ -5,7 +5,7 @@ import { NewButton } from "../../components/Button";
 import { images } from "../../images";
 
 // import { Coffee } from "lucide-react"
-const SignUpUi = ({ formik }: { formik: any }) => {
+const SignUpUi = ({ formik, loading }: { formik: any; loading: boolean }) => {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
 
   return (
@@ -35,6 +35,20 @@ const SignUpUi = ({ formik }: { formik: any }) => {
         </div>
 
         <form onSubmit={formik.handleSubmit} className="space-y-4">
+          <div className="space-y-1">
+            <Input
+              label="Name"
+              id="name"
+              type="name"
+              name="name"
+              placeholder="Your name"
+              value={formik.values.name} // Use formik values
+              onChange={(e) => formik.setFieldValue("name", e.target.value)} // Automatically updates Formik state
+              onBlur={formik.handleBlur} // Handles validation on blur
+              error={formik.errors?.name}
+              touched={formik.touched?.name}
+            />
+          </div>
           <div className="space-y-1">
             <Input
               label="Email"
@@ -82,27 +96,51 @@ const SignUpUi = ({ formik }: { formik: any }) => {
           <div className="flex items-center space-x-2">
             <Checkbox
               id="terms"
-              checked={agreedToTerms}
+              checked={formik.values.termAndCondition}
               onCheckedChange={(checked) =>
-                setAgreedToTerms(checked as boolean)
+                formik.setFieldValue("termAndCondition", checked as boolean)
               }
             />
             <label
               htmlFor="terms"
-              className="text-sm text-gray-700 leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+              className={`text-sm ${
+                formik.errors?.termAndCondition &&
+                formik.touched?.termAndCondition &&
+                "text-red-500 "
+              } text-gray-700 leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70`}
             >
               I agree to all the{" "}
-              <Link to="#" className="text-blue-500 hover:underline">
+              <Link
+                to="#"
+                className={`${
+                  formik.errors?.termAndCondition &&
+                  formik.touched?.termAndCondition &&
+                  "text-red-500 "
+                } text-blue-500 hover:underline`}
+              >
                 Terms
               </Link>{" "}
               and{" "}
-              <Link to="#" className="text-blue-500 hover:underline">
+              <Link
+                to="#"
+                className={`${
+                  formik.errors?.termAndCondition &&
+                  formik.touched?.termAndCondition &&
+                  "text-red-500 "
+                } text-blue-500 hover:underline`}
+              >
                 Privacy policy
               </Link>
             </label>
           </div>
+          {formik.errors?.termAndCondition &&
+            formik.touched?.termAndCondition && (
+              <p className="text-red-500 text-xs mt-1">
+                {formik.errors?.termAndCondition}
+              </p>
+            )}
           <NewButton
-            loading={false}
+            loading={loading}
             type="submit"
             className="w-full bg-blue-500 hover:bg-blue-600"
             // disabled={!agreedToTerms}

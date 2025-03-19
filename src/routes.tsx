@@ -10,6 +10,9 @@ import VerifyOtp from "./pages/Authentication/VerifyOtp";
 import DefaultLayout from "./Layout/DefaultLayout";
 import AuthLayout from "./components/AuthLayout/AuthLayout";
 import PasswordReset from "./pages/Authentication/PasswordReset";
+import ConfirmPassword from "./pages/Authentication/ConfirmPassword";
+import AboutYou from "./pages/Authentication/AboutYou";
+import AboutOrg from "./pages/Authentication/AboutOrg";
 
 export interface RouteConfig {
   path: string;
@@ -20,7 +23,7 @@ export interface RouteConfig {
 const DashboardRoutes = [{ path: "dashboard", element: <Dashboard /> }];
 
 const routes = (currentUser: any): RouteConfig[] => [
-  { path: "*", element: <Navigate to="/login" /> },
+  { path: "*", element: <Navigate to="/auth" /> },
 
   {
     path: "/",
@@ -29,6 +32,13 @@ const routes = (currentUser: any): RouteConfig[] => [
       { path: "forgotPassword", element: <ForgotPassword /> },
       { path: "resetpassword/:email", element: <PasswordReset /> },
       { path: "verifyotp/:email", element: <VerifyOtp /> },
+      { path: "aboutUser", element: <AboutYou /> },
+      { path: "aboutOrg", element: <AboutOrg /> },
+
+      {
+        path: "sendconfirmemail",
+        element: <ConfirmPassword />,
+      },
       {
         path: "auth",
         element: <AuthLayout />,
@@ -41,15 +51,15 @@ const routes = (currentUser: any): RouteConfig[] => [
       { path: "", element: <Navigate to="/auth" /> },
     ],
   },
-
+  // Protected Routes (Require Authentication)
   {
-    path: "/",
-    element: currentUser ? <DefaultLayout /> : <Navigate to="/login" />,
+    path: "/dashboard",
+    element: currentUser ? <DefaultLayout /> : <Navigate to="/auth" />,
     children: DashboardRoutes,
   },
 
   // Additional Public Routes
-  { path: "/", element: <div /> },
+  // { path: "/", element: <div /> },
 ];
 
 export default routes;

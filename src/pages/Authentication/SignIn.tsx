@@ -6,17 +6,18 @@ import { AuthenticationService } from "../../../generated/services/Authenticatio
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
+import { LoginDTO } from "../../../generated/models/LoginDTO";
 
-enum PROVIDER {
-  GOOGLE = "google",
-  EMAIL = "email",
-}
+// enum PROVIDER {
+//   GOOGLE = "google",
+//   EMAIL = "email",
+// }
 
-type LoginDTO = {
-  email: string;
-  password: string;
-  provider?: PROVIDER;
-};
+// type LoginDTO = {
+//   email: string;
+//   password: string;
+//   provider?: PROVIDER;
+// };
 
 const SignIn = () => {
   const navigate = useNavigate();
@@ -28,7 +29,9 @@ const SignIn = () => {
     password: Yup.string()
       .min(8, "Password must be at least 8 characters")
       .required("Sorry, this password is incorrect"),
-    provider: Yup.mixed<PROVIDER>().oneOf(Object.values(PROVIDER)).optional(),
+    provider: Yup.mixed<LoginDTO.provider>()
+      .oneOf(Object.values(LoginDTO.provider))
+      .optional(),
     // confirmPassword: Yup.string()
     //   .oneOf([Yup.ref("password"), undefined], "Passwords must match")
     //   .required("Confirm password is required"),
@@ -37,19 +40,19 @@ const SignIn = () => {
   const initialValues: LoginDTO = {
     email: "",
     password: "",
-    provider: PROVIDER.EMAIL,
+    provider: LoginDTO.provider.EMAIL,
   };
 
   const handleSubmit = async (values: LoginDTO, { setSubmitting }: any) => {
-    console.log(values);
+    console.log("values", values);
     setLoading(true);
     setSubmitting(true);
     try {
-      const response = values; // await AuthenticationService.authControllerLogin(values);
-
-      if (response) {
-        toast.success("Login successful!");
-        navigate("/login");
+      const response = await AuthenticationService.authControllerLogin(values);
+      console.log("response", response);
+      if (response.status === 200) {
+        toast.success(response.message || "Login successful!");
+        navigate("/dashboard");
       }
     } catch (error) {
       toast.error("Login Failed!");
@@ -64,8 +67,6 @@ const SignIn = () => {
     validationSchema: validationSchema,
     onSubmit: handleSubmit,
   });
-
-  console.log("formik", formik.values);
 
   return <SignInUi formik={formik} />;
 };

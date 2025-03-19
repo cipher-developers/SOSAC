@@ -1,4 +1,5 @@
 import React, { ChangeEvent } from "react";
+import { images } from "../images";
 interface InputProps {
   id: string;
   type?: string;
@@ -28,7 +29,7 @@ const Input: React.FC<InputProps> = ({
   touched,
 }) => {
   return (
-    <div className="flex items-start flex-col">
+    <div className="flex relative items-start flex-col">
       <label htmlFor="email" className="text-sm mb-2 font-medium">
         {label}
       </label>
@@ -46,6 +47,9 @@ const Input: React.FC<InputProps> = ({
       />
       {error && touched && (
         <p className="text-red-500 text-xs mt-1">{error}</p> // ✅ Display error
+      )}
+      {error && touched && (
+        <images.InfoCircle className="w-[1.5rem] absolute fill-red-500 h-[1.5rem] top-10 right-2" />
       )}
     </div>
   );

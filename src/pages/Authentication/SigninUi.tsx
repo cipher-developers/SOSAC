@@ -7,8 +7,6 @@ import { images } from "../../images";
 const SignInUi = ({ formik }: { formik: any }) => {
   const [agreedToTerms, setAgreedToTerms] = useState<boolean>(false);
 
-  console.log("formik.error", formik);
-
   return (
     <div className="flex w-full flex-col items-center justify-center min-h-screen bg-white p-4">
       <div className="w-full max-w-md space-y-8">
@@ -63,7 +61,7 @@ const SignInUi = ({ formik }: { formik: any }) => {
                 placeholder="Your password"
                 required
                 className="mt-1"
-                value={formik.values.email} // Use formik values
+                value={formik.values.password} // Use formik values
                 onChange={(e) =>
                   formik.setFieldValue("password", e.target.value)
                 } // Automatically updates Formik state

@@ -15,9 +15,11 @@ enum PROVIDER {
 
 type SignUpDTO = {
   email: string;
+  name: string;
   password: string;
   confirmPassword: string;
   provider?: PROVIDER;
+  termAndCondition: boolean;
 };
 
 const SignIn = () => {
@@ -27,6 +29,7 @@ const SignIn = () => {
     email: Yup.string()
       .email("Invalid email address")
       .required("Sorry, this email can't be registered"),
+    name: Yup.string().required("Name are required"),
     password: Yup.string()
       .min(8, "Password must be at least 8 characters")
       .required("Sorry, this password is incorrect"),
@@ -34,13 +37,18 @@ const SignIn = () => {
     confirmPassword: Yup.string()
       .oneOf([Yup.ref("password"), undefined], "Passwords must match")
       .required("Confirm password is required"),
+    termAndCondition: Yup.bool()
+      .oneOf([true], "Term and Condition must be checked to proceed")
+      .required("Term and Condition Must be checked to proceed"),
   });
 
   const initialValues: SignUpDTO = {
     email: "",
+    name: "",
     password: "",
     confirmPassword: "",
     provider: PROVIDER.EMAIL,
+    termAndCondition: false,
   };
 
   const handleSubmit = async (values: SignUpDTO, { setSubmitting }: any) => {
@@ -48,11 +56,11 @@ const SignIn = () => {
     setLoading(true);
     setSubmitting(true);
     try {
-      const response = values; // await AuthenticationService.authControllerLogin(values);
-
-      if (response) {
+      const response = await AuthenticationService.authControllerSignup(values);
+      console.log("response", response);
+      if (response.status === 201) {
         toast.success("Signup successful!");
-        navigate("/login");
+        navigate("/aboutUser");
       }
     } catch (error) {
       toast.error("Signup Failed!");
@@ -67,8 +75,8 @@ const SignIn = () => {
     validationSchema: validationSchema,
     onSubmit: handleSubmit,
   });
-
-  return <SignUpUi formik={formik} />;
+  console.log("formik", formik.values);
+  return <SignUpUi formik={formik} loading={loading} />;
 };
 
 export default SignIn;
