@@ -123,7 +123,7 @@ const AboutOrg = () => {
             onClick={handleNext}
             className="flex-1 bg-blue-500 hover:bg-blue-600"
           >
-            Continue
+            Submit
           </NewButton>
         </div>
       </form>

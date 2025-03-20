@@ -113,7 +113,7 @@ const SignInUi = ({ formik }: { formik: any }) => {
           </NewButton>
         </form>
 
-        <p className="mt-2 text-center text-sm text-gray-600">
+        <p className="mt-5 text-center !text-sm text-gray-600">
           Don't have an account?{" "}
           <Link
             to="signup"

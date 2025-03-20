@@ -59,8 +59,8 @@ const SignIn = () => {
       const response = await AuthenticationService.authControllerSignup(values);
       console.log("response", response);
       if (response.status === 201) {
-        toast.success("Signup successful!");
-        navigate("/aboutUser");
+        // toast.success("Signup successful!");
+        navigate(`/userprofile/${response.data.data.loginId}`);
       }
     } catch (error) {
       toast.error("Signup Failed!");

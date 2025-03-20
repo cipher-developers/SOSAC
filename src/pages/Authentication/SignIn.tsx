@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import SignInUi from "./SigninUi";
 import * as Yup from "yup";
 import { SignupDTO } from "../../../generated/models/SignupDTO";
@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { useFormik } from "formik";
 import { LoginDTO } from "../../../generated/models/LoginDTO";
+import { GlobalContext } from "../../Context/Context";
 
 // enum PROVIDER {
 //   GOOGLE = "google",
@@ -20,6 +21,7 @@ import { LoginDTO } from "../../../generated/models/LoginDTO";
 // };
 
 const SignIn = () => {
+  const { loginUser } = useContext(GlobalContext);
   const navigate = useNavigate();
   const [loading, setLoading] = useState<boolean>(false);
   const validationSchema = Yup.object({
@@ -52,6 +54,7 @@ const SignIn = () => {
       console.log("response", response);
       if (response.status === 200) {
         toast.success(response.message || "Login successful!");
+        loginUser(response?.data);
         navigate("/dashboard");
       }
     } catch (error) {

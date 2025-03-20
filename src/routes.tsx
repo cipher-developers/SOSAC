@@ -1,18 +1,17 @@
 // routesConfig.js
-import { Navigate, Outlet } from "react-router-dom";
 import { ReactNode } from "react";
-import SignIn from "./pages/Authentication/Signin";
-import Signup from "./pages/Authentication/Signup";
-import Dashboard from "./pages/Dashboard/Dashboard";
-import ForgotPassword from "./pages/Authentication/ForgotPassword";
-import ResetPassword from "./pages/Authentication/ResetPassword";
-import VerifyOtp from "./pages/Authentication/VerifyOtp";
+import { Navigate, Outlet } from "react-router-dom";
 import DefaultLayout from "./Layout/DefaultLayout";
 import AuthLayout from "./components/AuthLayout/AuthLayout";
-import PasswordReset from "./pages/Authentication/PasswordReset";
-import ConfirmPassword from "./pages/Authentication/ConfirmPassword";
-import AboutYou from "./pages/Authentication/AboutYou";
 import AboutOrg from "./pages/Authentication/AboutOrg";
+import ConfirmPassword from "./pages/Authentication/ConfirmPassword";
+import ForgotPassword from "./pages/Authentication/ForgotPassword";
+import PasswordReset from "./pages/Authentication/PasswordReset";
+import SignIn from "./pages/Authentication/Signin";
+import Signup from "./pages/Authentication/Signup";
+import UserProfile from "./pages/Authentication/UserProfile";
+import VerifyOtp from "./pages/Authentication/VerifyOtp";
+import Dashboard from "./pages/Dashboard/Dashboard";
 
 export interface RouteConfig {
   path: string;
@@ -30,10 +29,10 @@ const routes = (currentUser: any): RouteConfig[] => [
     element: !currentUser ? <Outlet /> : <Navigate to="/dashboard" />,
     children: [
       { path: "forgotPassword", element: <ForgotPassword /> },
+      { path: "userprofile/:id", element: <UserProfile /> },
       { path: "resetpassword/:email", element: <PasswordReset /> },
       { path: "verifyotp/:email", element: <VerifyOtp /> },
-      { path: "aboutUser", element: <AboutYou /> },
-      { path: "aboutOrg", element: <AboutOrg /> },
+      // { path: "aboutorg", element: <AboutOrg /> },
 
       {
         path: "sendconfirmemail",
