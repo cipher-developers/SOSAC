@@ -52,7 +52,7 @@ export const NewButton: React.FC<ButtonProps> = ({
         outline
           ? "bg-white border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white"
           : "bg-blue-500 text-white"
-      } disabled:bg-slate-700 gap-3 mt-5  font-semibold border cursor-pointer text-black w-full py-3 rounded-lg flex items-center justify-center text-sm ${className}`}
+      } disabled:bg-slate-700 disabled:cursor-not-allowed disabled:text-white disabled:border-0 gap-3 mt-5  font-semibold border cursor-pointer text-black w-full py-3 rounded-lg flex items-center justify-center text-sm ${className}`}
     >
       {loading && <Spinner className="w-4 h-4" />}
       {loading ? "Processing" : children}
