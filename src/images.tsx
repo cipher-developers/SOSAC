@@ -75,6 +75,7 @@ import AuthImage3 from "./assets/Auth/illustration2.png";
 import AuthImage4 from "./assets/Auth/illustration.png";
 import PlusIcon from "./assets/Auth/plus.svg?react";
 import Tick from "./assets/Auth/tick.svg?react";
+import AuthFile from "./assets/Auth/file.svg?react";
 
 // auth svg
 import InfoCircle from "./assets/Auth/info-circle.svg?react";
@@ -86,6 +87,7 @@ export const images = {
   AuthImage3,
   AuthImage4,
   // svgs
+  AuthFile: (props: React.SVGProps<SVGSVGElement>) => <AuthFile {...props} />,
   Tick: (props: React.SVGProps<SVGSVGElement>) => <Tick {...props} />,
   PlusIcon: (props: React.SVGProps<SVGSVGElement>) => <PlusIcon {...props} />,
   InfoCircle: (props: React.SVGProps<SVGSVGElement>) => (
