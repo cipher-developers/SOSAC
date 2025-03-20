@@ -11,7 +11,7 @@ import type { ResendOtpDTO } from '../models/ResendOtpDTO';
 import type { ResetPasswordDTO } from '../models/ResetPasswordDTO';
 import type { SignupDTO } from '../models/SignupDTO';
 import type { SuccessResponse } from '../models/SuccessResponse';
-import type { UserReturnResponse } from '../models/UserReturnResponse';
+import type { UpdateUserDTO } from '../models/UpdateUserDTO';
 import type { VerifyOTPDTO } from '../models/VerifyOTPDTO';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
@@ -34,13 +34,13 @@ export class AuthenticationService {
     }
     /**
      * @param requestBody
-     * @returns UserReturnResponse User successfully logged in
+     * @returns GeneralResponse User successfully logged in
      * @returns any
      * @throws ApiError
      */
     public static authControllerSignup(
         requestBody: SignupDTO,
-    ): CancelablePromise<UserReturnResponse | any> {
+    ): CancelablePromise<GeneralResponse | any> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/signup',
@@ -72,6 +72,26 @@ export class AuthenticationService {
         return __request(OpenAPI, {
             method: 'GET',
             url: '/api/v1/auth/logout',
+        });
+    }
+    /**
+     * @param id
+     * @param requestBody
+     * @returns GeneralResponse User Profile Complete Successfully
+     * @throws ApiError
+     */
+    public static authControllerUserUpdate(
+        id: string,
+        requestBody: UpdateUserDTO,
+    ): CancelablePromise<GeneralResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/auth/update-user-profile/{id}',
+            path: {
+                'id': id,
+            },
+            body: requestBody,
+            mediaType: 'application/json',
         });
     }
     /**

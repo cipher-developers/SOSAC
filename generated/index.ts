@@ -27,9 +27,9 @@ export type { StripePaymentMethodDTO } from './models/StripePaymentMethodDTO';
 export type { SuccessResponse } from './models/SuccessResponse';
 export type { ThreeDSecureUsage } from './models/ThreeDSecureUsage';
 export type { UpdatePaymentMethodDTO } from './models/UpdatePaymentMethodDTO';
+export type { UpdateUserDTO } from './models/UpdateUserDTO';
 export type { UplaodType } from './models/UplaodType';
 export type { UploadsResponse } from './models/UploadsResponse';
-export type { UserReturnResponse } from './models/UserReturnResponse';
 export type { UserType } from './models/UserType';
 export type { VerifyOTPDTO } from './models/VerifyOTPDTO';
 
