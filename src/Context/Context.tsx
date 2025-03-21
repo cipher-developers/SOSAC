@@ -9,6 +9,7 @@ interface GlobalContextType {
   loading: boolean;
   socket: any;
   logoutUser: () => void;
+  breadcrumb: string;
 }
 
 function useForceUpdate() {
@@ -23,6 +24,7 @@ export const GlobalContext = createContext<GlobalContextType>({
   loading: false,
   socket: null,
   logoutUser: () => {},
+  breadcrumb: "",
 });
 
 const Context = ({ children }: { children: React.ReactNode }) => {
@@ -121,6 +123,7 @@ const Context = ({ children }: { children: React.ReactNode }) => {
         logoutUser,
         loginUser,
         loading,
+        // breadcrumb,
       }}
     >
       {/* Here we want children to not-mount, so we can first load user properly then routes will stay same */}
