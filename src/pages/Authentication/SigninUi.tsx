@@ -11,7 +11,7 @@ const SignInUi = ({ formik }: { formik: any }) => {
     <div className="flex w-full flex-col items-center justify-center min-h-screen bg-white p-4">
       <div className="w-full max-w-md space-y-8">
         <div className="flex flex-col items-center">
-          {/* <Image src="/cup-logo.svg" alt="Logo" width={40} height={40} /> */}
+          <images.DarkLogo />
           <h2 className="mt-6 text-3xl font-bold text-blue-500 font-poppins">
             Welcome Back
           </h2>

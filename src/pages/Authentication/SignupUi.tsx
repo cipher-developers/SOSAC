@@ -11,8 +11,8 @@ const SignUpUi = ({ formik, loading }: { formik: any; loading: boolean }) => {
   return (
     <div className="w-full max-w-md space-y-8">
       <div className="flex flex-col items-center">
-        <div className="mb-2 rounded-full bg-gray-100 p-3">
-          {/* <Coffee className="h-6 w-6" /> */}
+        <div className="mb-2 rounded-full  p-3">
+          <images.DarkLogo />
         </div>
         <h1 className="text-3xl font-bold  text-blue-500 font-poppins">
           Welcome
