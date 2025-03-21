@@ -3,7 +3,6 @@ import { ReactNode } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import DefaultLayout from "./Layout/DefaultLayout";
 import AuthLayout from "./components/AuthLayout/AuthLayout";
-import AboutOrg from "./pages/Authentication/AboutOrg";
 import ConfirmPassword from "./pages/Authentication/ConfirmPassword";
 import ForgotPassword from "./pages/Authentication/ForgotPassword";
 import PasswordReset from "./pages/Authentication/PasswordReset";
@@ -19,7 +18,7 @@ export interface RouteConfig {
   children?: RouteConfig[];
 }
 
-const DashboardRoutes = [{ path: "dashboard", element: <Dashboard /> }];
+const DashboardRoutes = [{ path: "", element: <Dashboard /> }];
 
 const routes = (currentUser: any): RouteConfig[] => [
   { path: "*", element: <Navigate to="/auth" /> },
@@ -35,7 +34,7 @@ const routes = (currentUser: any): RouteConfig[] => [
       // { path: "aboutorg", element: <AboutOrg /> },
 
       {
-        path: "sendconfirmemail",
+        path: "confirm-password",
         element: <ConfirmPassword />,
       },
       {
