@@ -1,13 +1,16 @@
-import React, { useState } from "react";
-import Input, { FileUpload, PhoneInputs } from "../../components/Inputs";
-import { NewButton } from "../../components/Button";
-import { images } from "../../images";
-import { useNavigate, useParams } from "react-router-dom";
 import { useFormik } from "formik";
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { NewButton } from "../../components/Button";
+import Input, { FileUpload, PhoneInputs } from "../../components/Inputs";
+import { images } from "../../images";
 
-import { initialValues, validationSchema } from "./Auth";
-import { AuthenticationService } from "../../../generated/services/AuthenticationService";
 import { toast } from "react-toastify";
+import { AuthenticationService } from "../../../generated/services/AuthenticationService";
+import {
+  userProfileInitialValues,
+  userProfileValidationSchema,
+} from "../../yup/auth-validations";
 
 const UserProfile = () => {
   const navigate = useNavigate();
@@ -85,8 +88,8 @@ const UserProfile = () => {
   console.log("steps", step);
 
   const formik = useFormik({
-    initialValues: initialValues,
-    validationSchema: validationSchema,
+    initialValues: userProfileInitialValues,
+    validationSchema: userProfileValidationSchema,
     onSubmit: handleSubmit,
   });
 

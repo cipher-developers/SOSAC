@@ -1,63 +1,27 @@
-import { Formik, Form, Field, ErrorMessage, useFormik } from "formik";
-import * as Yup from "yup";
-import Button, { NewButton, TimeButton } from "../../components/Button";
+import { useFormik } from "formik";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { AuthenticationService } from "../../../generated/services/AuthenticationService";
-import { ForgetPasswordDTO } from "../../../generated/models/ForgetPasswordDTO";
 import { toast } from "react-toastify";
-import { images } from "../../images";
+import { ForgetPasswordDTO } from "../../../generated/models/ForgetPasswordDTO";
+import { AuthenticationService } from "../../../generated/services/AuthenticationService";
+import { NewButton, TimeButton } from "../../components/Button";
 import Input from "../../components/Inputs";
+import { images } from "../../images";
+import {
+  forgetPasswordInitialValues,
+  forgetPasswordValidationSchema,
+} from "../../yup/auth-validations";
 
 const ForgotPassword = () => {
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState<boolean>(false);
 
-  const validationSchema = Yup.object({
-    email: Yup.string()
-      .email("Invalid email address")
-      .required("Email is required"),
-  });
-
-  const initialValues: ForgetPasswordDTO = {
-    email: "",
-  };
-
-  // const handleSubmit = async (
-  //   values: ForgetPasswordDTO,
-  //   { setSubmitting }: any
-  // ) => {
-  //   setLoading(true);
-  //   setSubmitting(true);
-
-  //   try {
-  //     const requestBody = {
-  //       email: values.email,
-  //     };
-
-  //     await AuthenticationService.authControllerForgetPassword(
-  //       "OTP",
-  //       requestBody
-  //     );
-
-  //     toast.success("OTP Send Successfully!");
-  //     navigate(`/verifyotp/${values.email}`);
-  //   } catch (error) {
-  //     toast.error("Failed!");
-  //   } finally {
-  //     setLoading(false);
-  //     setSubmitting(false);
-  //   }
-  // };
-
-  const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [countdown, setCountdown] = useState(0);
 
   const handleSubmit = async (e: ForgetPasswordDTO) => {
-    // e.preventDefault();
     setLoading(true);
     setIsSubmitting(true);
     setCountdown(60); // Start the countdown from 60 seconds
@@ -73,11 +37,10 @@ const ForgotPassword = () => {
         }, 1000);
         return () => clearInterval(timer); // Cleanup on unmount
       }
-      console.log("response", response);
 
       if (response.status === 200) {
         toast.success(response?.data?.apiMessage || "Email sent to your email");
-        navigate(`/sendconfirmemail`);
+        navigate(`/confirm-password`);
       }
     } catch (error) {
       console.log(error);
@@ -101,8 +64,8 @@ const ForgotPassword = () => {
   }, [countdown]);
 
   const formik = useFormik<ForgetPasswordDTO>({
-    initialValues: initialValues,
-    validationSchema: validationSchema,
+    initialValues: forgetPasswordInitialValues,
+    validationSchema: forgetPasswordValidationSchema,
     onSubmit: (e: ForgetPasswordDTO) => {
       handleSubmit(e);
     },
