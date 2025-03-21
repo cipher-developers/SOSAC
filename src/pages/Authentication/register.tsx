@@ -31,7 +31,6 @@ const SignUp = () => {
   };
 
   const handleSubmit = async (values: SignupDTO, { setSubmitting }: any) => {
-    console.log(values);
     setLoading(true);
     setSubmitting(true);
     try {

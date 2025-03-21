@@ -15,12 +15,10 @@ const SignIn = () => {
   const [loading, setLoading] = useState<boolean>(false);
 
   const handleSubmit = async (values: SignUpDTO, { setSubmitting }: any) => {
-    console.log(values);
     setLoading(true);
     setSubmitting(true);
     try {
       const response = await AuthenticationService.authControllerSignup(values);
-      console.log("response", response);
       if (response.status === 201) {
         // toast.success("Signup successful!");
         navigate(`/userprofile/${response.data.data.loginId}`);
@@ -38,7 +36,6 @@ const SignIn = () => {
     validationSchema: signinValidationSchema,
     onSubmit: handleSubmit,
   });
-  console.log("formik", formik.values);
   return <SignUpUi formik={formik} loading={loading} />;
 };
 

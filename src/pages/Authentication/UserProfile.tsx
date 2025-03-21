@@ -85,8 +85,6 @@ const UserProfile = () => {
     }
   };
 
-  console.log("steps", step);
-
   const formik = useFormik({
     initialValues: userProfileInitialValues,
     validationSchema: userProfileValidationSchema,
@@ -108,8 +106,6 @@ const UserProfile = () => {
     updatedContacts.splice(index, 1);
     formik.setFieldValue("pointsOfContact", updatedContacts);
   };
-
-  console.log("values", formik.values);
 
   return (
     <div className="max-w-2xl h-screen flex items-center justify-center gap-20 flex-col mx-auto py-8 px-4">
