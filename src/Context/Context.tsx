@@ -95,11 +95,11 @@ const Context = ({ children }: { children: React.ReactNode }) => {
   };
 
   const loginUser = (loginData: any) => {
-    setUser(loginData.data);
-    axios.defaults.headers.Authorization = `Bearer ${loginData.token}`;
+    setUser(loginData.data?.user);
+    axios.defaults.headers.Authorization = `Bearer ${loginData.data?.token}`;
 
-    localStorage.setItem("currentUser", JSON.stringify(loginData.data));
-    localStorage.setItem("currentUserToken", loginData.token);
+    localStorage.setItem("currentUser", JSON.stringify(loginData.data?.user));
+    localStorage.setItem("currentUserToken", loginData.data?.token);
   };
 
   const logoutUser = () => {
