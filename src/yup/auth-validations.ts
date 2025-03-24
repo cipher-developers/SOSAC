@@ -1,13 +1,15 @@
 import * as Yup from "yup";
 import { LoginDTO } from "../../generated/models/LoginDTO";
 import { ForgetPasswordDTO } from "../../generated/models/ForgetPasswordDTO";
+import { SignupDTO } from "../../generated/models/SignupDTO";
 export const userProfileInitialValues = {
     address: "",
+    name: "",
     phoneNumber: "",
     pointsOfContact: [{ name: "pointsOfContact1", phone: "" }], // Dynamic fields
     organizationName: "",
     organizationLogo: "",
-    numberOfLocations: "",
+    numberOfLocations: 0,
     websiteURL: "",
 };
 
@@ -16,7 +18,7 @@ export const userProfileValidationSchema = Yup.object({
         .trim()
         .required("User address is required")
         .min(5, "Address must be at least 5 characters"),
-
+    name: Yup.string().required("Name are required"),
     phoneNumber: Yup.string()
         .matches(/^\+?\d{10,15}$/, "Invalid phone number format")
         .required("Phone number is required"),
@@ -71,9 +73,8 @@ export enum PROVIDER {
     EMAIL = "email",
 }
 
-export type SignUpDTO = {
+export interface SignUpDTO extends SignupDTO {
     email: string;
-    name: string;
     password: string;
     confirmPassword: string;
     provider?: PROVIDER;
@@ -83,7 +84,6 @@ export const signinValidationSchema = Yup.object({
     email: Yup.string()
         .email("Invalid email address")
         .required("Sorry, this email can't be registered"),
-    name: Yup.string().required("Name are required"),
     password: Yup.string()
         .min(8, "Password must be at least 8 characters")
         .required("Sorry, this password is incorrect"),
@@ -98,7 +98,6 @@ export const signinValidationSchema = Yup.object({
 
 export const signinInitialValues: SignUpDTO = {
     email: "",
-    name: "",
     password: "",
     confirmPassword: "",
     provider: PROVIDER.EMAIL,
