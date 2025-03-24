@@ -5,13 +5,14 @@
 import type { ChangePasswordDTO } from '../models/ChangePasswordDTO';
 import type { ForgetPasswordDTO } from '../models/ForgetPasswordDTO';
 import type { GeneralResponse } from '../models/GeneralResponse';
-import type { GetLoginResponse } from '../models/GetLoginResponse';
 import type { LoginDTO } from '../models/LoginDTO';
+import type { LoginReturnTypewithMessage } from '../models/LoginReturnTypewithMessage';
 import type { ResendOtpDTO } from '../models/ResendOtpDTO';
 import type { ResetPasswordDTO } from '../models/ResetPasswordDTO';
 import type { SignupDTO } from '../models/SignupDTO';
+import type { SignupReturnType } from '../models/SignupReturnType';
 import type { SuccessResponse } from '../models/SuccessResponse';
-import type { UpdateUserDTO } from '../models/UpdateUserDTO';
+import type { TfaReturnType } from '../models/TfaReturnType';
 import type { VerifyOTPDTO } from '../models/VerifyOTPDTO';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
@@ -19,12 +20,12 @@ import { request as __request } from '../core/request';
 export class AuthenticationService {
     /**
      * @param requestBody
-     * @returns GetLoginResponse User successfully logged in
+     * @returns any User successfully logged in
      * @throws ApiError
      */
     public static authControllerLogin(
         requestBody: LoginDTO,
-    ): CancelablePromise<GetLoginResponse> {
+    ): CancelablePromise<(LoginReturnTypewithMessage | TfaReturnType)> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/login',
@@ -35,12 +36,12 @@ export class AuthenticationService {
     /**
      * @param requestBody
      * @returns GeneralResponse User successfully logged in
-     * @returns any
+     * @returns SignupReturnType
      * @throws ApiError
      */
     public static authControllerSignup(
         requestBody: SignupDTO,
-    ): CancelablePromise<GeneralResponse | any> {
+    ): CancelablePromise<GeneralResponse | SignupReturnType> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/signup',
@@ -72,26 +73,6 @@ export class AuthenticationService {
         return __request(OpenAPI, {
             method: 'GET',
             url: '/api/v1/auth/logout',
-        });
-    }
-    /**
-     * @param id
-     * @param requestBody
-     * @returns GeneralResponse User Profile Complete Successfully
-     * @throws ApiError
-     */
-    public static authControllerUserUpdate(
-        id: string,
-        requestBody: UpdateUserDTO,
-    ): CancelablePromise<GeneralResponse> {
-        return __request(OpenAPI, {
-            method: 'POST',
-            url: '/api/v1/auth/update-user-profile/{id}',
-            path: {
-                'id': id,
-            },
-            body: requestBody,
-            mediaType: 'application/json',
         });
     }
     /**

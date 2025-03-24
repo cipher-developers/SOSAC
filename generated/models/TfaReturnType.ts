@@ -2,15 +2,18 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { UserType } from './UserType';
-export type LoginReturnType = {
+export type TfaReturnType = {
+    /**
+     * TFA stauts
+     */
+    status: number;
     /**
      * User information
      */
-    user: UserType;
-    /**
-     * Authentication token
-     */
     token: string;
+    /**
+     * API Message
+     */
+    message: string;
 };
 
