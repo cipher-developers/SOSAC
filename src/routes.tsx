@@ -28,7 +28,7 @@ const routes = (currentUser: any): RouteConfig[] => [
     element: !currentUser ? <Outlet /> : <Navigate to="/dashboard" />,
     children: [
       { path: "forgotPassword", element: <ForgotPassword /> },
-      { path: "userprofile/:id", element: <UserProfile /> },
+      { path: "userprofile", element: <UserProfile /> },
       { path: "resetpassword/:email", element: <PasswordReset /> },
       { path: "verifyotp/:email", element: <VerifyOtp /> },
       // { path: "aboutorg", element: <AboutOrg /> },
@@ -52,7 +52,15 @@ const routes = (currentUser: any): RouteConfig[] => [
   // Protected Routes (Require Authentication)
   {
     path: "/dashboard",
-    element: currentUser ? <DefaultLayout /> : <Navigate to="/auth" />,
+    element: currentUser ? (
+      currentUser.isProfileComplete ? (
+        <DefaultLayout />
+      ) : (
+        <Navigate to="/userprofile" />
+      )
+    ) : (
+      <Navigate to="/auth" />
+    ),
     children: DashboardRoutes,
   },
 
