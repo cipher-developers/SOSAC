@@ -1,8 +1,8 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import { images } from "../../images";
-import { AuthenticationService } from "../../../generated/services/AuthenticationService";
 import { useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { AuthenticationService } from "../../../generated/services/AuthenticationService";
 import { GlobalContext } from "../../Context/Context";
+import { images } from "../../images";
 
 const Sidebar = () => {
   const navigate = useNavigate();

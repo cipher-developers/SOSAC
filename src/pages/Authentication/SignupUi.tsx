@@ -37,20 +37,6 @@ const SignUpUi = ({ formik, loading }: { formik: any; loading: boolean }) => {
         <form onSubmit={formik.handleSubmit} className="space-y-4">
           <div className="space-y-1">
             <Input
-              label="Name"
-              id="name"
-              type="name"
-              name="name"
-              placeholder="Your name"
-              value={formik.values.name} // Use formik values
-              onChange={(e) => formik.setFieldValue("name", e.target.value)} // Automatically updates Formik state
-              onBlur={formik.handleBlur} // Handles validation on blur
-              error={formik.errors?.name}
-              touched={formik.touched?.name}
-            />
-          </div>
-          <div className="space-y-1">
-            <Input
               label="Email"
               id="email"
               type="email"

@@ -1,12 +1,13 @@
 import { useFormik } from "formik";
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { NewButton } from "../../components/Button";
 import Input, { FileUpload, PhoneInputs } from "../../components/Inputs";
 import { images } from "../../images";
 
 import { toast } from "react-toastify";
 import { AuthenticationService } from "../../../generated/services/AuthenticationService";
+import { TenantService } from "../../../generated/services/TenantService";
 import {
   userProfileInitialValues,
   userProfileValidationSchema,
@@ -16,9 +17,6 @@ const UserProfile = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState<boolean>(false);
   const [step, setStep] = useState<number>(1);
-
-  const { id } = useParams();
-
   const handleSubmit = async () => {
     if (step === 2) {
       setLoading(true);
@@ -38,13 +36,20 @@ const UserProfile = () => {
         });
         return;
       }
+      const {
+        organizationLogo,
+        organizationName,
+        numberOfLocations,
+        websiteURL,
+      } = formik.values;
 
       try {
-        const response = await AuthenticationService.authControllerUserUpdate(
-          id,
-          formik.values
-        );
-
+        const response = await TenantService.tenantControllerUpdateUserTenant({
+          organizationLogo,
+          organizationName,
+          numberOfLocations,
+          websiteURL,
+        });
         if (response.status === 200) {
           toast.success(response.message || "Profile complete successful!");
           navigate("/dashboard");
@@ -73,7 +78,21 @@ const UserProfile = () => {
         });
         return;
       }
-      setStep(step + 1);
+      try {
+        const response = await AuthenticationService.authControllerUserUpdate(
+          formik.values
+        );
+
+        if (response.status === 200) {
+          // toast.success(response.message || "Profile complete successful!");
+          // navigate("/dashboard");
+          setStep(step + 1);
+        }
+      } catch (error) {
+        toast.error(`Login failed due to :   ${error}`);
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
@@ -108,7 +127,7 @@ const UserProfile = () => {
   };
 
   return (
-    <div className="max-w-2xl h-screen flex items-center justify-center gap-20 flex-col mx-auto py-8 px-4">
+    <div className="max-w-2xl h-screen flex items-center justify-center gap-10 flex-col mx-auto py-8 px-4">
       {/* Progress indicator */}
       <div className="flex relative justify-center gap-20 items-center ">
         <div className="flex items-center flex-col">
@@ -139,6 +158,11 @@ const UserProfile = () => {
         </div>
       </div>
 
+      <div className="flex flex-col w-[5rem] items-center justify-center gap-2">
+        <images.ProfilePic className="w-[2rem] h-[2rem]" />
+        <span>Sohail</span>
+      </div>
+
       {/* Form heading */}
       <h1 className="text-2xl font-medium text-center text-blue-500">
         Tell us about {step === 1 && "yourself"} {step === 2 && "business"}
@@ -148,6 +172,20 @@ const UserProfile = () => {
       <form className="w-[70%] flex items-center justify-center gap-5 flex-col">
         {step === 1 && (
           <>
+            <div className="space-y-2 w-full">
+              <Input
+                label="Name"
+                id="name"
+                type="name"
+                name="name"
+                placeholder="Your name"
+                value={formik.values.name} // Use formik values
+                onChange={(e) => formik.setFieldValue("name", e.target.value)} // Automatically updates Formik state
+                onBlur={formik.handleBlur} // Handles validation on blur
+                error={formik.errors?.name}
+                touched={formik.touched?.name}
+              />
+            </div>
             <div className="space-y-2 w-full">
               <Input
                 id="address"
@@ -271,7 +309,7 @@ const UserProfile = () => {
                 onChange={(e: any) =>
                   formik.setFieldValue("numberOfLocations", e.target.value)
                 }
-                value={formik.values.numberOfLocations} // Use formik values
+                value={String(formik.values.numberOfLocations)} // Use formik values
                 onBlur={formik.handleBlur} // Handles validation on blur
                 error={formik.errors?.numberOfLocations}
                 touched={formik.touched?.numberOfLocations}

@@ -42,17 +42,17 @@ const AuthPreview = () => {
           <div className="flex justify-center gap-2 pt-4">
             <button
               onClick={handleNext}
-              className="rounded-full bg-white p-2 shadow-md"
+              className="rounded-full cursor-pointer bg-white p-2 shadow-md"
             >
               {/* <ChevronLeft className="h-4 w-4" /> */}
-              {images.LeftArrow("w-10 h-10")}
+              {<images.LeftArrow className="w-[1.2rem] h-[1.2rem]" />}
             </button>
             <button
               onClick={handlePrev}
-              className="rounded-full bg-white p-2 shadow-md"
+              className="rounded-full cursor-pointer bg-white p-2 shadow-md"
             >
               {/* <ChevronRight className="h-4 w-4" /> */}
-              {images.RIghtArrow("w-10 h-10")}
+              {<images.RIghtArrow className="w-[1.2rem] h-[1.2rem]" />}
             </button>
           </div>
         </div>
