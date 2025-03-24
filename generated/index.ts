@@ -25,7 +25,7 @@ export type { SignupDTO } from './models/SignupDTO';
 export type { SignupReturnType } from './models/SignupReturnType';
 export type { StripePaymentMethodDTO } from './models/StripePaymentMethodDTO';
 export type { SuccessResponse } from './models/SuccessResponse';
-export type { TfaReturnType } from './models/TfaReturnType';
+export type { TFAResponseType } from './models/TFAResponseType';
 export type { ThreeDSecureUsage } from './models/ThreeDSecureUsage';
 export type { UpdatePaymentMethodDTO } from './models/UpdatePaymentMethodDTO';
 export type { UpdateTenantDTO } from './models/UpdateTenantDTO';

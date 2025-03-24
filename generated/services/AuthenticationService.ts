@@ -6,13 +6,11 @@ import type { ChangePasswordDTO } from '../models/ChangePasswordDTO';
 import type { ForgetPasswordDTO } from '../models/ForgetPasswordDTO';
 import type { GeneralResponse } from '../models/GeneralResponse';
 import type { LoginDTO } from '../models/LoginDTO';
-import type { LoginReturnTypewithMessage } from '../models/LoginReturnTypewithMessage';
 import type { ResendOtpDTO } from '../models/ResendOtpDTO';
 import type { ResetPasswordDTO } from '../models/ResetPasswordDTO';
 import type { SignupDTO } from '../models/SignupDTO';
 import type { SignupReturnType } from '../models/SignupReturnType';
 import type { SuccessResponse } from '../models/SuccessResponse';
-import type { TfaReturnType } from '../models/TfaReturnType';
 import type { VerifyOTPDTO } from '../models/VerifyOTPDTO';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
@@ -20,12 +18,12 @@ import { request as __request } from '../core/request';
 export class AuthenticationService {
     /**
      * @param requestBody
-     * @returns any User successfully logged in
+     * @returns any
      * @throws ApiError
      */
     public static authControllerLogin(
         requestBody: LoginDTO,
-    ): CancelablePromise<(LoginReturnTypewithMessage | TfaReturnType)> {
+    ): CancelablePromise<Record<string, any>> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/login',

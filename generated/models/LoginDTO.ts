@@ -5,6 +5,8 @@
 export type LoginDTO = {
     email: string;
     password: string;
+    token?: string;
+    verifiyotp?: string;
     provider: LoginDTO.provider;
 };
 export namespace LoginDTO {

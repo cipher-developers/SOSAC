@@ -3,7 +3,5 @@
 /* tslint:disable */
 /* eslint-disable */
 export type VerifyOTPDTO = {
-    email: string;
-    otp: string;
 };
 

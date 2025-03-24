@@ -2,18 +2,9 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type TfaReturnType = {
-    /**
-     * TFA stauts
-     */
+export type TFAResponseType = {
     status: number;
-    /**
-     * User information
-     */
-    token: string;
-    /**
-     * API Message
-     */
     message: string;
+    token: string;
 };
 
