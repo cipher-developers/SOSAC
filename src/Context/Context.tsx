@@ -9,7 +9,6 @@ interface GlobalContextType {
   loading: boolean;
   socket: any;
   logoutUser: () => void;
-  breadcrumb: string;
 }
 
 function useForceUpdate() {
@@ -24,7 +23,6 @@ export const GlobalContext = createContext<GlobalContextType>({
   loading: false,
   socket: null,
   logoutUser: () => {},
-  breadcrumb: "",
 });
 
 const Context = ({ children }: { children: React.ReactNode }) => {
