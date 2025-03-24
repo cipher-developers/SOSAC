@@ -25,10 +25,16 @@ const routes = (currentUser: any): RouteConfig[] => [
 
   {
     path: "/",
-    element: !currentUser ? <Outlet /> : <Navigate to="/dashboard" />,
+    element: !currentUser ? (
+      <Outlet />
+    ) : currentUser.isProfileComplete ? (
+      <Navigate to="/dashboard" />
+    ) : (
+      <Navigate to="/userprofile" />
+    ),
     children: [
       { path: "forgotPassword", element: <ForgotPassword /> },
-      { path: "userprofile", element: <UserProfile /> },
+      // { path: "userprofile", element: <UserProfile /> },
       { path: "resetpassword/:email", element: <PasswordReset /> },
       { path: "verifyotp/:email", element: <VerifyOtp /> },
       // { path: "aboutorg", element: <AboutOrg /> },
@@ -62,6 +68,10 @@ const routes = (currentUser: any): RouteConfig[] => [
       <Navigate to="/auth" />
     ),
     children: DashboardRoutes,
+  },
+  {
+    path: "/userprofile",
+    element: currentUser ? <UserProfile /> : <Navigate to="/auth" />,
   },
 
   // Additional Public Routes
