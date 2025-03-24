@@ -66,7 +66,7 @@ const Sidebar = () => {
       {/* sidebar bottom */}
       <div className="flex items-center gap-[12px]">
         {images.ProfileImage({})}
-        <p className="text-[14px]">{user.name}</p>
+        <p className="text-[14px]">{user?.name}</p>
         <button onClick={handleLogoutButton} className="logout-button">
           Logout
         </button>

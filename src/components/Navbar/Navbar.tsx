@@ -65,8 +65,8 @@ const Navbar = () => {
                     role="menuitem"
                     id="menu-item-0"
                   >
-                    {user.name}
-                    <span className="text-[12px]"> {user.email}</span>
+                    {user?.name}
+                    <span className="text-[12px]"> {user?.email}</span>
                   </span>
                   <a
                     href="#"
