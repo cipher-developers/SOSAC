@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { images } from "../../images";
+import { images } from "../../../../images";
 
 const AuthPreview = () => {
   const imageList: any = [images.AuthImage, images.AuthImage1];
@@ -44,14 +44,12 @@ const AuthPreview = () => {
               onClick={handleNext}
               className="rounded-full cursor-pointer bg-white p-2 shadow-md"
             >
-              {/* <ChevronLeft className="h-4 w-4" /> */}
               {<images.LeftArrow className="w-[1.2rem] h-[1.2rem]" />}
             </button>
             <button
               onClick={handlePrev}
               className="rounded-full cursor-pointer bg-white p-2 shadow-md"
             >
-              {/* <ChevronRight className="h-4 w-4" /> */}
               {<images.RIghtArrow className="w-[1.2rem] h-[1.2rem]" />}
             </button>
           </div>
