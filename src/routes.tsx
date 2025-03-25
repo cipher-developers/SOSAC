@@ -2,14 +2,13 @@
 import { ReactNode } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import DefaultLayout from "./Layout/DefaultLayout";
-import AuthLayout from "./components/AuthLayout/AuthLayout";
+
+import AuthLayout from "./pages/Authentication/components/AuthLayout/AuthLayout";
 import ConfirmPassword from "./pages/Authentication/ConfirmPassword";
 import ForgotPassword from "./pages/Authentication/ForgotPassword";
-import PasswordReset from "./pages/Authentication/PasswordReset";
 import SignIn from "./pages/Authentication/Signin";
 import Signup from "./pages/Authentication/Signup";
 import UserProfile from "./pages/Authentication/UserProfile";
-import VerifyOtp from "./pages/Authentication/VerifyOtp";
 import Dashboard from "./pages/Dashboard/Dashboard";
 
 export interface RouteConfig {
@@ -33,10 +32,10 @@ const routes = (currentUser: any): RouteConfig[] => [
       <Navigate to="/userprofile" />
     ),
     children: [
-      { path: "forgotPassword", element: <ForgotPassword /> },
+      { path: "forgot-password", element: <ForgotPassword /> },
       // { path: "userprofile", element: <UserProfile /> },
-      { path: "resetpassword/:email", element: <PasswordReset /> },
-      { path: "verifyotp/:email", element: <VerifyOtp /> },
+      // { path: "reset-password/:email", element: <PasswordReset /> },
+      // { path: "verify-otp/:email", element: <VerifyOtp /> },
       // { path: "aboutorg", element: <AboutOrg /> },
 
       {
