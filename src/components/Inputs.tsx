@@ -108,7 +108,7 @@ export const PhoneInputs = ({
   onBlur?: any;
 }) => {
   return (
-    <div className="w-full">
+    <div className="w-full flex flex-col gap-0.5">
       <label className="text-sm mb-2 font-medium">{label}</label>
       <PhoneInput
         country={"us"}
@@ -118,7 +118,7 @@ export const PhoneInputs = ({
         } !w-full !h-[3rem]  !rounded-xl`}
         buttonClass={`${error && touched && "!border-red-500"}
          !bg-gray-100 hover:bg-white  !w-[3rem]`}
-        containerClass={`${error && touched && "!border-red-500"}`}
+        containerClass={`${error && touched && "!border-red-500 w-[100%]"}`}
         value={value}
         onBlur={onBlur}
       />
