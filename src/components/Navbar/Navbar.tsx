@@ -2,7 +2,7 @@ import React, { useContext, useState } from "react";
 import { images } from "../../images";
 import { GlobalContext } from "../../Context/Context";
 import { AuthenticationService } from "../../../generated/services/AuthenticationService";
-import Breadcrumb from "../BreadCrumb/Breadcrumb";
+import Breadcrumb from "../Breadcrumb";
 
 const Navbar = () => {
   const { user, logoutUser } = useContext(GlobalContext);
