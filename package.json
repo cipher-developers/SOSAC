@@ -12,6 +12,7 @@
     "generate-axios": "node ./generate_openapi.js"
   },
   "dependencies": {
+    "@react-firebase/auth": "^0.2.10",
     "@tailwindcss/vite": "^4.0.14",
     "dotenv": "^16.4.7",
     "emoji-picker-react": "^4.12.2",
