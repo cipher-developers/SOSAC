@@ -9,6 +9,7 @@ interface GlobalContextType {
   loading: boolean;
   socket: any;
   logoutUser: () => void;
+  setUser: any;
 }
 
 function useForceUpdate() {
@@ -23,6 +24,7 @@ export const GlobalContext = createContext<GlobalContextType>({
   loading: false,
   socket: null,
   logoutUser: () => {},
+  setUser: "",
 });
 
 const Context = ({ children }: { children: React.ReactNode }) => {
@@ -118,6 +120,7 @@ const Context = ({ children }: { children: React.ReactNode }) => {
       value={{
         socket: socketRef.current, // for some reason socketRef isn't changing, so we had to pass socket.curent
         user,
+        setUser, // just for checking
         logoutUser,
         loginUser,
         loading,
