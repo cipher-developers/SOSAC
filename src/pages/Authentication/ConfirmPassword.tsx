@@ -33,7 +33,7 @@ const ConfirmEmail = () => {
                 Wrong email address? Please{" "}
               </span>
               <Link
-                to="/forgotPassword"
+                to="/forgot-password"
                 className="text-blue-500 hover:underline"
               >
                 re-enter email address

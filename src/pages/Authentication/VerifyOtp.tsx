@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { AuthenticationService } from "../../../generated/services/AuthenticationService";
 
 const VerifyOtp = ({
   setOtp,
@@ -19,7 +20,8 @@ const VerifyOtp = ({
   const [isVerifying, setIsVerifying] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-
+  const [isOTP, setIsOTP] = useState(false);
+  const [email, setEmail] = useState<string>("");
   // Create refs for each input
   const inputRefs = [
     useRef<HTMLInputElement>(null),
@@ -101,12 +103,19 @@ const VerifyOtp = ({
   };
 
   // Handle resend
-  const handleResend = () => {
-    // Implement your resend logic here
-    setOtp(["", "", "", ""]);
-    setError(null);
-    setSuccess("A new code has been sent");
-    inputRefs[0].current?.focus();
+  const handleResend = async (e: React.FormEvent) => {
+    e.preventDefault(); // This prevents page refresh
+
+    try {
+      const response = await AuthenticationService.authControllerResendOtp(
+        "otp",
+        { email }
+      );
+    } catch (error) {
+      console.log("error", error);
+    } finally {
+      setIsOTP(false);
+    }
   };
 
   // Focus first input on mount
@@ -119,33 +128,48 @@ const VerifyOtp = ({
       <div className="w-full max-w-md space-y-8 rounded-lg bg-white p-6 shadow-md">
         <div className="space-y-2 text-center">
           <h1 className="text-2xl font-bold text-gray-900">
-            Verification Required
+            {isOTP ? "Email Required" : "Verification Required"}
           </h1>
           <p className="text-sm text-gray-600">
-            Enter the 4-digit code sent to your device
+            {isOTP
+              ? "Enter your email to resend OTP"
+              : "Enter the 4-digit code sent to your device"}
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form
+          onSubmit={isOTP ? handleResend : handleSubmit}
+          className="space-y-6"
+        >
           <div className="flex flex-col items-center space-y-4">
-            <div className="flex justify-center gap-2 md:gap-4">
-              {otp.map((digit, index) => (
-                <input
-                  key={index}
-                  ref={inputRefs[index]}
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  maxLength={1}
-                  value={digit}
-                  onChange={(e) => handleChange(index, e.target.value)}
-                  onKeyDown={(e) => handleKeyDown(index, e)}
-                  onPaste={index === 0 ? handlePaste : undefined}
-                  className="h-[1.2rem] w-[1.2rem] rounded-md border border-gray-300 text-center text-xl font-semibold md:h-[4rem] md:w-[4rem] focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
-                  aria-label={`Digit ${index + 1}`}
-                />
-              ))}
-            </div>
+            {isOTP ? (
+              <input
+                type="text"
+                value={email}
+                placeholder="Enter your email"
+                onChange={(e) => setEmail(e.target.value)}
+                className="h-[3rem] outline-0 border rounded border-gray-300  w-full p-2"
+              />
+            ) : (
+              <div className="flex justify-center gap-2 md:gap-4">
+                {otp.map((digit, index) => (
+                  <input
+                    key={index}
+                    ref={inputRefs[index]}
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={1}
+                    value={digit}
+                    onChange={(e) => handleChange(index, e.target.value)}
+                    onKeyDown={(e) => handleKeyDown(index, e)}
+                    onPaste={index === 0 ? handlePaste : undefined}
+                    className="h-[1.2rem] w-[1.2rem] rounded-md border border-gray-300 text-center text-xl font-semibold md:h-[4rem] md:w-[4rem] focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
+                    aria-label={`Digit ${index + 1}`}
+                  />
+                ))}
+              </div>
+            )}
 
             {error && (
               <p className="text-sm text-red-600" role="alert">
@@ -158,29 +182,30 @@ const VerifyOtp = ({
                 {success}
               </p>
             )} */}
-
-            {/* <div className="text-sm text-gray-600">
-              Didn't receive a code?{" "}
-              <button
-                type="button"
-                onClick={handleResend}
-                className="text-blue-600 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
-              >
-                Resend
-              </button>
-            </div> */}
+            {!isOTP && (
+              <div className="text-sm text-gray-600">
+                Didn't receive a code?{" "}
+                <button
+                  type="button"
+                  onClick={() => setIsOTP(true)}
+                  className="text-blue-600 cursor-pointer hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50"
+                >
+                  Resend
+                </button>
+              </div>
+            )}
           </div>
 
           <button
             type="submit"
             disabled={isVerifying}
-            className={`w-full rounded-md bg-blue-600 py-2 text-white transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 ${
+            className={`w-full rounded-md cursor-pointer bg-blue-600 py-2 text-white transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 ${
               isVerifying
                 ? "cursor-not-allowed bg-blue-400"
                 : "hover:bg-blue-700"
             }`}
           >
-            {isVerifying ? "Verifying..." : "Verify"}
+            {isOTP ? "Send Email" : isVerifying ? "Verifying..." : "Verify"}
           </button>
         </form>
       </div>

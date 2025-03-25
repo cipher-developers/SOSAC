@@ -38,7 +38,7 @@ const SignIn = () => {
         navigate("/dashboard");
       } else if (response.status === 422) {
         setTFAState(true);
-        setTFAToken(response.data.token);
+        setTFAToken(response?.data.token);
       }
     } catch (error) {
       toast.error("Login Failed!");

@@ -1,11 +1,52 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { LoginDTO } from "../../../generated/models/LoginDTO";
 import { NewButton } from "../../components/Button";
 import Input, { Checkbox } from "../../components/Inputs";
 import { images } from "../../images";
+import {
+  AuthError,
+  friendlyMessages,
+  signInWithGoogle,
+} from "../../utils/firebase";
+import { User } from "firebase/auth";
 
 const SignInUi = ({ formik }: { formik: any }) => {
   const [agreedToTerms, setAgreedToTerms] = useState<boolean>(false);
+  const [user, setUser] = useState<User | undefined>();
+  const [authError, setAuthError] = useState<AuthError>({
+    code: "",
+    message: "",
+    isError: false,
+  });
+
+  const handleGoogleSignIn = async () => {
+    try {
+      const user = await signInWithGoogle();
+      formik.setFieldValue("email", user.email);
+      formik.setFieldValue("name", user.displayName);
+      formik.setFieldValue("password", user.uid);
+      formik.setFieldValue("provider", LoginDTO.provider.GOOGLE);
+
+      const token = await user?.getIdToken();
+      if (token) {
+        formik.handleSubmit();
+      }
+    } catch (error: any) {
+      console.error("Google sign-in failed:", error);
+      setAuthError({
+        code: error.code,
+        message: friendlyMessages[error.code] || friendlyMessages.default,
+        isError: true,
+      });
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault(); // This prevents page refresh
+    formik.setFieldValue("provider", LoginDTO.provider.EMAIL);
+    formik.handleSubmit();
+  };
 
   return (
     <div className="flex w-full flex-col items-center justify-center min-h-screen bg-white p-4">
@@ -20,10 +61,20 @@ const SignInUi = ({ formik }: { formik: any }) => {
           </p>
         </div>
 
-        <button className="flex cursor-pointer  w-full items-center bg-[#F4F7FE] justify-center gap-2 rounded-md  px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-[#F4F7FE]/50">
+        <button
+          onClick={handleGoogleSignIn}
+          className="flex cursor-pointer  w-full items-center bg-[#F4F7FE] justify-center gap-2 rounded-md  px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-[#F4F7FE]/50"
+        >
           <images.Google className="w-6 h-6" />
           Sign in with Google
         </button>
+        <div className="w-full flex justify-center ">
+          {authError.isError && (
+            <span className="text-red-500 text-center">
+              {authError.message}
+            </span>
+          )}
+        </div>
 
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
@@ -34,7 +85,7 @@ const SignInUi = ({ formik }: { formik: any }) => {
           </div>
         </div>
 
-        <form onSubmit={formik.handleSubmit} className="mt-8 space-y-6">
+        <form onSubmit={handleSubmit} className="mt-8 space-y-6">
           <div className="space-y-4">
             <div>
               <Input
@@ -97,7 +148,7 @@ const SignInUi = ({ formik }: { formik: any }) => {
             </div>
             <div className="text-sm">
               <Link
-                to="/forgotPassword"
+                to="/forgot-password"
                 className="font-medium text-red-600 hover:text-red-500"
               >
                 Forgot Password

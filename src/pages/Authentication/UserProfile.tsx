@@ -15,7 +15,7 @@ import {
 import { GlobalContext } from "../../Context/Context";
 
 const UserProfile = () => {
-  const { logoutUser } = useContext(GlobalContext);
+  const { logoutUser, setUser } = useContext(GlobalContext);
   const navigate = useNavigate();
   const [loading, setLoading] = useState<boolean>(false);
   const [step, setStep] = useState<number>(1);
@@ -46,7 +46,7 @@ const UserProfile = () => {
       } = formik.values;
 
       try {
-        const response = await TenantService.tenantControllerUpdateUserTenant({
+        const response = await TenantService.tenantControllerCreateUserTenant({
           organizationLogo,
           organizationName,
           numberOfLocations,
@@ -54,6 +54,10 @@ const UserProfile = () => {
         });
         if (response.status === 200) {
           toast.success(response.message || "Profile complete successful!");
+          const user = JSON.parse(localStorage.getItem("currentUser") || "{}");
+          user.isProfileComplete = true;
+          localStorage.setItem("currentUser", JSON.stringify(user));
+          setUser(user);
           navigate("/dashboard");
         }
       } catch (error) {
@@ -82,7 +86,7 @@ const UserProfile = () => {
       }
       try {
         const { address, phoneNumber, pointsOfContact, name } = formik.values;
-        const response = await UserService.userControllerUserUpdate({
+        const response = await UserService.userControllerUpdate({
           address,
           name,
           phoneNumber,
@@ -235,11 +239,11 @@ const UserProfile = () => {
               {formik.values.pointsOfContact?.map((contact, index) => (
                 <div
                   key={index}
-                  className="!flex items-center flex-col !w-full relative group"
+                  className="!flex tel-inputs items-center gap-1 justify-center !w-full relative group"
                 >
                   <PhoneInputs
                     placeholder="Phone Number"
-                    className="w-full"
+                    className="!w-full"
                     name="address"
                     onChange={(e: any) =>
                       formik.setFieldValue(`pointsOfContact.${index}.phone`, e)
@@ -253,7 +257,7 @@ const UserProfile = () => {
                   <button
                     type="button"
                     onClick={() => handleRemoveContact(index)}
-                    className="bg-black w-4 h-4 top-1 right-0 group-hover:flex hidden items-center justify-center absolute text-white rounded-full"
+                    className="bg-gray-500 w-4 h-4 flex absolute right-0 cursor-pointer bottom-4 items-center justify-center  text-white rounded-full"
                   >
                     x
                   </button>
