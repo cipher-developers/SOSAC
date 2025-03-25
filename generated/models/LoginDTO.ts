@@ -4,6 +4,7 @@
 /* eslint-disable */
 export type LoginDTO = {
     email: string;
+    name?: string;
     password: string;
     token?: string;
     verifiyotp?: string;

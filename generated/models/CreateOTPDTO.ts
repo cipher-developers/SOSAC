@@ -2,6 +2,8 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type CreateTfaDto = {
+export type CreateOTPDTO = {
+    email: string;
+    _id: string;
 };
 

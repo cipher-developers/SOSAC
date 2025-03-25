@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { GeneralResponse } from '../models/GeneralResponse';
+import type { General } from '../models/General';
 import type { UpdateUserDTO } from '../models/UpdateUserDTO';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
@@ -10,12 +10,12 @@ import { request as __request } from '../core/request';
 export class UserService {
     /**
      * @param requestBody
-     * @returns GeneralResponse User Profile Complete Successfully
+     * @returns General
      * @throws ApiError
      */
-    public static userControllerUserUpdate(
+    public static userControllerUpdate(
         requestBody: UpdateUserDTO,
-    ): CancelablePromise<GeneralResponse> {
+    ): CancelablePromise<General> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/user/profile',

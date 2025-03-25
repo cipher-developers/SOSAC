@@ -3,27 +3,34 @@
 /* tslint:disable */
 /* eslint-disable */
 import type { ChangePasswordDTO } from '../models/ChangePasswordDTO';
+import type { CreateOTPDTO } from '../models/CreateOTPDTO';
 import type { ForgetPasswordDTO } from '../models/ForgetPasswordDTO';
 import type { GeneralResponse } from '../models/GeneralResponse';
 import type { LoginDTO } from '../models/LoginDTO';
+import type { LoginSuccessResponse } from '../models/LoginSuccessResponse';
 import type { ResendOtpDTO } from '../models/ResendOtpDTO';
 import type { ResetPasswordDTO } from '../models/ResetPasswordDTO';
 import type { SignupDTO } from '../models/SignupDTO';
 import type { SignupReturnType } from '../models/SignupReturnType';
 import type { SuccessResponse } from '../models/SuccessResponse';
+import type { TFAResponse } from '../models/TFAResponse';
+import type { TFAResponseType } from '../models/TFAResponseType';
 import type { VerifyOTPDTO } from '../models/VerifyOTPDTO';
+import type { VerifyPasswordDTO } from '../models/VerifyPasswordDTO';
+import type { VerifyTokenReturn } from '../models/VerifyTokenReturn';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
 import { request as __request } from '../core/request';
 export class AuthenticationService {
     /**
      * @param requestBody
-     * @returns any
+     * @returns LoginSuccessResponse User logged in successfully
+     * @returns TFAResponse 2FA required
      * @throws ApiError
      */
     public static authControllerLogin(
         requestBody: LoginDTO,
-    ): CancelablePromise<Record<string, any>> {
+    ): CancelablePromise<LoginSuccessResponse | TFAResponse> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/login',
@@ -33,13 +40,43 @@ export class AuthenticationService {
     }
     /**
      * @param requestBody
-     * @returns GeneralResponse User successfully logged in
-     * @returns SignupReturnType
+     * @returns VerifyTokenReturn Token Create SuccessFully
+     * @returns TFAResponseType
+     * @throws ApiError
+     */
+    public static authControllerCreate(
+        requestBody: CreateOTPDTO,
+    ): CancelablePromise<VerifyTokenReturn | TFAResponseType> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/auth/create-two-factor-auth',
+            body: requestBody,
+            mediaType: 'application/json',
+        });
+    }
+    /**
+     * @param requestBody
+     * @returns VerifyTokenReturn Token Verify SuccessFully
+     * @throws ApiError
+     */
+    public static authControllerVerifyOtp(
+        requestBody: VerifyOTPDTO,
+    ): CancelablePromise<VerifyTokenReturn> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/auth/verify-two-factor-auth',
+            body: requestBody,
+            mediaType: 'application/json',
+        });
+    }
+    /**
+     * @param requestBody
+     * @returns SignupReturnType User successfully logged in
      * @throws ApiError
      */
     public static authControllerSignup(
         requestBody: SignupDTO,
-    ): CancelablePromise<GeneralResponse | SignupReturnType> {
+    ): CancelablePromise<SignupReturnType> {
         return __request(OpenAPI, {
             method: 'POST',
             url: '/api/v1/auth/signup',
@@ -165,7 +202,7 @@ export class AuthenticationService {
      * @throws ApiError
      */
     public static authControllerVerifyPasswordResetOtp(
-        requestBody: VerifyOTPDTO,
+        requestBody: VerifyPasswordDTO,
     ): CancelablePromise<SuccessResponse> {
         return __request(OpenAPI, {
             method: 'POST',
