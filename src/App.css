@@ -17,3 +17,8 @@
 .custom-scrollbar {
   -ms-overflow-style: none; /* IE and Edge */
 }
+
+.tel-inputs .react-tel-input{
+  width: 95% !important;
+    }
+    
