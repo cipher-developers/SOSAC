@@ -41,7 +41,9 @@ const SignIn = () => {
         setTFAToken(response?.data.token);
       }
     } catch (error) {
-      toast.error("Login Failed!");
+      const errorMessage =
+        error instanceof Error ? error.message : "An unknown error occurred";
+      toast.error(`Login Failed! : ${errorMessage}`);
     } finally {
       setLoading(false);
       setSubmitting(false);
