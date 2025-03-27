@@ -17,8 +17,10 @@ const SignInUi = ({ formik, loading }: { formik: any; loading: boolean }) => {
     message: "",
     isError: false,
   });
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   const handleGoogleSignIn = async () => {
+    setGoogleLoading(true);
     try {
       const user = await signInWithGoogle();
       formik.setFieldValue("email", user.email);
@@ -38,6 +40,7 @@ const SignInUi = ({ formik, loading }: { formik: any; loading: boolean }) => {
         isError: true,
       });
     }
+    setGoogleLoading(false);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -61,10 +64,11 @@ const SignInUi = ({ formik, loading }: { formik: any; loading: boolean }) => {
 
         <button
           onClick={handleGoogleSignIn}
-          className="flex cursor-pointer  w-full items-center bg-[#F4F7FE] justify-center gap-2 rounded-md  px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-[#F4F7FE]/50"
+          disabled={googleLoading}
+          className={`flex cursor-pointer  w-full items-center bg-[#F4F7FE] disabled:bg-gray-400 disabled:cursor-not-allowed justify-center gap-2 rounded-md  px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-[#F4F7FE]/50`}
         >
           <images.Google className="w-6 h-6" />
-          Sign in with Google
+          {googleLoading ? "Processing..." : `Sign in with Google`}
         </button>
         <div className="w-full flex justify-center ">
           {authError.isError && (
