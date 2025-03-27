@@ -1,1 +1,2 @@
+# runing build on every commit
 npm run build
