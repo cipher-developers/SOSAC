@@ -4,33 +4,29 @@ on:
     branches:
       - main # Adjust the branch name as needed
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
-    steps:
-      # - name: Install sshx
-      #   run: |
-      #     curl -sSf https://sshx.io/get | sh
 
-      # - name: Run sshx
-      #   run: |
-      #     sshx
-      - name: Install SSH Client
-        run: sudo apt-get install openssh-client -y
-      - name: SSH into Server and Pull Changes
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.DEV_SSH_HOST }}
-          username: ${{ secrets.DEV_SSH_USERNAME }}
-          key: ${{ secrets.DEV_SSH_KEY }}
-          port: 22 # Adjust if needed
-          script: |
-            cd ~/ranavo/ranavo-chatapp
-            git pull
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Create Private Key File
+        run: |
+          echo "${{ secrets.DEV_SSH_KEY }}" > private_key.pem
+          chmod 600 private_key.pem
+
+      - name: SSH into EC2 and Deploy
+        run: |
+          ssh -i private_key.pem -o StrictHostKeyChecking=no ${{ secrets.DEV_SSH_USERNAME }}@${{ secrets.DEV_SSH_HOST }} << 'EOF'
             set -e
-            cd ~/ranavo/ranavo-chatapp
+            cd /home/ubuntu/aloai-fe || exit 1
+            export PATH=/home/ubuntu/.nvm/versions/node/v22.14.0/bin:$PATH
             git stash
             git fetch
             git checkout ${{ github.head_ref }}
             git pull origin ${{ github.head_ref }}
             npm install 
             npm run build:dev
+            echo "All Done!"
+          EOF
