@@ -34,11 +34,15 @@ const SignIn = () => {
       });
       if (response.status === 200) {
         toast.success(response.message || "Login successful!");
-        loginUser(response?.data);
+        if ("data" in response) {
+          loginUser(response?.data);
+        }
         navigate("/dashboard");
       } else if (response.status === 422) {
         setTFAState(true);
-        setTFAToken(response?.data.token);
+        if ("data" in response) {
+          setTFAToken(response.data.token);
+        }
       }
     } catch (error) {
       const errorMessage =
@@ -59,7 +63,7 @@ const SignIn = () => {
   return (
     <>
       {tfaState && <VerifyOtp setOtp={setOtp} otp={otp} formik={formik} />}
-      <SignInUi formik={formik} />;
+      <SignInUi formik={formik} loading={loading} />;
     </>
   );
 };

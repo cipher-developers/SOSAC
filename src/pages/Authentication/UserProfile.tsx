@@ -236,7 +236,7 @@ const UserProfile = () => {
                 />
               </div>
 
-              {formik.values.pointsOfContact?.map((contact, index) => (
+              {formik.values.pointsOfContact?.map((_contact, index) => (
                 <div
                   key={index}
                   className="!flex tel-inputs items-center gap-1 justify-center !w-full relative group"

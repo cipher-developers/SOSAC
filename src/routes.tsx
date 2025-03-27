@@ -7,7 +7,6 @@ import AuthLayout from "./pages/Authentication/components/AuthLayout/AuthLayout"
 import ConfirmPassword from "./pages/Authentication/ConfirmPassword";
 import ForgotPassword from "./pages/Authentication/ForgotPassword";
 
-import PasswordReset from "./pages/Authentication/PasswordReset";
 import SignIn from "./pages/Authentication/SignIn";
 import Signup from "./pages/Authentication/SignUp";
 import UserProfile from "./pages/Authentication/UserProfile";

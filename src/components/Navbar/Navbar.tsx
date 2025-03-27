@@ -1,7 +1,7 @@
-import React, { useContext, useState } from "react";
-import { images } from "../../images";
-import { GlobalContext } from "../../Context/Context";
+import { useContext, useState } from "react";
 import { AuthenticationService } from "../../../generated/services/AuthenticationService";
+import { GlobalContext } from "../../Context/Context";
+import { images } from "../../images";
 import Breadcrumb from "../Breadcrumb";
 
 const Navbar = () => {

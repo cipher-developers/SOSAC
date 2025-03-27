@@ -19,7 +19,6 @@ const VerifyOtp = ({
   // const [otp, setOtp] = useState<string[]>(["", "", "", ""]);
   const [isVerifying, setIsVerifying] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<string | null>(null);
   const [isOTP, setIsOTP] = useState(false);
   const [email, setEmail] = useState<string>("");
   // Create refs for each input
@@ -29,7 +28,6 @@ const VerifyOtp = ({
     useRef<HTMLInputElement>(null),
     useRef<HTMLInputElement>(null),
   ];
-
   // Handle input change
   const handleChange = (index: number, value: string) => {
     // Only allow numbers
@@ -80,7 +78,6 @@ const VerifyOtp = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setSuccess(null);
 
     const otpValue = otp.join("");
 
@@ -92,7 +89,6 @@ const VerifyOtp = ({
     setIsVerifying(true);
     try {
       formik.handleSubmit();
-      setSuccess("OTP verified successfully");
 
       // Redirect or perform next steps after verification
     } catch (error) {
@@ -107,10 +103,7 @@ const VerifyOtp = ({
     e.preventDefault(); // This prevents page refresh
 
     try {
-      const response = await AuthenticationService.authControllerResendOtp(
-        "otp",
-        { email }
-      );
+      await AuthenticationService.authControllerResendOtp("otp", { email });
     } catch (error) {
       console.log("error", error);
     } finally {

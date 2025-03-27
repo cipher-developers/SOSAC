@@ -12,11 +12,11 @@ interface GlobalContextType {
   setUser: any;
 }
 
-function useForceUpdate() {
-  const [value, setValue] = useState(0);
-  return () => setValue((value) => value + 1);
-  console.log(value);
-}
+// function useForceUpdate() {
+//   const [value, setValue] = useState(0);
+//   return () => setValue((value) => value + 1);
+//   console.log(value);
+// }
 
 export const GlobalContext = createContext<GlobalContextType>({
   user: null,

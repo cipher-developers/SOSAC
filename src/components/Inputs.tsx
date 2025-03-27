@@ -44,7 +44,7 @@ const Input: React.FC<InputProps> = ({
         value={value} // Bind to Formik's state
         onChange={onChange} // Set specific field value
         onBlur={onBlur}
-        // required={required}
+        required={required}
         className={`${className} p-2 border ${
           error && touched && "!border-red-500"
         } border-gray-200 rounded-xl outline-0 h-[3rem] w-full`}
@@ -107,6 +107,7 @@ export const PhoneInputs = ({
   touched?: any;
   onBlur?: any;
 }) => {
+  console.log(placeholder, name, className);
   return (
     <div className="w-full flex flex-col gap-0.5">
       <label className="text-sm mb-2 font-medium">{label}</label>
@@ -180,7 +181,7 @@ export const FileUpload: React.FC<File> = ({
         value={value} // Bind to Formik's state
         // onChange={onChange} // Set specific field value
         onBlur={onBlur}
-        // required={required}
+        required={required}
         className={`${className} ${
           error && touched && "border-red-500"
         } p-2 border border-gray-200 rounded-xl outline-0 h-[3rem] w-full`}

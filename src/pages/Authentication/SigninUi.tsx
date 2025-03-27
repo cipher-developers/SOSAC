@@ -9,11 +9,9 @@ import {
   friendlyMessages,
   signInWithGoogle,
 } from "../../utils/firebase";
-import { User } from "firebase/auth";
 
-const SignInUi = ({ formik }: { formik: any }) => {
+const SignInUi = ({ formik, loading }: { formik: any; loading: boolean }) => {
   const [agreedToTerms, setAgreedToTerms] = useState<boolean>(false);
-  const [user, setUser] = useState<User | undefined>();
   const [authError, setAuthError] = useState<AuthError>({
     code: "",
     message: "",
@@ -157,6 +155,7 @@ const SignInUi = ({ formik }: { formik: any }) => {
           </div>
 
           <NewButton
+            loading={loading}
             type="submit"
             className="w-full bg-blue-500 hover:bg-blue-600"
           >

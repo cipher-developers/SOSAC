@@ -12,7 +12,6 @@ import { LoginDTO } from "../../../generated/models/LoginDTO";
 
 // import { Coffee } from "lucide-react"
 const SignUpUi = ({ formik, loading }: { formik: any; loading: boolean }) => {
-  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [authError, setAuthError] = useState<AuthError>({
     code: "",
     message: "",

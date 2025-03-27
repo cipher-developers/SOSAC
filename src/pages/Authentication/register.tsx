@@ -28,6 +28,7 @@ const SignUp = () => {
     email: "",
     address: "",
     password: "",
+    termAndCondition: false,
   };
 
   const handleSubmit = async (values: SignupDTO, { setSubmitting }: any) => {

@@ -1,5 +1,3 @@
-import React from "react";
-
 import AuthPreview from "./AuthPreview";
 import { Outlet } from "react-router-dom";
 
