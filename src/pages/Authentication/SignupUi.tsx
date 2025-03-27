@@ -3,16 +3,59 @@ import { Link } from "react-router-dom";
 import Input, { Checkbox } from "../../components/Inputs";
 import { NewButton } from "../../components/Button";
 import { images } from "../../images";
+import {
+  AuthError,
+  friendlyMessages,
+  signInWithGoogle,
+} from "../../utils/firebase";
+import { LoginDTO } from "../../../generated/models/LoginDTO";
 
 // import { Coffee } from "lucide-react"
 const SignUpUi = ({ formik, loading }: { formik: any; loading: boolean }) => {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [authError, setAuthError] = useState<AuthError>({
+    code: "",
+    message: "",
+    isError: false,
+  });
+
+  const handleGoogleSignUp = async () => {
+    try {
+      const user = await signInWithGoogle();
+      formik.setFieldValue("email", user.email);
+      // formik.setFieldValue("name", user.displayName);
+      formik.setFieldValue("password", user.uid);
+      formik.setFieldValue("confirmPassword", user.uid);
+      formik.setFieldValue("provider", LoginDTO.provider.GOOGLE);
+      formik.setFieldValue("termAndCondition", false);
+
+      const token = await user?.getIdToken();
+      if (token) {
+        formik.handleSubmit();
+      }
+    } catch (error: any) {
+      console.error("Google sign-in failed:", error);
+      setAuthError({
+        code: error.code,
+        message: friendlyMessages[error.code] || friendlyMessages.default,
+        isError: true,
+      });
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault(); // This prevents page refresh
+    formik.setFieldValue("provider", LoginDTO.provider.EMAIL);
+    formik.handleSubmit();
+  };
+
+  console.log("formik", formik.values);
 
   return (
     <div className="w-full max-w-md space-y-8">
       <div className="flex flex-col items-center">
-        <div className="mb-2 rounded-full bg-gray-100 p-3">
-          {/* <Coffee className="h-6 w-6" /> */}
+        <div className="mb-2 rounded-full  p-3">
+          <images.DarkLogo />
         </div>
         <h1 className="text-3xl font-bold  text-blue-500 font-poppins">
           Welcome
@@ -21,6 +64,7 @@ const SignUpUi = ({ formik, loading }: { formik: any; loading: boolean }) => {
 
       <div className="space-y-6">
         <button
+          onClick={handleGoogleSignUp}
           className="flex cursor-pointer  w-full items-center bg-[#F4F7FE] justify-center gap-2 rounded-md  px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-[#F4F7FE]/50"
           type="button"
         >
@@ -28,27 +72,21 @@ const SignUpUi = ({ formik, loading }: { formik: any; loading: boolean }) => {
           Sign up with Google
         </button>
 
+        <div className="w-full flex justify-center ">
+          {authError.isError && (
+            <span className="text-red-500 text-center">
+              {authError.message}
+            </span>
+          )}
+        </div>
+
         <div className="relative flex items-center">
           <div className="flex-grow border-t border-gray-300"></div>
           <span className="mx-4 flex-shrink text-sm text-gray-500">or</span>
           <div className="flex-grow border-t border-gray-300"></div>
         </div>
 
-        <form onSubmit={formik.handleSubmit} className="space-y-4">
-          <div className="space-y-1">
-            <Input
-              label="Name"
-              id="name"
-              type="name"
-              name="name"
-              placeholder="Your name"
-              value={formik.values.name} // Use formik values
-              onChange={(e) => formik.setFieldValue("name", e.target.value)} // Automatically updates Formik state
-              onBlur={formik.handleBlur} // Handles validation on blur
-              error={formik.errors?.name}
-              touched={formik.touched?.name}
-            />
-          </div>
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1">
             <Input
               label="Email"

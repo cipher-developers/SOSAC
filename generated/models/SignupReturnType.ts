@@ -3,7 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 import type { UserType } from './UserType';
-export type LoginReturnType = {
+export type SignupReturnType = {
     /**
      * User information
      */
@@ -12,5 +12,17 @@ export type LoginReturnType = {
      * Authentication token
      */
     token: string;
+    /**
+     * One-time password for authentication
+     */
+    otp: string;
+    /**
+     * API message
+     */
+    apiMessage: string;
+    /**
+     * Status code
+     */
+    status: number;
 };
 

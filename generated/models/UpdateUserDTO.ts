@@ -12,24 +12,9 @@ export type UpdateUserDTO = {
      */
     phoneNumber: string;
     /**
-     * List of Points of Contact
+     * User nmae
      */
+    name: string;
     pointsOfContact: Array<Record<string, any>>;
-    /**
-     * Organization Name
-     */
-    organizationName: string;
-    /**
-     * Organization Logo URL
-     */
-    organizationLogo: string;
-    /**
-     * Number of Locations
-     */
-    numberOfLocations: string;
-    /**
-     * Website URL
-     */
-    websiteURL: string;
 };
 

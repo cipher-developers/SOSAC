@@ -80,6 +80,21 @@ import AuthFile from "./assets/Auth/file.svg?react";
 // auth svg
 import InfoCircle from "./assets/Auth/info-circle.svg?react";
 
+// sidebar menu icons
+import TextLogo from "./assets/sidebar-menu-icons/textlogo.svg?react";
+import DarkLogo from "./assets/sidebar-menu-icons/logo-dark 1.svg?react";
+import AloDashboard from "./assets/sidebar-menu-icons/alodashboard.svg?react";
+import Menu from "./assets/sidebar-menu-icons/menu.svg?react";
+import Wallet from "./assets/sidebar-menu-icons/empty-wallet.svg?react";
+import Setting from "./assets/sidebar-menu-icons/setting-2.svg?react";
+import User from "./assets/sidebar-menu-icons/user.svg?react";
+
+// navbar
+import Notification from "./assets/navbar/notification.svg?react";
+import Mode from "./assets/navbar/sun.svg?react";
+import Search from "./assets/navbar/Addon.svg?react";
+import Moon from "./assets/navbar/moon.svg?react";
+import ProfileDownArrow from "./assets/navbar/shape.svg?react";
 export const images = {
   AuthImage,
   AuthImage1,
@@ -87,6 +102,24 @@ export const images = {
   AuthImage3,
   AuthImage4,
   // svgs
+  ProfileDownArrow: (props: React.SVGProps<SVGSVGElement>) => (
+    <ProfileDownArrow {...props} />
+  ),
+  Search: (props: React.SVGProps<SVGSVGElement>) => <Search {...props} />,
+  Moon: (props: React.SVGProps<SVGSVGElement>) => <Moon {...props} />,
+  Notification: (props: React.SVGProps<SVGSVGElement>) => (
+    <Notification {...props} />
+  ),
+  Mode: (props: React.SVGProps<SVGSVGElement>) => <Mode {...props} />,
+  DarkLogo: (props: React.SVGProps<SVGSVGElement>) => <DarkLogo {...props} />,
+  TextLogo: (props: React.SVGProps<SVGSVGElement>) => <TextLogo {...props} />,
+  AloDashboard: (props: React.SVGProps<SVGSVGElement>) => (
+    <AloDashboard {...props} />
+  ),
+  Menu: (props: React.SVGProps<SVGSVGElement>) => <Menu {...props} />,
+  Wallet: (props: React.SVGProps<SVGSVGElement>) => <Wallet {...props} />,
+  Setting: (props: React.SVGProps<SVGSVGElement>) => <Setting {...props} />,
+  User: (props: React.SVGProps<SVGSVGElement>) => <User {...props} />,
   AuthFile: (props: React.SVGProps<SVGSVGElement>) => <AuthFile {...props} />,
   Tick: (props: React.SVGProps<SVGSVGElement>) => <Tick {...props} />,
   PlusIcon: (props: React.SVGProps<SVGSVGElement>) => <PlusIcon {...props} />,
