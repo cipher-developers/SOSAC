@@ -2,24 +2,27 @@ import axios from "axios";
 import React, { createContext, useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
 import { socketListeners } from "../interfaces/socket.interface";
+import { User } from "../../generated/models/User";
 
 interface GlobalContextType {
-  user: any | null;
-  loginUser: (data: any) => void;
+  user: User | null;
+  updateUser: (data: User) => void;
+  loginUser: (data: User, token: string) => void;
   loading: boolean;
   socket: any;
   logoutUser: () => void;
 }
 
-function useForceUpdate() {
-  const [value, setValue] = useState(0);
-  return () => setValue((value) => value + 1);
-  console.log(value);
-}
+// function useForceUpdate() {
+//   const [value, setValue] = useState(0);
+//   return () => setValue((value) => value + 1);
+//   console.log(value);
+// }
 
 export const GlobalContext = createContext<GlobalContextType>({
   user: null,
   loginUser: () => {},
+  updateUser: () => {},
   loading: false,
   socket: null,
   logoutUser: () => {},
@@ -94,12 +97,12 @@ const Context = ({ children }: { children: React.ReactNode }) => {
     });
   };
 
-  const loginUser = (loginData: any) => {
-    setUser(loginData.data);
-    axios.defaults.headers.Authorization = `Bearer ${loginData.token}`;
+  const loginUser = (user: User, token: string) => {
+    setUser(user);
+    axios.defaults.headers.Authorization = `Bearer ${token}`;
 
-    localStorage.setItem("currentUser", JSON.stringify(loginData.data));
-    localStorage.setItem("currentUserToken", loginData.token);
+    localStorage.setItem("currentUser", JSON.stringify(user));
+    localStorage.setItem("currentUserToken", token);
   };
 
   const logoutUser = () => {
@@ -113,14 +116,21 @@ const Context = ({ children }: { children: React.ReactNode }) => {
     // Remove authorization header
     delete axios.defaults.headers.Authorization;
   };
+  const updateUser = (user: User) => {
+    setUser(user);
+    localStorage.setItem("currentUser", JSON.stringify(user));
+  };
+
   return (
     <GlobalContext.Provider
       value={{
         socket: socketRef.current, // for some reason socketRef isn't changing, so we had to pass socket.curent
         user,
+        updateUser, // just for checking
         logoutUser,
         loginUser,
         loading,
+        // breadcrumb,
       }}
     >
       {/* Here we want children to not-mount, so we can first load user properly then routes will stay same */}

@@ -1,1 +1,131 @@
 @import "tailwindcss";
+@layer theme, base, components, utilities;
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap'); */
+
+/* Apply Poppins globally */
+html {
+  font-family: "Poppins", sans-serif;
+}
+@theme {
+  /* Spacing */
+  /* --spacing-8: 8px;
+    --spacing-12: 12px;
+    --spacing-16: 16px;
+    --spacing-24: 24px;
+    --spacing-32: 32px;
+    --spacing-40: 40px;
+    --spacing-48: 48px;
+    --spacing-56: 56px;
+    --spacing-64: 64px;
+    --spacing-80: 80px;
+    --spacing-120: 120px;
+    --spacing-160: 160px;
+  
+    /* Box Shadows */
+  /*
+    --shadow-drop-2: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-drop-4: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --shadow-drop-6: 0 6px 12px rgba(0, 0, 0, 0.15);
+    --shadow-drop-8: 0 8px 16px rgba(0, 0, 0, 0.2);
+    --shadow-drop-12: 0 12px 24px rgba(0, 0, 0, 0.25);
+    --shadow-drop-16: 0 16px 32px rgba(0, 0, 0, 0.3);
+    --shadow-cards: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-contact-cards: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05); */
+
+
+
+
+  /* Colors */
+
+  /* cutome color */
+
+  --color-gray-1: #AEAEAE;
+  --color-menu-bg: #EBF8FF;
+  --color-menu-text: #A3AED0;
+
+  /* color
+    --color-primary: #1E40AF;
+    --color-primary-50: #E6FFFA;
+    --color-primary-100: #B2F5EA;
+    --color-primary-200: #81E6D9;
+    --color-primary-300: #4FD1C5;
+    --color-primary-400: #38B2AC;
+    --color-primary-500: #319795;
+    --color-primary-600: #2C7A7B;
+    --color-primary-700: #285E61;
+    --color-primary-800: #234E52;
+    --color-primary-900: #1D4044;
+
+    --color-secondary-50: #EBF8FF;
+    --color-secondary-100: #BEE3F8;
+    --color-secondary-200: #90CDF4;
+    --color-secondary-300: #63B3ED;
+    --color-secondary-400: #4299E1;
+    --color-secondary-500: #3182CE;
+    --color-secondary-600: #2B6CB0;
+    --color-secondary-700: #2C5282;
+    --color-secondary-800: #2A4365;
+    --color-secondary-900: #1A365D;
+  
+    --color-white-50: #FFFFFF;
+    --color-white-100: #FDFDFD;
+    --color-white-200: #FCFCFC;
+    --color-white-300: #FBFBFB;
+    --color-white-400: #FAFAFA;
+    --color-white-500: #F9F9F9;
+    --color-white-600: #E3E3E3;
+    --color-white-700: #B1B1B1;
+    --color-white-800: #898989;
+    --color-white-900: #696969;
+  
+    --color-black-50: #E7E7E7;
+    --color-black-100: #B6B6B6;
+    --color-black-200: #929292;
+    --color-black-300: #606060;
+    --color-black-400: #414141;
+    --color-black-500: #121212;
+    --color-black-600: #101010;
+    --color-black-700: #0D0D0D;
+    --color-black-800: #0A0A0A;
+    --color-black-900: #080808;
+  
+    --color-grey-50: #FAFAFC;
+    --color-grey-100: #EDE2F7;
+    --color-grey-200: #E2E8F0;
+    --color-grey-300: #CBD5E0;
+    --color-grey-400: #A0AEC0;
+    --color-grey-500: #718096;
+    --color-grey-600: #4A5568;
+    --color-grey-700: #2D3748;
+    --color-grey-800: #1A202C;
+    --color-grey-900: #171923;
+  
+    --color-warning-50: #FFFFF0;
+    --color-warning-100: #FEFCBF;
+    --color-warning-200: #FAF089;
+    --color-warning-300: #F6E05E;
+    --color-warning-400: #ECC94B;
+    --color-warning-500: #D69E2E;
+    --color-warning-600: #B7791F;
+    --color-warning-700: #975A16;
+    --color-warning-800: #744210;
+    --color-warning-900: #5F370E;
+  
+    --color-error-50: #FDE8E8;
+    --color-error-100: #FEB8B8;
+    --color-error-200: #E59696;
+    --color-error-300: #D56666;
+    --color-error-400: #D24848;
+    --color-error-500: #C71A1A;
+    --color-error-600: #B51818;
+    --color-error-700: #8D1212;
+    --color-error-800: #6D0E0E;
+    --color-error-900: #540B0B; */
+
+  /* Fonts */
+  --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+ 

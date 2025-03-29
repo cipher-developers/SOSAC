@@ -1,5 +1,3 @@
-import { CollectLeads } from "../../generated/models/CollectLeads";
-
 // Enums
 export enum EntryIcon {
   USE_AVATAR = "use-avatar",
@@ -75,7 +73,6 @@ export interface Greeting {
   chatWindowGreeting: string;
 }
 
-
 export interface ContactMethod {
   active: boolean;
   value: string | null;
@@ -91,7 +88,7 @@ export interface AgentHandOver {
 
 export interface Behaviour {
   greeting: Greeting;
-  collectLeads: CollectLeads;
+  collectLeads: any;
   quickQuestions: string[];
   chatbotPersonification: ChatbotPersonification;
   agentHandOver: AgentHandOver;

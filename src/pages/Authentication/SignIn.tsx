@@ -1,157 +1,234 @@
-import { Link } from "react-router-dom";
-import { Formik, Form, Field, ErrorMessage } from "formik";
-import * as Yup from "yup";
-import { AuthenticationService } from "../../../generated/services/AuthenticationService";
-import { useNavigate } from "react-router-dom";
+import { useFormik } from "formik";
 import { useContext, useState } from "react";
-import { GlobalContext } from "../../Context/Context";
-import Button from "../../components/Button";
-import { LoginDTO } from "../../../generated/models/LoginDTO";
+import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
-
+import { LoginDTO } from "../../../generated/models/LoginDTO";
+import { AuthenticationService } from "../../../generated/services/AuthenticationService";
+import { NewButton } from "../../components/Button";
+import Input, { Checkbox } from "../../components/Inputs";
+import { GlobalContext } from "../../Context/Context";
+import { images } from "../../images";
+import {
+  AuthError,
+  friendlyMessages,
+  signInWithGoogle,
+} from "../../utils/firebase";
+import {
+  loginInitialValues,
+  loginValidationSchema,
+} from "../../yup/auth-validations";
+import VerifyOtp from "./VerifyOtp";
 const SignIn = () => {
+  const { loginUser } = useContext(GlobalContext);
   const [loading, setLoading] = useState<boolean>(false);
 
-  const { loginUser } = useContext(GlobalContext);
-
-  const navigate = useNavigate();
-
-  const validationSchema = Yup.object({
-    email: Yup.string()
-      .email("Invalid email address")
-      .required("Email is required"),
-    password: Yup.string().required("Password is required"),
-  });
-
-  const initialValues: LoginDTO = {
-    email: "",
-    password: "",
-    provider: LoginDTO.provider.EMAIL
-  };
+  const [tfaState, setTFAState] = useState<boolean>(false);
 
   const handleSubmit = async (values: LoginDTO, { setSubmitting }: any) => {
     setLoading(true);
     setSubmitting(true);
-
     try {
-      const response = await AuthenticationService.authControllerLogin(values);
-      if (response && response.data) {
-        const { data } = response;
-
-        const userData = {
-          data: {
-            userId: data.user._id,
-            name: data.user.name,
-            email: data.user.email,
-            profilePicture: data.user.profilePicture,
-            address: data.user.address,
-          },
-          token: data.token,
-        };
-
-        loginUser(userData);
-        toast.success("Login successful");
-        navigate("/dashboard");
+      const response = await AuthenticationService.authControllerLogin({
+        ...values,
+      });
+      loginUser(response.data.user, response.data.accessToken);
+    } catch (error: any) {
+      if (error.body?.status === 422) {
+        setTFAState(true);
       } else {
-        throw new Error("Failed to login");
+        toast.error(error?.body?.message || "Login failed.");
       }
-    } catch (error) {
-      toast.error("Login Failed!");
     } finally {
       setLoading(false);
       setSubmitting(false);
     }
   };
 
+  const formik = useFormik({
+    initialValues: loginInitialValues,
+    validationSchema: loginValidationSchema,
+    onSubmit: handleSubmit,
+  });
+
   return (
-    <section className="bg-[#F3F0EC]">
-      <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
-        <div className="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0">
-          <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
-            <h1 className="text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
-              Login to your account
-            </h1>
-
-            <Formik
-              initialValues={initialValues}
-              validationSchema={validationSchema}
-              onSubmit={handleSubmit}
-            >
-              {({ isSubmitting, handleSubmit }) => (
-                <Form className="space-y-4 md:space-y-6">
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="block mb-2 text-sm font-medium text-gray-900"
-                    >
-                      Your email
-                    </label>
-                    <Field
-                      type="email"
-                      name="email"
-                      id="email"
-                      placeholder="name@company.com"
-                      className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg w-full p-2.5 outline-none"
-                    />
-                    <ErrorMessage
-                      name="email"
-                      component="div"
-                      className="text-red-500 text-sm mt-1"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="password"
-                      className="block mb-2 text-sm font-medium text-gray-900"
-                    >
-                      Password
-                    </label>
-                    <Field
-                      type="password"
-                      name="password"
-                      id="password"
-                      placeholder="••••••••"
-                      className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg w-full p-2.5"
-                    />
-                    <ErrorMessage
-                      name="password"
-                      component="div"
-                      className="text-red-500 text-sm mt-1"
-                    />
-                  </div>
-                  <div className="flex items-end justify-end">
-                    <Link
-                      to="/forgotPassword"
-                      className="text-sm font-medium text-primary-600 hover:underline dark:text-primary-500"
-                    >
-                      Forgot password?
-                    </Link>
-                  </div>
-                  {/* Submit button */}
-                  <Button
-                    loading={loading || isSubmitting}
-                    onClick={handleSubmit}
-                    value={<span className="ml-3">Sign In</span>}
-                  />
-
-                  <p className="text-sm font-light text-gray-500">
-                    Doesn't have an account?{" "}
-                    <Link
-                      to="/signup"
-                      className="font-medium text-primary-600 hover:underline"
-                    >
-                      Signup here
-                    </Link>
-                  </p>
-                </Form>
-              )}
-            </Formik>
-          </div>
-        </div>
-      </div>
-    </section>
+    <>
+      {tfaState && <VerifyOtp email={formik.values.email} />}
+      <SignInUi formik={formik} loading={loading} />;
+    </>
   );
 };
 
+const SignInUi = ({ formik, loading }: { formik: any; loading: boolean }) => {
+  const [agreedToTerms, setAgreedToTerms] = useState<boolean>(false);
+  const [authError, setAuthError] = useState<AuthError>({
+    code: "",
+    message: "",
+    isError: false,
+  });
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const { loginUser } = useContext(GlobalContext);
+  const handleGoogleSignIn = async () => {
+    setGoogleLoading(true);
+    try {
+      const user = await signInWithGoogle();
+      if (!user.email || !user.getIdToken()) throw new Error("hello");
+      const response = await AuthenticationService.authControllerGoogleLogin({
+        email: user.email,
+        token: await user.getIdToken(),
+      });
+      loginUser(response.data.user, response.data.accessToken);
+    } catch (error: any) {
+      toast.error(error?.body?.message);
+      setAuthError({
+        code: error.code,
+        message: friendlyMessages[error.code] || friendlyMessages.default,
+        isError: true,
+      });
+    }
+    setGoogleLoading(false);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault(); // This prevents page refresh
+    formik.handleSubmit();
+  };
+
+  return (
+    <div className="flex w-full flex-col items-center justify-center min-h-screen bg-white p-4">
+      <div className="w-full max-w-md space-y-8">
+        <div className="flex flex-col items-center">
+          <images.DarkLogo />
+          <h2 className="mt-6 text-3xl font-bold text-blue-500 font-poppins">
+            Welcome Back
+          </h2>
+          <p className="mt-2 text-sm text-gray-600">
+            Enter your user name and password to sign in
+          </p>
+        </div>
+
+        <button
+          onClick={handleGoogleSignIn}
+          disabled={googleLoading}
+          className={`flex cursor-pointer  w-full items-center bg-[#F4F7FE] disabled:bg-gray-400 disabled:cursor-not-allowed justify-center gap-2 rounded-md  px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-[#F4F7FE]/50`}
+        >
+          <images.Google className="w-6 h-6" />
+          {googleLoading ? "Processing..." : `Sign in with Google`}
+        </button>
+        <div className="w-full flex justify-center ">
+          {authError.isError && (
+            <span className="text-red-500 text-center">
+              {authError.message}
+            </span>
+          )}
+        </div>
+
+        <div className="relative">
+          <div className="absolute inset-0 flex items-center">
+            <span className="w-full border-t border-gray-300"></span>
+          </div>
+          <div className="relative flex justify-center text-sm">
+            <span className="px-2 bg-white text-gray-500">or</span>
+          </div>
+        </div>
+
+        <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+          <div className="space-y-4">
+            <div>
+              <Input
+                label="Email"
+                id="email"
+                name="email"
+                type="email"
+                placeholder="Your email address"
+                required
+                className="mt-1"
+                value={formik.values.email} // Use formik values
+                onChange={(e) => formik.setFieldValue("email", e.target.value)} // Automatically updates Formik state
+                onBlur={formik.handleBlur} // Handles validation on blur
+                error={formik.errors?.email}
+                touched={formik.touched?.email}
+              />
+            </div>
+            <div>
+              <Input
+                label="Password"
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Your password"
+                required
+                className="mt-1"
+                value={formik.values.password} // Use formik values
+                onChange={(e) =>
+                  formik.setFieldValue("password", e.target.value)
+                } // Automatically updates Formik state
+                onBlur={formik.handleBlur} // Handles validation on blur
+                error={formik.errors?.password}
+                touched={formik.touched?.password}
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between">
+            <div className="flex items-center">
+              {/* <Switch id="remember-me" /> */}
+              <div className="flex items-center space-x-2">
+                <Checkbox
+                  id="terms"
+                  checked={agreedToTerms}
+                  onCheckedChange={(checked) =>
+                    setAgreedToTerms(checked as boolean)
+                  }
+                />
+                <label
+                  htmlFor="terms"
+                  className="text-sm text-gray-700 leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                >
+                  Remember me
+                </label>
+              </div>
+              <label
+                htmlFor="remember-me"
+                className="ml-2 block text-sm text-gray-900"
+              ></label>
+            </div>
+            <div className="text-sm">
+              <Link
+                to="/forgot-password"
+                className="font-medium text-red-600 hover:text-red-500"
+              >
+                Forgot Password
+              </Link>
+            </div>
+          </div>
+
+          <NewButton
+            loading={loading}
+            type="submit"
+            className="w-full bg-blue-500 hover:bg-blue-600"
+          >
+            Sign in
+          </NewButton>
+        </form>
+
+        <p className="mt-5 text-center !text-sm text-gray-600">
+          Don't have an account?{" "}
+          <Link
+            to="signup"
+            className="font-medium text-blue-600 hover:text-blue-500"
+          >
+            Sign up
+          </Link>{" "}
+          or{" "}
+          <Link
+            to="#"
+            className="font-medium text-blue-600 hover:text-blue-500"
+          >
+            Need Help
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+};
 export default SignIn;

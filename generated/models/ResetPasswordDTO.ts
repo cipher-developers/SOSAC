@@ -3,7 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type ResetPasswordDTO = {
-    email: string;
+    encodedString: string;
     password: string;
 };
 

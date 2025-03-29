@@ -20,7 +20,7 @@ export class UploadsService {
     ): CancelablePromise<UploadsResponse | any> {
         return __request(OpenAPI, {
             method: 'POST',
-            url: '/uploads/{userId}/avatar',
+            url: '/api/v1/uploads/{userId}/avatar',
             formData: formData,
             mediaType: 'multipart/form-data',
         });

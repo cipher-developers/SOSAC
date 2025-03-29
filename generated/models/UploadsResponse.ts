@@ -2,11 +2,10 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { UplaodType } from './UplaodType';
+import type { UploadType } from './UploadType';
 export type UploadsResponse = {
-    success: boolean;
-    data: UplaodType;
-    message: string;
+    data: UploadType;
     status: number;
+    message: string;
 };
 

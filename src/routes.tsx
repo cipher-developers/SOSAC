@@ -1,13 +1,16 @@
 // routesConfig.js
-import { Navigate, Outlet } from "react-router-dom";
 import { ReactNode } from "react";
-import SignIn from "./pages/Authentication/SignIn";
-import SignUp from "./pages/Authentication/SignUp";
-import Dashboard from "./pages/Dashboard/Dashboard";
-import ForgotPassword from "./pages/Authentication/ForgotPassword";
-import ResetPassword from "./pages/Authentication/ResetPassword";
-import VerifyOtp from "./pages/Authentication/VerifyOtp";
+import { Navigate, Outlet } from "react-router-dom";
 import DefaultLayout from "./Layout/DefaultLayout";
+
+import AuthLayout from "./pages/Authentication/components/AuthLayout/AuthLayout";
+import ForgotPassword from "./pages/Authentication/ForgotPassword";
+
+import { User } from "../generated/models/User";
+import ResetPassword from "./pages/Authentication/ResetPassword";
+import SignIn from "./pages/Authentication/SignIn";
+import Signup from "./pages/Authentication/SignUp";
+import Dashboard from "./pages/Dashboard/Dashboard";
 
 export interface RouteConfig {
   path: string;
@@ -15,32 +18,39 @@ export interface RouteConfig {
   children?: RouteConfig[];
 }
 
-const DashboardRoutes = [{ path: "dashboard", element: <Dashboard /> }];
+const DashboardRoutes = [{ path: "", element: <Dashboard /> }];
 
-const routes = (currentUser: any): RouteConfig[] => [
-  { path: "*", element: <Navigate to="/login" /> },
+const routes = (currentUser: User | null): RouteConfig[] => [
+  { path: "*", element: <Navigate to="/auth" /> },
 
   {
     path: "/",
     element: !currentUser ? <Outlet /> : <Navigate to="/dashboard" />,
     children: [
-      { path: "forgotPassword", element: <ForgotPassword /> },
-      { path: "resetpassword/:email", element: <ResetPassword /> },
-      { path: "verifyotp/:email", element: <VerifyOtp /> },
-      { path: "login", element: <SignIn /> },
-      { path: "signup", element: <SignUp /> },
-      { path: "", element: <Navigate to="/login" /> },
+      { path: "forgot-password", element: <ForgotPassword /> },
+      { path: "reset-password/:encodedlink", element: <ResetPassword /> },
+      // { path: "aboutorg", element: <AboutOrg /> },
+      {
+        path: "auth",
+        element: <AuthLayout />,
+        children: [
+          { path: "", element: <SignIn /> },
+          { path: "signup", element: <Signup /> },
+        ],
+      },
+
+      { path: "", element: <Navigate to="/auth" /> },
     ],
   },
-
+  // Protected Routes (Require Authentication)
   {
-    path: "/",
-    element: currentUser ? <DefaultLayout /> : <Navigate to="/login" />,
+    path: "/dashboard",
+    element: currentUser ? <DefaultLayout /> : <Navigate to="/auth" />,
     children: DashboardRoutes,
   },
 
   // Additional Public Routes
-  { path: "/", element: <div /> },
+  // { path: "/", element: <div /> },
 ];
 
 export default routes;

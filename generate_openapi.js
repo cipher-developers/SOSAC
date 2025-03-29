@@ -10,7 +10,7 @@ const startGenerator = async () => {
   // ).toString('base64');
 
   const response = await axios.get(
-    `http://localhost:8100/api/docs-json`
+    `http://localhost:8200/api/docs-json`
     // {
     //   headers: {
     //     Authorization: `Basic ${encodedCredentials}`
