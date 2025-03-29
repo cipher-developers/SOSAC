@@ -1,8 +1,8 @@
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
-import Button from "../../components/Button";
+import { NewButton } from "../../components/Button";
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import { AuthenticationService } from "../../../generated/services/AuthenticationService";
 import { toast } from "react-toastify";
 
@@ -50,8 +50,8 @@ const ForgotPassword = () => {
         toast.success("Password Reset Successfully!");
         navigate("/login");
       }
-    } catch (error) {
-      toast.error("Failed!");
+    } catch (error: any) {
+      toast.error(error?.body?.message || "Failed");
     } finally {
       setLoading(false);
       setSubmitting(false);
@@ -59,10 +59,10 @@ const ForgotPassword = () => {
   };
 
   return (
-    <section className="bg-[#F3F0EC]">
-      <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
-        <div className="w-full p-6 bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md  sm:p-8">
-          <h2 className="mb-1 text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl">
+    <section className="bg-gray-50 min-h-screen flex items-center justify-center">
+      <div className="flex flex-col min-w-[500px] items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
+        <div className="w-full p-6 bg-white rounded-lg shadow md:mt-0 sm:max-w-md  sm:p-8">
+          <h2 className="mb-1 text-xl font-bold leading-tight tracking-tight text-blue-500 md:text-2xl">
             Change Password
           </h2>
 
@@ -116,11 +116,17 @@ const ForgotPassword = () => {
                 </div>
 
                 {/* Submit button */}
-                <Button
+                <NewButton
                   loading={loading || isSubmitting}
                   onClick={handleSubmit}
-                  value={<span className="ml-3">Confirm</span>}
-                />
+                >
+                  <span className="ml-3">Confirm</span>
+                </NewButton>
+                <Link to="/">
+                  <NewButton className="bg-white !text-blue-500 border-blue-500 border ">
+                    <span className="ml-3">Go Home</span>
+                  </NewButton>
+                </Link>
               </Form>
             )}
           </Formik>
