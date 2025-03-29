@@ -2,9 +2,10 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type TFAResponseType = {
-    status: number;
-    message: string;
-    token: string;
+import type { User } from './User';
+export type LoginResponseDTO = {
+    user: User;
+    accessToken: string;
+    refreshToken: string;
 };
 

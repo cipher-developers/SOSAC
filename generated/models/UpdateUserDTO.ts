@@ -2,6 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { PointsOfContact } from './PointsOfContact';
 export type UpdateUserDTO = {
     /**
      * User Address
@@ -15,6 +16,6 @@ export type UpdateUserDTO = {
      * User nmae
      */
     name: string;
-    pointsOfContact: Array<Record<string, any>>;
+    pointsOfContact: Array<PointsOfContact>;
 };
 

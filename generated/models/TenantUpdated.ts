@@ -2,7 +2,10 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type UplaodType = {
-    filePath: string;
+import type { Tenant } from './Tenant';
+export type TenantUpdated = {
+    data: Tenant;
+    status: number;
+    message: string;
 };
 

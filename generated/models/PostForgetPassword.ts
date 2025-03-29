@@ -2,9 +2,9 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type SuccessResponse = {
-    success: boolean;
-    apiMessage: string;
+export type PostForgetPassword = {
+    data: boolean;
     status: number;
+    message: string;
 };
 

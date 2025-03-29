@@ -3,12 +3,14 @@
 /* tslint:disable */
 /* eslint-disable */
 export type SignupDTO = {
-    termAndCondition: boolean;
     email: string;
-    name?: string;
-    phone?: number;
-    address?: string;
-    profilePicture?: string;
     password: string;
+    provider?: SignupDTO.provider;
 };
+export namespace SignupDTO {
+    export enum provider {
+        GOOGLE = 'google',
+        EMAIL = 'email',
+    }
+}
 

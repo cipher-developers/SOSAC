@@ -1,15 +1,19 @@
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import Button from "../../components/Button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { ResetPasswordDTO } from "../../../generated/models/ResetPasswordDTO";
 import { AuthenticationService } from "../../../generated/services/AuthenticationService";
 import { toast } from "react-toastify";
 
 const ForgotPassword = () => {
-  const { email } = useParams();
+  const { encodedlink } = useParams();
+
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!encodedlink) navigate("/");
+  }, []);
 
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -22,31 +26,30 @@ const ForgotPassword = () => {
       .required("Confirm Password is required"),
   });
 
-  const initialValues: ResetPasswordDTO = {
-    email: email || "",
+  const initialValues = {
     password: "",
+    confirmPassword: "",
   };
 
   const handleSubmit = async (
-    values: ResetPasswordDTO,
+    values: { password: any },
     { setSubmitting }: any
   ) => {
-    if (!email) {
-      return;
-    }
-
     setLoading(true);
     setSubmitting(true);
 
     try {
-      const requestBody: ResetPasswordDTO = {
-        email: email,
-        password: values.password,
-      };
+      if (encodedlink) {
+        const requestBody = {
+          // email: email,
+          encodedString: encodedlink,
+          password: values.password,
+        };
 
-      await AuthenticationService.authControllerResetPassword(requestBody);
-      toast.success("Password Reset Successfully!");
-      navigate("/login");
+        await AuthenticationService.authControllerResetPassword(requestBody);
+        toast.success("Password Reset Successfully!");
+        navigate("/login");
+      }
     } catch (error) {
       toast.error("Failed!");
     } finally {

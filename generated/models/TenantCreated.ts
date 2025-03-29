@@ -2,6 +2,10 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type VerifyTokenReturn = {
+import type { Tenant } from './Tenant';
+export type TenantCreated = {
+    data: Tenant;
+    status: number;
+    message: string;
 };
 

@@ -24,11 +24,8 @@ const SignUp = () => {
   });
 
   const initialValues: SignupDTO = {
-    name: "",
     email: "",
-    address: "",
     password: "",
-    termAndCondition: false,
   };
 
   const handleSubmit = async (values: SignupDTO, { setSubmitting }: any) => {

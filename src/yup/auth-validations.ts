@@ -1,7 +1,6 @@
 import * as Yup from "yup";
-import { LoginDTO } from "../../generated/models/LoginDTO";
 import { ForgetPasswordDTO } from "../../generated/models/ForgetPasswordDTO";
-import { SignupDTO } from "../../generated/models/SignupDTO";
+import { LoginDTO } from "../../generated/models/LoginDTO";
 export const userProfileInitialValues = {
   address: "",
   name: "",
@@ -56,7 +55,6 @@ export const userProfileValidationSchema = Yup.object({
 export const loginInitialValues: LoginDTO = {
   email: "",
   password: "",
-  provider: LoginDTO.provider.EMAIL,
 };
 export const loginValidationSchema = Yup.object({
   email: Yup.string()
@@ -65,19 +63,16 @@ export const loginValidationSchema = Yup.object({
   password: Yup.string()
     .min(8, "Password must be at least 8 characters")
     .required("Sorry, this password is incorrect"),
-  provider: Yup.mixed<LoginDTO.provider>()
-    .oneOf(Object.values(LoginDTO.provider))
-    .optional(),
+
   // confirmPassword: Yup.string()
   //   .oneOf([Yup.ref("password"), undefined], "Passwords must match")
   //   .required("Confirm password is required"),
 });
 
-export interface SignUpDTO extends SignupDTO {
+export interface SignUpDTO {
   email: string;
   password: string;
   confirmPassword: string;
-  provider?: LoginDTO.provider;
   termAndCondition: boolean;
 }
 export const signinValidationSchema = Yup.object({
@@ -87,9 +82,7 @@ export const signinValidationSchema = Yup.object({
   password: Yup.string()
     .min(8, "Password must be at least 8 characters")
     .required("Sorry, this password is incorrect"),
-  provider: Yup.mixed<LoginDTO.provider>()
-    .oneOf(Object.values(LoginDTO.provider))
-    .optional(),
+
   confirmPassword: Yup.string()
     .oneOf([Yup.ref("password"), undefined], "Passwords must match")
     .required("Confirm password is required"),
@@ -102,7 +95,6 @@ export const signinInitialValues: SignUpDTO = {
   email: "",
   password: "",
   confirmPassword: "",
-  provider: LoginDTO.provider.EMAIL,
   termAndCondition: false,
 };
 

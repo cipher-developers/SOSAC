@@ -2,10 +2,10 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type GeneralResponse = {
-    success: boolean;
-    data: Record<string, any>;
-    message: string;
+import type { User } from './User';
+export type UpdateProfile = {
+    data: User;
     status: number;
+    message: string;
 };
 

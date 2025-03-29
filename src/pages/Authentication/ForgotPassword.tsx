@@ -1,6 +1,6 @@
 import { useFormik } from "formik";
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { ForgetPasswordDTO } from "../../../generated/models/ForgetPasswordDTO";
 import { AuthenticationService } from "../../../generated/services/AuthenticationService";
@@ -15,22 +15,19 @@ import {
 const ForgotPassword = () => {
   const navigate = useNavigate();
 
-  const [loading, setLoading] = useState<boolean>(false);
-
+  const [loading, _setLoading] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
   const [countdown, setCountdown] = useState(0);
+  const [showNextUi, setshowNextUi] = useState(false);
 
   const handleSubmit = async (e: ForgetPasswordDTO) => {
-    setLoading(true);
+    // setLoading(true);
+    // setCountdown(60); // Start the countdown from 60 seconds
     setIsSubmitting(true);
-    setCountdown(60); // Start the countdown from 60 seconds
-    setIsSuccess(true);
     try {
-      const response = await AuthenticationService.authControllerForgetPassword(
-        "string",
-        e
-      );
+      await AuthenticationService.authControllerForgetPassword("string", e);
+      setshowNextUi(true);
+      return;
       if (countdown > 0) {
         const timer = setInterval(() => {
           setCountdown((prev) => prev - 1);
@@ -38,15 +35,12 @@ const ForgotPassword = () => {
         return () => clearInterval(timer); // Cleanup on unmount
       }
 
-      if (response.status === 200) {
-        toast.success(response?.data?.apiMessage || "Email sent to your email");
-        navigate(`/confirm-password`);
-      }
+      // navigate(`/confirm-password`);
     } catch (error) {
       console.log(error);
       toast.error(`Sending email failed due to : ${error}`);
     } finally {
-      setLoading(false);
+      // setLoading(false);
       setIsSubmitting(false);
     }
   };
@@ -71,13 +65,23 @@ const ForgotPassword = () => {
     },
   });
 
+  if (showNextUi) {
+    return (
+      <ConfirmEmail
+        reEnter={() => {
+          setshowNextUi(false);
+          formik.values.email = "";
+        }}
+      />
+    );
+  }
   return (
     <div className="flex h-screen items-center justify-center bg-gray-50 !p-10">
       <div className="relative w-[50%] h-[60%] rounded-lg flex items-center justify-center bg-white p-10 shadow-sm">
         <div className="flex flex-col items-center justify-center">
           <div className="absolute -top-20">
             <img
-              src={isSuccess ? images.AuthImage2 : images.AuthImage3}
+              src={false ? images.AuthImage2 : images.AuthImage3}
               alt="auth image"
               className="w-full h-full"
             />
@@ -136,21 +140,62 @@ const ForgotPassword = () => {
               </div>
             )}
           </form>
-          {!isSuccess && (
-            <div className="mt-6 text-center text-sm text-gray-600">
-              Already have an account?{" "}
-              <Link
-                to="/"
-                className="font-medium text-blue-500 hover:text-blue-600"
-              >
-                Sign in
-              </Link>
-            </div>
-          )}
         </div>
       </div>
     </div>
   );
 };
 
+const ConfirmEmail = ({ reEnter }: { reEnter: any }) => {
+  const navigate = useNavigate();
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+      <div className="w-full max-w-xl h-[50%] rounded-lg border border-gray-200 bg-white p-8 shadow-sm">
+        <div className="flex flex-col my-10 items-center space-y-6 gap-5 text-center">
+          <h1 className="text-2xl font-semibold text-gray-900">
+            Please check your inbox
+          </h1>
+
+          <div className="relative ">
+            <img
+              src={images.AuthImage4}
+              alt="auth image"
+              className="w-full h-full"
+            />
+          </div>
+
+          <p className="text-gray-700">
+            We sent a confirmation link to your email. Please check your inbox.
+          </p>
+
+          <div className="w-full space-y-4 pt-2">
+            <p className="text-sm text-gray-600">
+              Can&apos;t find the email? Check your spam folder!
+            </p>
+
+            <div className="pt-2 text-sm">
+              <span className="text-gray-600">
+                Wrong email address? Please{" "}
+              </span>
+              <div
+                onClick={() => reEnter()}
+                className="text-blue-500 hover:underline cursor-pointer"
+              >
+                re-enter email address
+              </div>
+              <span className="text-gray-600">.</span>
+            </div>
+          </div>
+          <NewButton
+            outline={true}
+            onClick={() => navigate(-1)} // ⬅️ Go back one step
+            className="flex-1 rounded-md  px-4 py-2 text-center text-sm font-medium  transition-colors "
+          >
+            Back
+          </NewButton>
+        </div>
+      </div>
+    </div>
+  );
+};
 export default ForgotPassword;

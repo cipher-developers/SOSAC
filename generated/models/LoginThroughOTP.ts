@@ -2,9 +2,10 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type General = {
-    success: boolean;
-    apiMessage: string;
+import type { LoginResponseDTO } from './LoginResponseDTO';
+export type LoginThroughOTP = {
+    data: LoginResponseDTO;
     status: number;
+    message: string;
 };
 

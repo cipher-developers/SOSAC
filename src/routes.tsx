@@ -4,12 +4,12 @@ import { Navigate, Outlet } from "react-router-dom";
 import DefaultLayout from "./Layout/DefaultLayout";
 
 import AuthLayout from "./pages/Authentication/components/AuthLayout/AuthLayout";
-import ConfirmPassword from "./pages/Authentication/ConfirmPassword";
 import ForgotPassword from "./pages/Authentication/ForgotPassword";
 
+import { User } from "../generated/models/User";
+import ResetPassword from "./pages/Authentication/ResetPassword";
 import SignIn from "./pages/Authentication/SignIn";
 import Signup from "./pages/Authentication/SignUp";
-import UserProfile from "./pages/Authentication/UserProfile";
 import Dashboard from "./pages/Dashboard/Dashboard";
 
 export interface RouteConfig {
@@ -20,29 +20,16 @@ export interface RouteConfig {
 
 const DashboardRoutes = [{ path: "", element: <Dashboard /> }];
 
-const routes = (currentUser: any): RouteConfig[] => [
+const routes = (currentUser: User | null): RouteConfig[] => [
   { path: "*", element: <Navigate to="/auth" /> },
 
   {
     path: "/",
-    element: !currentUser ? (
-      <Outlet />
-    ) : currentUser.isProfileComplete ? (
-      <Navigate to="/dashboard" />
-    ) : (
-      <Navigate to="/userprofile" />
-    ),
+    element: !currentUser ? <Outlet /> : <Navigate to="/dashboard" />,
     children: [
       { path: "forgot-password", element: <ForgotPassword /> },
-      // { path: "userprofile", element: <UserProfile /> },
-      // { path: "reset-password/:email", element: <PasswordReset /> },
-      // { path: "verify-otp/:email", element: <VerifyOtp /> },
+      { path: "reset-password/:encodedlink", element: <ResetPassword /> },
       // { path: "aboutorg", element: <AboutOrg /> },
-
-      {
-        path: "confirm-password",
-        element: <ConfirmPassword />,
-      },
       {
         path: "auth",
         element: <AuthLayout />,
@@ -58,20 +45,8 @@ const routes = (currentUser: any): RouteConfig[] => [
   // Protected Routes (Require Authentication)
   {
     path: "/dashboard",
-    element: currentUser ? (
-      currentUser.isProfileComplete ? (
-        <DefaultLayout />
-      ) : (
-        <Navigate to="/userprofile" />
-      )
-    ) : (
-      <Navigate to="/auth" />
-    ),
+    element: currentUser ? <DefaultLayout /> : <Navigate to="/auth" />,
     children: DashboardRoutes,
-  },
-  {
-    path: "/userprofile",
-    element: currentUser ? <UserProfile /> : <Navigate to="/auth" />,
   },
 
   // Additional Public Routes

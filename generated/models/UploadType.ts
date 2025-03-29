@@ -2,9 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { User } from './User';
-export type UserAndToken = {
-    user: User;
-    token: string;
+export type UploadType = {
+    filePath: string;
 };
 

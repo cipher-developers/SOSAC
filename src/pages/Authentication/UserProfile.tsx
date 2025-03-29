@@ -15,13 +15,13 @@ import {
 import { GlobalContext } from "../../Context/Context";
 
 const UserProfile = () => {
-  const { logoutUser, setUser } = useContext(GlobalContext);
+  const { logoutUser, user, updateUser } = useContext(GlobalContext);
   const navigate = useNavigate();
   const [loading, setLoading] = useState<boolean>(false);
   const [step, setStep] = useState<number>(1);
+
   const handleSubmit = async () => {
     if (step === 2) {
-      setLoading(true);
       // Validate Step 2 Fields
       await formik.validateForm();
       if (
@@ -44,30 +44,35 @@ const UserProfile = () => {
         numberOfLocations,
         websiteURL,
       } = formik.values;
-
       try {
-        const response = await TenantService.tenantControllerCreateUserTenant({
+        setLoading(true);
+        await TenantService.tenantControllerCreateUserTenant({
           organizationLogo,
           organizationName,
           numberOfLocations,
           websiteURL,
         });
-        if (response.status === 200) {
-          toast.success(response.message || "Profile complete successful!");
-          const user = JSON.parse(localStorage.getItem("currentUser") || "{}");
-          user.isProfileComplete = true;
-          localStorage.setItem("currentUser", JSON.stringify(user));
-          setUser(user);
-          navigate("/dashboard");
+
+        toast.success("Profile completed successful!");
+
+        if (user) {
+          updateUser({ ...user, isProfileComplete: true });
+        } else {
+          window.location.reload();
         }
+        // const user = JSON.parse(localStorage.getItem("currentUser") || "{}");
+        // user.isProfileComplete = true;
+        // localStorage.setItem("currentUser", JSON.stringify(user));
+        // setUser(user);
       } catch (error) {
-        toast.error(`Login failed due to :   ${error}`);
+        toast.error(`Failed to save organization information:   ${error}`);
       } finally {
         setLoading(false);
       }
     } else {
       // Validate Step 1 Fields
       await formik.validateForm();
+
       if (
         formik.errors.address ||
         formik.errors.phoneNumber ||
@@ -85,6 +90,7 @@ const UserProfile = () => {
         return;
       }
       try {
+        setLoading(true);
         const { address, phoneNumber, pointsOfContact, name } = formik.values;
         const response = await UserService.userControllerUpdate({
           address,
@@ -92,12 +98,8 @@ const UserProfile = () => {
           phoneNumber,
           pointsOfContact,
         });
-
-        if (response.status === 200) {
-          // toast.success(response.message || "Profile complete successful!");
-          // navigate("/dashboard");
-          setStep(step + 1);
-        }
+        updateUser({ ...user, ...response.data });
+        setStep(step + 1);
       } catch (error) {
         toast.error(`Login failed due to :   ${error}`);
       } finally {

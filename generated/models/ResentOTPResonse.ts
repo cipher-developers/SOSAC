@@ -2,9 +2,9 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { UserAndToken } from './UserAndToken';
-export type LoginSuccessResponse = {
-    data: UserAndToken;
+import type { User } from './User';
+export type ResentOTPResonse = {
+    data: User;
     status: number;
     message: string;
 };

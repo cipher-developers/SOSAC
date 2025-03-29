@@ -2,8 +2,8 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type CreateOTPDTO = {
+export type GoogleLoginDTO = {
     email: string;
-    _id: string;
+    token: string;
 };
 

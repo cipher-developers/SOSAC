@@ -2,14 +2,15 @@ import axios from "axios";
 import React, { createContext, useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
 import { socketListeners } from "../interfaces/socket.interface";
+import { User } from "../../generated/models/User";
 
 interface GlobalContextType {
-  user: any | null;
-  loginUser: (data: any) => void;
+  user: User | null;
+  updateUser: (data: User) => void;
+  loginUser: (data: User, token: string) => void;
   loading: boolean;
   socket: any;
   logoutUser: () => void;
-  setUser: any;
 }
 
 // function useForceUpdate() {
@@ -21,10 +22,10 @@ interface GlobalContextType {
 export const GlobalContext = createContext<GlobalContextType>({
   user: null,
   loginUser: () => {},
+  updateUser: () => {},
   loading: false,
   socket: null,
   logoutUser: () => {},
-  setUser: "",
 });
 
 const Context = ({ children }: { children: React.ReactNode }) => {
@@ -96,12 +97,12 @@ const Context = ({ children }: { children: React.ReactNode }) => {
     });
   };
 
-  const loginUser = (loginData: any) => {
-    setUser(loginData.data?.user);
-    axios.defaults.headers.Authorization = `Bearer ${loginData.data?.token}`;
+  const loginUser = (user: User, token: string) => {
+    setUser(user);
+    axios.defaults.headers.Authorization = `Bearer ${token}`;
 
-    localStorage.setItem("currentUser", JSON.stringify(loginData.data?.user));
-    localStorage.setItem("currentUserToken", loginData.data?.token);
+    localStorage.setItem("currentUser", JSON.stringify(user));
+    localStorage.setItem("currentUserToken", token);
   };
 
   const logoutUser = () => {
@@ -115,12 +116,17 @@ const Context = ({ children }: { children: React.ReactNode }) => {
     // Remove authorization header
     delete axios.defaults.headers.Authorization;
   };
+  const updateUser = (user: User) => {
+    setUser(user);
+    localStorage.setItem("currentUser", JSON.stringify(user));
+  };
+
   return (
     <GlobalContext.Provider
       value={{
         socket: socketRef.current, // for some reason socketRef isn't changing, so we had to pass socket.curent
         user,
-        setUser, // just for checking
+        updateUser, // just for checking
         logoutUser,
         loginUser,
         loading,
