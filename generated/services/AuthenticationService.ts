@@ -15,7 +15,6 @@ import type { ResetPasswordDTO } from '../models/ResetPasswordDTO';
 import type { SignupDTO } from '../models/SignupDTO';
 import type { SingUpResponse } from '../models/SingUpResponse';
 import type { VerifyOTPDTO } from '../models/VerifyOTPDTO';
-import type { VerifyPasswordDTO } from '../models/VerifyPasswordDTO';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
 import { request as __request } from '../core/request';
@@ -83,15 +82,15 @@ export class AuthenticationService {
     /**
      * @deprecated
      * @param encodedString
-     * @returns any User successfully logged in
+     * @returns any API Used to verify user after signup.
      * @throws ApiError
      */
-    public static authControllerUserVerified(
+    public static authControllerVerifyUser(
         encodedString: string,
     ): CancelablePromise<any> {
         return __request(OpenAPI, {
             method: 'POST',
-            url: '/api/v1/auth/user-verified/{encodedString}',
+            url: '/api/v1/auth/verify-user/{encodedString}',
             path: {
                 'encodedString': encodedString,
             },
@@ -143,23 +142,6 @@ export class AuthenticationService {
         });
     }
     /**
-     * @deprecated
-     * @param encodedString
-     * @returns any Validation Passed Successfully
-     * @throws ApiError
-     */
-    public static authControllerVerifyLink(
-        encodedString: string,
-    ): CancelablePromise<any> {
-        return __request(OpenAPI, {
-            method: 'GET',
-            url: '/api/v1/auth/verify-link/{encodedString}',
-            path: {
-                'encodedString': encodedString,
-            },
-        });
-    }
-    /**
      * @param requestBody
      * @returns any Password has been reset successfully
      * @throws ApiError
@@ -190,22 +172,6 @@ export class AuthenticationService {
             query: {
                 'type': type,
             },
-            body: requestBody,
-            mediaType: 'application/json',
-        });
-    }
-    /**
-     * @deprecated
-     * @param requestBody
-     * @returns any OTP has been verified successfully
-     * @throws ApiError
-     */
-    public static authControllerVerifyPasswordResetOtp(
-        requestBody: VerifyPasswordDTO,
-    ): CancelablePromise<any> {
-        return __request(OpenAPI, {
-            method: 'POST',
-            url: '/api/v1/auth/verify-otp',
             body: requestBody,
             mediaType: 'application/json',
         });

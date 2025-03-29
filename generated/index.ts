@@ -27,7 +27,7 @@ export type { PostForgetPassword } from './models/PostForgetPassword';
 export type { ResendOtpDTO } from './models/ResendOtpDTO';
 export type { ResentOTPResonse } from './models/ResentOTPResonse';
 export type { ResetPasswordDTO } from './models/ResetPasswordDTO';
-export { SignupDTO } from './models/SignupDTO';
+export type { SignupDTO } from './models/SignupDTO';
 export type { SingUpResponse } from './models/SingUpResponse';
 export type { StripePaymentMethodDTO } from './models/StripePaymentMethodDTO';
 export type { Tenant } from './models/Tenant';
@@ -42,7 +42,6 @@ export type { UploadsResponse } from './models/UploadsResponse';
 export type { UploadType } from './models/UploadType';
 export { User } from './models/User';
 export type { VerifyOTPDTO } from './models/VerifyOTPDTO';
-export type { VerifyPasswordDTO } from './models/VerifyPasswordDTO';
 
 export { AuthenticationService } from './services/AuthenticationService';
 export { StripeService } from './services/StripeService';
