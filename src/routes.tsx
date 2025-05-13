@@ -12,6 +12,8 @@ import SignIn from "./pages/Authentication/SignIn";
 import Signup from "./pages/Authentication/SignUp";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Home from "./pages/PublicPages/Home/Home";
+import About from "./pages/PublicPages/About/About";
+import Product from "./pages/PublicPages/Products/Product";
 
 export interface RouteConfig {
   path: string;
@@ -24,6 +26,8 @@ const DashboardRoutes = [{ path: "", element: <Dashboard /> }];
 const routes = (currentUser: User | null): RouteConfig[] => [
   { path: "*", element: <Navigate to="/auth" /> },
   { path: "/", element: <Home /> },
+  { path: "about", element: <About /> },
+  { path: "product", element: <Product /> },
   {
     path: "/",
     element: !currentUser ? <Outlet /> : <Navigate to="/dashboard" />,

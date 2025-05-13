@@ -1,0 +1,24 @@
+import sevenBanner from "../../../assets/About_img/SevenBanner.png";
+import header_shop_arrow from "../../../assets/east.svg";
+
+const SectionSeven = () => {
+  return (
+    <>
+      <div className="relative w-full">
+        <img src={sevenBanner} className="w-full h-auto " alt="" />
+
+        <div className="absolute  inset-0 flex flex-col items-center justify-center text-center text-white px-4">
+          <p className="text-[48px] w-[521px] font-semibold mb-6">
+            Join Us in Honoring Tradition
+          </p>
+          <button className="w-[321px] h-[40px] bg-[#CBAF7C] text-[#223422] rounded-[10px]  font-Archivo flex items-center justify-evenly gap-2">
+            Shop Frankincense Oil{" "}
+            <img src={header_shop_arrow} alt="" className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default SectionSeven;
