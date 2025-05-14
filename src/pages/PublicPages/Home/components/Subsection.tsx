@@ -124,19 +124,41 @@ const Sub_section = () => {
             </button>
           </div>
 
-          <div className="mt-[30px] flex flex-col md:flex-row items-center w-[90%] lg:py-20">
-            <div className="flex flex-col md:flex-row items-center justify-center lg:items-stretch lg:justify-between w-full">
-              {/* Image section: 45% width, no margin, full height */}
-              <div className="w-[70%] lg:w-[45%] flex justify-center md:justify-end">
+          {/* Responsive image/text section */}
+          <div className="mt-[30px] flex flex-col md:flex-row items-center overflow-hidden w-[90%] lg:py-20">
+            <div className="flex flex-col md:flex-row !overflow-hidden items-center justify-center lg:items-stretch lg:justify-between w-full">
+              {/* Image section: responsive width/height and rounded corners */}
+              <div className="w-full md:w-[45%] flex  !overflow-hidden justify-center md:justify-end">
                 <img
+                  style={{ overflow: "hidden" }}
                   src={banner_img}
                   alt=""
-                  className="w-full lg:max-w-[400px] h-full  min-h-[200px] rounded-t-2xl  lg:rounded-l-2xl object-cover"
+                  className="
+                   !overflow-hidden
+                    w-full
+                    md:h-full
+                    min-h-[200px]
+                    rounded-t-2xl
+                    sm:rounded-l-none
+                    lg:rounded-l-2xl
+                    lg:rounded-t-none
+                    object-cover
+                  "
                 />
               </div>
-              {/* Text section: 55% width, no margin, full height */}
-              <div className="lg:w-[55%] w-[70%] bg-[#CBAF7C] px-4 md:pl-6 md:pr-6 rounded-r-lg flex flex-col justify-center gap-y-2 pb-6 lg:pb-0 mb-6 lg:mb-0 lg:gap-y-6 h-full">
-                <p className="text-[5vw] md:text-[38px] lg:text-[58px]  w-full md:w-[548px] font-averia leading-tight">
+              {/* Text section: responsive width/height and rounded corners */}
+              <div
+                className="
+                  w-full md:w-[55%]
+                  bg-[#CBAF7C]
+                  px-4 md:pl-6 md:pr-6
+                  rounded-b-lg
+                  sm:rounded-b-none
+                  md:rounded-r-lg
+                  flex flex-col justify-center md:gap-y-2 md:pb-8  lg:mb-0 lg:gap-y-6 mb-2 lg:py-12 lg:pb-24 py-8  h-full
+                "
+              >
+                <p className="text-[5vw] md:text-[28px] lg:text-[58px]  w-full md:w-[548px] font-averia leading-tight">
                   Rooted in
                   <span className="text-[#794316]"> Somali Tradition </span>
                 </p>
@@ -146,7 +168,7 @@ const Sub_section = () => {
                   generations. This sacred tradition is at the heart of Lubaan
                   Roots.
                 </p>
-                <button className="lg:w-[80vw] w-[100%] max-w-[217px] h-[40px] bg-[#794316] text-[#CBAF7C] rounded-[10px] font-['Archivo'] flex items-center justify-center gap-2">
+                <button className="lg:w-[80vw] w-[100%] max-w-[217px] h-[40px] mt-6 bg-[#794316] text-[#CBAF7C] rounded-[10px] font-['Archivo'] flex items-center justify-center gap-2">
                   Explore Our Oil
                   <img src={header_shop_arrow} alt="" className="w-4 h-4" />
                 </button>
