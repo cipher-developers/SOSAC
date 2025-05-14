@@ -2,7 +2,7 @@ import header_shop_arrow from "../../../../assets/east.svg";
 import blog_1 from "../../../../assets/blog_1.svg";
 import blog_2 from "../../../../assets/blog_2.svg";
 import blog_3 from "../../../../assets/blog_3.svg";
-import group_24 from "../../../../assets/Group 2441.svg";
+
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import "swiper/css";
