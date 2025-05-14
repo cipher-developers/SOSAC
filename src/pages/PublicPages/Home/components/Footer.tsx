@@ -1,4 +1,5 @@
-// import React from "react";
+import { useState } from "react";
+
 import header_shop_arrow from "../../../../assets/east.svg";
 import image from "../../../../assets/Frame 1321314702.svg";
 import copywrite from "../../../../assets/copywrite.svg";
@@ -9,69 +10,144 @@ import linkdin_img from "../../../../assets/linkdin.svg";
 import curve_img from "../../../../assets/curve.svg";
 
 const Footer = () => {
-  return (
-    <>
-      <div className="bg-[#292E25] relative w-full h-[80vh] flex  justify-center items-start ">
-        <img src={curve_img} alt="" className="absolute w-full top-[250px]" />
-        <div className=" w-[1280px] h-[646px] flex flex-col items-center justify-center p-4 ">
-          <div className="text-center w-full flex flex-col items-center justify-center">
-            <p className="text-[62px] text-white ">
-              Join Our Journey of
-              {<span className="text-[#CBAF7C]"> Purity & Heritage</span>}
-            </p>
-            <p className="text-[30px] max-w-[70%] text-white">
-              Experience sacred frankincense, ethically harvested by Somali
-              communities
-            </p>
-            <button className="w-[217px] h-[56px]  bg-[#794316] text-[#CBAF7C] rounded-[10px] font-['Archivo'] flex items-center justify-around mt-10">
-              Shop Now
-              <img src={header_shop_arrow} alt="" />
-            </button>
-          </div>
+  const [openSection, setOpenSection] = useState<string | null>(null);
 
-          <div className="flex  justify-around   w-[1280px] pt-20">
-            <div className=" w-[400px]  p-4 space-y-2 text-white/40">
-              <img src={image} alt="" />
-              <p>info@lubaan.com</p>
-              <p>(+1) 2 8921 1100</p>
-              <p>Jakarta 456, Africa</p>
+
+  const toggleSection = (section: string): void => {
+    setOpenSection(openSection === section ? null : section);
+  };
+
+  return (
+    <footer className="bg-[#292E25] relative w-full pt-12 pb-4 flex flex-col items-center overflow-hidden">
+      {/* Curve background */}
+      <img
+        src={curve_img}
+        alt=""
+        className="absolute w-full left-0 top-[220px] md:top-[250px] pointer-events-none select-none"
+      />
+
+      {/* Main content */}
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto flex flex-col items-center px-4">
+        {/* Heading */}
+        <div className="text-center flex flex-col items-center justify-center mb-8">
+          <p className="text-[8vw] sm:text-[48px] md:text-[56px] lg:text-[62px] font-serif font-bold text-white leading-tight">
+            Join Our Journey Of
+            <span className="text-[#CBAF7C] font-serif font-bold">
+              {" "}
+              Purity & Heritage
+            </span>
+          </p>
+          <p className="text-[4vw] sm:text-[20px] md:text-[24px] max-w-[90vw] sm:max-w-[70%] text-white mt-2 mb-6">
+            Experience Sacred Frankincense, Ethically Harvested By Somali
+            Communities
+          </p>
+          <button className="w-[160px] sm:w-[217px] h-[44px] sm:h-[56px] bg-[#794316] text-[#CBAF7C] rounded-[10px] font-['Archivo'] flex items-center justify-center gap-2 mt-4 text-[16px] sm:text-[20px]">
+            Shop Now
+            <img src={header_shop_arrow} alt="" className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Footer links and info */}
+        <div className="w-full flex flex-row md:flex-row justify-between items-start gap-8 md:gap-0 mt-12 mb-6">
+          {/* Four columns: 1st col 30%, next 3 cols 70% on desktop, stacked on mobile */}
+          <div className="w-full flex flex-row md:flex-row">
+            {/* Logo & Contact - 30% desktop, full width mobile */}
+            <div className="w-full md:w-[35%] flex flex-col items-start p-0 md:pr-8 mb-8 md:mb-0">
+              <img
+                src={image}
+                alt="Lubaan Roots"
+                className="mb-2 w-[160px] sm:w-[180px]"
+              />
+              <p className="text-white/80 text-[15px]">info@lubaan.com</p>
+              <p className="text-white/80 text-[15px]">(+1) 2 8921 1100</p>
+              <p className="text-white/80 text-[15px]">Jakarta 456, Africa</p>
             </div>
-            <div className="  flex w-[800px] text-white/40">
-              <div className=" w-[244px]  p-4 space-y-2 ">
-                <p className="text-white">Resources</p>
-                <p>Blog Articles</p>
-                <p>Featured Products</p>
-                <p>FAQ’s</p>
+
+            {/* Resources, Events, About Us - 70% desktop, full width mobile */}
+            <div className="w-full md:w-[65%] flex flex-col md:flex-row justify-between text-white/80">
+              {/* Resources */}
+              <div className="min-w-[120px] flex-1 p-2">
+                <p
+                  className="text-white font-semibold mb-2 md:mb-2 cursor-pointer md:cursor-default"
+                  onClick={() => toggleSection("resources")}
+                >
+                  Resources
+                </p>
+                <div
+                  className={`${
+                    openSection === "resources" ? "block" : "hidden"
+                  } md:block`}
+                >
+                  <p className="mb-1">Blog Articles</p>
+                  <p className="mb-1">Featured Products</p>
+                  <p className="mb-1">FAQ’s</p>
+                </div>
               </div>
-              <div className=" w-[244px]  p-4 space-y-2">
-                <p className="text-white">Events</p>
-                <p>Calendar</p>
-                <p>Products</p>
-                <p>Challenges</p>
+
+              {/* Events */}
+              <div className="min-w-[120px] flex-1 p-2">
+                <p
+                  className="text-white font-semibold mb-2 md:mb-2 cursor-pointer md:cursor-default"
+                  onClick={() => toggleSection("events")}
+                >
+                  Events
+                </p>
+                <div
+                  className={`${
+                    openSection === "events" ? "block" : "hidden"
+                  } md:block`}
+                >
+                  <p className="mb-1">Calendar</p>
+                  <p className="mb-1">Products</p>
+                  <p className="mb-1">Challenges</p>
+                </div>
               </div>
-              <div className=" w-[244px]  p-4 space-y-2">
-                <p className="text-white">About Us</p>
-                <p>Our Mission</p>
-                <p>Vision</p>
-                <p>Community</p>
+
+              {/* About Us */}
+              <div className="min-w-[120px] flex-1 p-2">
+                <p
+                  className="text-white font-semibold mb-2 md:mb-2 cursor-pointer md:cursor-default"
+                  onClick={() => toggleSection("about")}
+                >
+                  About Us
+                </p>
+                <div
+                  className={`${
+                    openSection === "about" ? "block" : "hidden"
+                  } md:block`}
+                >
+                  <p className="mb-1">Our Mission</p>
+                  <p className="mb-1">Vision</p>
+                  <p className="mb-1">Community</p>
+                </div>
               </div>
-            </div>
-          </div>
-          <div className="flex items-center justify-between w-full pt-10 m-auto text-white/40">
-            <div className="flex">
-              <img src={copywrite} alt="" />
-              <p>Copyright All Rights Reserved 2025 © Lubaan Roots</p>
-            </div>
-            <div className="flex gap-5">
-              <img src={fb_img} alt="" />
-              <img src={twitter_img} alt="" />
-              <img src={insta_img} alt="" />
-              <img src={linkdin_img} alt="" />
             </div>
           </div>
         </div>
+
+        {/* Bottom: Copyright and Socials */}
+        <div className="flex flex-col md:flex-row items-center justify-between w-full border-t border-white/10 pt-6 gap-4">
+          <div className="flex items-center gap-2 text-white/60 text-[14px]">
+            <img src={copywrite} alt="copyright" className="w-5 h-5" />
+            <span>Copyright All Rights Reserved 2025 © Lubaan Roots</span>
+          </div>
+          <div className="flex gap-5 mt-2 md:mt-0">
+            <a href="#" aria-label="Facebook">
+              <img src={fb_img} alt="Facebook" className="w-7 h-7" />
+            </a>
+            <a href="#" aria-label="Twitter">
+              <img src={twitter_img} alt="Twitter" className="w-7 h-7" />
+            </a>
+            <a href="#" aria-label="Instagram">
+              <img src={insta_img} alt="Instagram" className="w-7 h-7" />
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <img src={linkdin_img} alt="LinkedIn" className="w-7 h-7" />
+            </a>
+          </div>
+        </div>
       </div>
-    </>
+    </footer>
   );
 };
 
