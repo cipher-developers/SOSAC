@@ -1,107 +1,121 @@
-// import React from "react";
-
 import fst_image from "../../../../assets/p4.svg";
 import snd_image from "../../../../assets/p5.svg";
 import trd_image from "../../../../assets/p6.svg";
 import frth_image from "../../../../assets/p7.svg";
-import rating from "../../../../assets/Rating.svg";
-import ratingno from "../../../../assets/number 4.svg";
 import header_shop_arrow from "../../../../assets/east.svg";
 import banner_img from "../../../../assets/Banner.svg";
+import { Star, StarHalf } from "lucide-react";
+
+const cards = [
+  {
+    img: fst_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating: 4.5,
+    ratingCount: 4,
+  },
+  {
+    img: snd_image,
+    title: "Essential Oil",
+    desc: "Harvested by hand. Distilled with tradition.",
+    price: "$125.00",
+    rating: 4.5,
+    ratingCount: 4,
+  },
+  {
+    img: trd_image,
+    title: "Essential Oil",
+    desc: "Soothing, spiritual and sustainably sourced.",
+    price: "$125.00",
+    rating: 4.5,
+    ratingCount: 4,
+  },
+  {
+    img: frth_image,
+    title: "Essential Oil",
+    desc: "Harvested Frankincense from Somalia’s Boswellia Trees.",
+    price: "$125.00",
+    rating: 4.5,
+    ratingCount: 4,
+  },
+];
 
 const Sub_section = () => {
   return (
     <>
-      <div className="bg-[#223422] w-full h-auto ">
-        <div className="w-[80%] h-full   flex flex-col items-center justify-center  mx-auto pt-[40px] ">
-          <div className="w-[479px] h-[110px]  ">
-            <p className="text-center text-[20px] text-[#CBAF7C]">PRODUCTS</p>
-            <p className="text-[36px] text-center text-[#CBAF7C]">
+      <div className="bg-[#292E25] w-full h-auto max-w-[1440px] ">
+        <div className="w-full h-full flex flex-col items-center justify-center  pt-[40px] ">
+          <div className="lg:w-[479px] w-full h-auto lg:h-[110px]">
+            <p className="text-center text-lg text-[#CBAF7C]">PRODUCTS</p>
+            <p className="lg:text-[36px] text-2xl font-averia text-center text-[#CBAF7C]">
               Premium
               {
-                <span className="text-[#CE9B33] font-Averia Serif Libre">
+                <span className="text-[#CE9B33] font-averia Serif Libre">
+                  {" "}
                   Frankincense Essential Oil
                 </span>
               }
             </p>
           </div>
-          <div className="flex items-center gap-[20px] mt-[35px]  justify-between w-[90%] pt-20">
-            <div className="relative">
-              <img className="w-[309px] h-[400px]" src={fst_image} alt="" />
-              <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                <div className="flex items-center justify-center pt-[10px]">
-                  <img src={rating} alt="" />
-                  <img src={ratingno} alt="" />
-                </div>
-                <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                  <p className="text-[20px] font-semibold">Essential Oil</p>
-                  <p className="text-[12px]">
-                    100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                    Forests.
-                  </p>
-                  <p className="text-[#794316] text-[16px] font-medium">
-                    $125.00
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="relative">
-              <img className="w-[309px] h-[400px]" src={snd_image} alt="" />
-              <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                <div className="flex items-center justify-center pt-[10px]">
-                  <img src={rating} alt="" />
-                  <img src={ratingno} alt="" />
-                </div>
-                <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                  <p className="text-[20px] font-semibold">Essential Oil</p>
-                  <p className="text-[12px]">
-                    100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                    Forests.
-                  </p>
-                  <p className="text-[#794316] text-[16px] font-medium">
-                    $125.00
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="relative">
-              <img className="w-[309px] h-[400px]" src={trd_image} alt="" />
-              <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                <div className="flex items-center justify-center pt-[10px]">
-                  <img src={rating} alt="" />
-                  <img src={ratingno} alt="" />
-                </div>
-                <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                  <p className="text-[20px] font-semibold">Essential Oil</p>
-                  <p className="text-[12px]">
-                    100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                    Forests.
-                  </p>
-                  <p className="text-[#794316] text-[16px] font-medium">
-                    $125.00
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="relative">
-              <img className="w-[309px] h-[400px]" src={frth_image} alt="" />
-              <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                <div className="flex items-center justify-center pt-[10px]">
-                  <img src={rating} alt="" />
-                  <img src={ratingno} alt="" />
-                </div>
-                <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                  <p className="text-[20px] font-semibold">Essential Oil</p>
-                  <p className="text-[12px]">
-                    100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                    Forests.
-                  </p>
-                  <p className="text-[#794316] text-[16px] font-medium">
-                    $125.00
-                  </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-[90%] lg:mt-10">
+            {cards.map((card, idx) => (
+              <div
+                key={idx}
+                className="relative flex flex-col items-center mt-24"
+              >
+                <img
+                  className="w-full max-w-[400px] h-[350px] object-cover rounded-2xl"
+                  src={card.img}
+                  alt=""
+                />
+                <div className="w-[92%] h-[40%] absolute left-[4%] bottom-[-30%] bg-white rounded-4xl shadow-md flex flex-col items-center">
+                  <div className="flex items-center justify-center mt-2 gap-1">
+                    {/* Rating: 4.5 stars */}
+                    <Star
+                      size={18}
+                      fill="#FFC94A"
+                      color="#FFC94A"
+                      strokeWidth={0}
+                    />
+                    <Star
+                      size={18}
+                      fill="#FFC94A"
+                      color="#FFC94A"
+                      strokeWidth={0}
+                    />
+                    <Star
+                      size={18}
+                      fill="#FFC94A"
+                      color="#FFC94A"
+                      strokeWidth={0}
+                    />
+                    <Star
+                      size={18}
+                      fill="#FFC94A"
+                      color="#FFC94A"
+                      strokeWidth={0}
+                    />
+                    <StarHalf
+                      size={18}
+                      fill="#FFC94A"
+                      color="#FFC94A"
+                      strokeWidth={0}
+                    />
+                    <span className="text-[#B0B0B0] text-[15px] font-medium ml-1">
+                      ({card.ratingCount})
+                    </span>
+                  </div>
+                  <div className="flex flex-col items-center justify-center space-y-2 text-center">
+                    <p className="text-[20px] font-semibold">{card.title}</p>
+                    <p className="text-[10px] px-[2px]">{card.desc}</p>
+                    <p className="text-[#794316] text-[16px] font-medium">
+                      {card.price}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
           <div>
             <button className=" w-[217px] h-[40px] bg-[#CBAF7C] text-[#223422] rounded-[10px] mt-40  font-Archivo top-[16px] flex items-center justify-around">
@@ -109,22 +123,30 @@ const Sub_section = () => {
               <img src={header_shop_arrow} alt="" />
             </button>
           </div>
-          <div className="mt-[30px] flex items-center   w-[90%]  py-20">
-            <div className="flex items-center justify-around ">
-              <img src={banner_img} alt="" />
 
-              <div className="bg-[#CBAF7C] h-[430px] pl-6 pr-6 rounded-lg flex flex-col justify-center gap-y-6">
-                <p className="text-[58px] w-[548px] font-['Averia_Serif_Libre'] leading-tight">
+          <div className="mt-[30px] flex flex-col md:flex-row items-center w-[90%] lg:py-20">
+            <div className="flex flex-col md:flex-row items-center justify-center lg:items-stretch lg:justify-between w-full">
+              {/* Image section: 45% width, no margin, full height */}
+              <div className="w-[70%] lg:w-[45%] flex justify-center md:justify-end">
+                <img
+                  src={banner_img}
+                  alt=""
+                  className="w-full lg:max-w-[400px] h-full  min-h-[200px] rounded-t-2xl  lg:rounded-l-2xl object-cover"
+                />
+              </div>
+              {/* Text section: 55% width, no margin, full height */}
+              <div className="lg:w-[55%] w-[70%] bg-[#CBAF7C] px-4 md:pl-6 md:pr-6 rounded-r-lg flex flex-col justify-center gap-y-2 pb-6 lg:pb-0 mb-6 lg:mb-0 lg:gap-y-6 h-full">
+                <p className="text-[5vw] md:text-[38px] lg:text-[58px]  w-full md:w-[548px] font-averia leading-tight">
                   Rooted in
-                  {<span className="text-[#794316]"> Somali Tradition </span>}
+                  <span className="text-[#794316]"> Somali Tradition </span>
                 </p>
-                <p className="text-[22px] text-[#223422]">
+                <p className="text-[3vw] md:text-[18px] lg:text-[22px] text-[#223422]">
                   For centuries, Somali harvesters have carefully collected
                   frankincense resin using methods passed down through
                   generations. This sacred tradition is at the heart of Lubaan
                   Roots.
                 </p>
-                <button className="w-[217px] h-[40px] bg-[#794316] text-[#CBAF7C] rounded-[10px] font-['Archivo'] flex items-center justify-center gap-2 ">
+                <button className="lg:w-[80vw] w-[100%] max-w-[217px] h-[40px] bg-[#794316] text-[#CBAF7C] rounded-[10px] font-['Archivo'] flex items-center justify-center gap-2">
                   Explore Our Oil
                   <img src={header_shop_arrow} alt="" className="w-4 h-4" />
                 </button>
