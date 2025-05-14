@@ -1,65 +1,72 @@
-// import React from 'react'
 import product_1 from "../../../../assets/p1.svg";
 import product_2 from "../../../../assets/p2.svg";
 import product_3 from "../../../../assets/p3.svg";
 import header_shop_arrow from "../../../../assets/east.svg";
 import corner_img from "../../../../assets/Asterisk 2.svg";
 
+const products = [
+  {
+    img: product_1,
+    name: "Lubaan Resin Tears",
+  },
+  {
+    img: product_2,
+    name: "All-Natural Oil",
+  },
+  {
+    img: product_3,
+    name: "Lubaan Skincare Cream",
+  },
+];
+
 const Section = () => {
   return (
-    <>
-      <div className="w-full  bg-[#CBAF7C] left-[-1px] rounded-tl-[80px] rounded-tr-[80px]">
-        <div className="w-[60%]  mx-auto  flex flex-col  justify-center py-30">
-          <p className="text-Libre font-bold items-center flex justify-center text-[46px] leading-[100%]">
-            Featured Products
+    <div className="w-full bg-[#CBAF7C] rounded-tl-[6vw] rounded-tr-[6vw] overflow-hidden relative">
+      <div className="w-[92%] max-w-[1200px] mx-auto flex flex-col justify-center py-[5vw] relative z-10">
+        <p className="font-averia font-bold flex justify-center text-[5.7vw] md:text-[2.2vw] lg:text-[2.7vw]  mt-2 mb-6 md:mb-10  text-center">
+          Featured Products
+        </p>
+        <div className="flex flex-col md:flex-row gap-6 md:gap-5 lg:gap-8 items-center justify-center">
+          {products.map((product) => (
+            <div
+              key={product.name}
+              className="w-full md:w-1/3 bg-white rounded-2xl flex flex-col items-center pb-4 shadow-md"
+            >
+              <img
+                src={product.img}
+                alt={product.name}
+                className="w-full h-auto rounded-2xl object-cover"
+              />
+              <p className="font-averia font-bold text-[4.5vw] md:text-[2vw] lg:text-[1.4vw] text-center mt-4 md:mt-6">
+                {product.name}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8 md:mt-12 w-full flex justify-center lg:justify-start">
+          <p className="font-averia font-lg text-[3vw] md:text-[2.2vw] lg:text-[2.7vw] leading-snug text-[#292E25] text-center lg:text-start max-w-[900px]">
+            For generations,{" "}
+            <span className="text-[#223422] font-semibold">our community</span>{" "}
+            has <span className="text-[#794316] font-semibold">harvested</span>{" "}
+            <br /> frankincense with reverence. Discover the <br /> story behind{" "}
+            <span className="text-[#794316] font-semibold">Lubaan Roots</span>.
           </p>
-
-          <div className="flex items-center gap-[20px] mt-[35px]  justify-between ">
-            <div className="w-[404px] h-[380px] bg-white rounded-2xl">
-              <img src={product_1} alt="" />
-              <div>
-                <p className="font-['Figtree'] font-bold text-[24px] leading-[100%] tracking-[0%] text-center mt-[20px]">
-                  Lubaan Resin Tears
-                </p>
-              </div>
-            </div>
-            <div className="w-[404px] h-[380px] bg-white rounded-2xl">
-              <img src={product_2} alt="" />
-              <p className="font-['Figtree'] font-bold text-[24px] leading-[100%] tracking-[0%] text-center mt-[20px]">
-                All-Natural Oil
-              </p>
-            </div>
-            <div className="w-[404px] h-[380px] bg-white rounded-2xl">
-              <img src={product_3} alt="" />
-              <p className="font-['Figtree'] font-bold text-[24px] leading-[100%] tracking-[0%] text-center mt-[20px]">
-                Lubaan Skincare Cream
-              </p>
-            </div>
-          </div>
-          <div className="mt-[40px]  w-[1000px] item-center ">
-            <p className="font-['Figtree'] font-medium text-[50px] leading-[100%] tracking-[0%] text-[#292E25]">
-              For generations, our community has{" "}
-              {<span className="text-[#794316]">harvested frankincense </span>}
-              with reverence. Discover the story behind
-              {<span className="text-[#794316]"> Lubaan Roots </span>}.
-            </p>
-          </div>
-          <div>
-            <button className="w-[217px] h-[40px] bg-[#794316] text-[#CBAF7C] rounded-[10px] mt-10 border border-solid  font-Archivo top-[16px] flex items-center justify-around">
-              Explore More
-              <img src={header_shop_arrow} alt="" />
-            </button>
-          </div>
-          <div className=" h-[488px] absolute bottom-0 right-0 rotate-[1.13deg]">
-            <img
-              src={corner_img}
-              alt=""
-              className="w-full h-full object-contain"
-            />
-          </div>
+        </div>
+        <div className="flex justify-center lg:justify-start mt-8 md:mt-10">
+          <button className="w-[60%] md:w-[30%] lg:w-[18%] min-w-[120px] h-[40px] bg-[#794316] text-[#CBAF7C] rounded-[10px] border border-solid font-Archivo flex items-center justify-center gap-2 text-[4vw] md:text-[1.1vw]">
+            Explore More
+            <img src={header_shop_arrow} alt="" className="w-5 h-5" />
+          </button>
         </div>
       </div>
-    </>
+      <div className="w-[32vw] max-w-[220px] absolute bottom-0 lg:bottom-[-30px] right-0 lg:right-[-25px] rotate-[1.13deg] z-0 pointer-events-none">
+        <img
+          src={corner_img}
+          alt=""
+          className="w-full h-full object-contain lg:w-full lg:h-[356px]"
+        />
+      </div>
+    </div>
   );
 };
 
