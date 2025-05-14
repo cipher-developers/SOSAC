@@ -124,7 +124,7 @@ const Navbar = () => {
             <a href="product">Products</a>
             <a href="">Sustainability </a>
             <a href="">Wholesale</a>
-            <a href="">Blog</a>
+            <a href="blog">Blog</a>
           </div>
           <div className="flex items-center gap-[15px] ">
             <div>

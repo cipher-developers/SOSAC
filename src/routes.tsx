@@ -14,6 +14,8 @@ import Dashboard from "./pages/Dashboard/Dashboard";
 import Home from "./pages/PublicPages/Home/Home";
 import About from "./pages/PublicPages/About/About";
 import Product from "./pages/PublicPages/Products/Product";
+import Blog from "./pages/PublicPages/Blog/Blog";
+import BlogDetails from "./pages/PublicPages/BlogDetails/blogDetails";
 
 export interface RouteConfig {
   path: string;
@@ -28,6 +30,8 @@ const routes = (currentUser: User | null): RouteConfig[] => [
   { path: "/", element: <Home /> },
   { path: "about", element: <About /> },
   { path: "product", element: <Product /> },
+  { path: "blog", element: <Blog /> },
+  { path: "blog-detail", element: <BlogDetails /> },
   {
     path: "/",
     element: !currentUser ? <Outlet /> : <Navigate to="/dashboard" />,

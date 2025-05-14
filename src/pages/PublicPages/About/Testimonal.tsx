@@ -7,7 +7,7 @@ import slider_img from "../../../assets/sliderIndicator.svg";
 import right_arrow from "../../../assets/Group 19.svg";
 import left_arrow from "../../../assets/Group 18.svg";
 import bg_leaf from "../../../assets/bg_leaf.svg";
-const Testimonal = () => {
+const Testmonial = () => {
   return (
     <>
       <div className="bg-[#223422] w-full h-auto relative">
@@ -75,4 +75,4 @@ const Testimonal = () => {
   );
 };
 
-export default Testimonal;
+export default Testmonial;
