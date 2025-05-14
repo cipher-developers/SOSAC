@@ -15,7 +15,7 @@ import Home from "./pages/PublicPages/Home/Home";
 import About from "./pages/PublicPages/About/About";
 import Product from "./pages/PublicPages/Products/Product";
 import Blog from "./pages/PublicPages/Blog/Blog";
-import BlogDetails from "./pages/PublicPages/BlogDetails/blogDetails";
+import BlogDetails from "./pages/PublicPages/BlogDetails/BlogDetails";
 
 export interface RouteConfig {
   path: string;
