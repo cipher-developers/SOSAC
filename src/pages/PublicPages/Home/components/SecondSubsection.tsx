@@ -1,5 +1,4 @@
 import section_img from "../../../../assets/secondbg.svg";
-
 import header_shop_arrow from "../../../../assets/east.svg";
 import Group12_img from "../../../../assets/Group 12.svg";
 import Group13_img from "../../../../assets/Group 13.svg";
@@ -10,12 +9,28 @@ import left_arrow from "../../../../assets/Group 18.svg";
 import bg_leaf from "../../../../assets/bg_leaf.svg";
 import { HandMetal, Landmark, Leaf } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
+import { Pagination } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/navigation";
 import "swiper/css/pagination";
+import { useRef } from "react";
 
 const testimonials = [
+  {
+    img: Group12_img,
+    name: "Sukarya Masiony",
+    text: "Frankincense is woven into our rituals, medicine, and daily life.",
+    bg: "#CBAF7C",
+    textColor: "#223422",
+    subTextColor: "#223422",
+  },
+  {
+    img: Group13_img,
+    name: "Sarah",
+    text: "Frankincense is woven into our rituals, medicine, and daily life.",
+    bg: "#794316",
+    textColor: "#fff",
+    subTextColor: "#BEBEBE",
+  },
   {
     img: Group12_img,
     name: "Sukarya Masiony",
@@ -43,6 +58,8 @@ const testimonials = [
 ];
 
 const SecondSubsection = () => {
+  const swiperRef = useRef<any>(null);
+
   return (
     <>
       <div className="bg-[#292E25] mx-auto w-full h-auto relative overflow-hidden">
@@ -96,24 +113,19 @@ const SecondSubsection = () => {
             </p>
           </div>
 
-          <div className="w-full  min-h-[45vh] flex flex-col items-center justify-center relative">
-          
+          <div className="w-full min-h-[45vh] flex flex-col items-center justify-center relative">
             <Swiper
-              modules={[Navigation, Pagination]}
+              modules={[Pagination]}
               spaceBetween={30}
               slidesPerView={1}
               breakpoints={{
                 420: { slidesPerView: 1 },
-                768: { slidesPerView: 3 },
-                1080: { slidesPerView: 3 },
+                1024: { slidesPerView: 3 },
               }}
-              navigation={{
-                nextEl: ".swiper-next",
-                prevEl: ".swiper-prev",
-              }}
+              onSwiper={(swiper) => (swiperRef.current = swiper)}
               pagination={{ clickable: true, el: ".swiper-pagination" }}
               className="w-full lg:w-[1280px] flex items-center justify-center"
-              centeredSlides={true}
+              centeredSlides={false}
               loop={true}
             >
               {testimonials.map((item, idx) => (
@@ -123,9 +135,8 @@ const SecondSubsection = () => {
                 >
                   <div
                     style={{
-                      width: "90vw", // Mobile default
+                      width: "90vw",
                       maxWidth: "442px",
-                      
                       height: "275px",
                       borderRadius: "40px",
                       paddingTop: "30px",
@@ -166,7 +177,10 @@ const SecondSubsection = () => {
             {/* Custom slider indicator and arrows below cards */}
             <div className="flex items-center w-full max-w-[400px] sm:max-w-[90%] justify-between p-4 sm:p-10 mt-4 gap-6">
               {/* Right arrow on left */}
-              <div className="swiper-next cursor-pointer">
+              <div
+                className="cursor-pointer"
+                onClick={() => swiperRef.current && swiperRef.current.slideNext()}
+              >
                 <img
                   src={right_arrow}
                   alt="Right Arrow"
@@ -180,7 +194,10 @@ const SecondSubsection = () => {
                 className="w-[60px] sm:w-[90px]"
               />
               {/* Left arrow on right */}
-              <div className="swiper-prev cursor-pointer">
+              <div
+                className="cursor-pointer"
+                onClick={() => swiperRef.current && swiperRef.current.slidePrev()}
+              >
                 <img
                   src={left_arrow}
                   alt="Left Arrow"
@@ -189,9 +206,8 @@ const SecondSubsection = () => {
               </div>
             </div>
           </div>
-
-          </div>
         </div>
+      </div>
     </>
   );
 };

@@ -37,8 +37,8 @@ const Allnatural = () => {
   return (
     <>
       <div>
-        <div className="bg-[#292E25] pb-4 w-full flex flex-col items-center justify-center px-4 text-center">
-          <p className="text-sm lg:text-[20px] font-medium mb-2 text-[#CBAF7C]">
+        <div className="bg-[#292E25] border-none md:border-none sm:border-none  pb-4 w-full flex flex-col items-center justify-center px-4 text-center">
+          <p className="text-sm lg:text-[20px] font-medium pb-2 text-[#CBAF7C]">
             ALL NATURAL
           </p>
           <p className="w-full max-w-[700px]    text-[5vw] md:text-[46px] leading-tight mb-2">

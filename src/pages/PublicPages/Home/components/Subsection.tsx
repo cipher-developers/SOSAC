@@ -46,7 +46,7 @@ const Sub_section = () => {
     <>
       <div className="bg-[#292E25] w-full h-auto max-w-[1440px] ">
         <div className="w-full h-full flex flex-col items-center justify-center  pt-[40px] ">
-          <div className="lg:w-[479px] w-full h-auto lg:h-[110px]">
+          <div className="lg:w-[479px] w-full h-auto lg:h-[110px] mb-[-40px] lg:mb-0">
             <p className="text-center text-lg text-[#CBAF7C]">PRODUCTS</p>
             <p className="lg:text-[36px] text-2xl font-averia text-center text-[#CBAF7C]">
               Premium
@@ -58,7 +58,7 @@ const Sub_section = () => {
               }
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-[90%] lg:mt-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-[90%] ">
             {cards.map((card, idx) => (
               <div
                 key={idx}
@@ -118,14 +118,14 @@ const Sub_section = () => {
             ))}
           </div>
           <div>
-            <button className=" w-[217px] h-[40px] bg-[#CBAF7C] text-[#223422] rounded-[10px] mt-40  font-Archivo top-[16px] flex items-center justify-around">
+            <button className=" w-[217px] h-[40px] bg-[#CBAF7C] text-[#223422] rounded-[10px] md:mt-40 mt-32 font-Archivo top-[16px] flex items-center justify-around">
               Shop Now
               <img src={header_shop_arrow} alt="" />
             </button>
           </div>
 
           {/* Responsive image/text section */}
-          <div className="mt-[30px] flex flex-col md:flex-row items-center overflow-hidden w-[90%] lg:py-20">
+          <div className="mt-[30px] flex flex-col mb-4 lg:mb-0 md:flex-row items-center overflow-hidden w-[90%] lg:py-20">
             <div className="flex flex-col md:flex-row !overflow-hidden items-center justify-center lg:items-stretch lg:justify-between w-full">
               {/* Image section: responsive width/height and rounded corners */}
               <div className="w-full md:w-[45%] flex  !overflow-hidden justify-center md:justify-end">
@@ -136,7 +136,7 @@ const Sub_section = () => {
                   className="
                    !overflow-hidden
                     w-full
-                    md:h-full
+                    lg:h-full
                     min-h-[200px]
                     rounded-t-2xl
                     sm:rounded-l-none
@@ -155,10 +155,10 @@ const Sub_section = () => {
                   rounded-b-lg
                   sm:rounded-b-none
                   md:rounded-r-lg
-                  flex flex-col justify-center md:gap-y-2 md:pb-8  lg:mb-0 lg:gap-y-6 mb-2 lg:py-12 lg:pb-24 py-8  h-full
+                  flex flex-col justify-center md:gap-y-2 md:pb-2 md:pt-2 md:mt-3 lg:mt-0  lg:mb-0 lg:gap-y-6 mb-2 lg:py-12 lg:pb-24 py-8 md:py-0  h-full lg:h-full 
                 "
               >
-                <p className="text-[5vw] md:text-[28px] lg:text-[58px]  w-full md:w-[548px] font-averia leading-tight">
+                <p className="text-[5vw] md:text-[22px] lg:text-[58px]  w-full md:w-[548px] font-averia leading-tight">
                   Rooted in
                   <span className="text-[#794316]"> Somali Tradition </span>
                 </p>
