@@ -8,7 +8,7 @@ const SectionSeven = () => {
         <img src={sevenBanner} className="w-full h-auto " alt="" />
 
         <div className="absolute  inset-0 flex flex-col items-center justify-center text-center text-white px-4">
-          <p className="text-[48px] w-[521px] font-semibold mb-6">
+          <p className="md:text-[48px] text-4xl w-screen md:w-[521px] font-semibold md:mb-6 mb-3">
             Join Us in Honoring Tradition
           </p>
           <button className="w-[321px] h-[40px] bg-[#CBAF7C] text-[#223422] rounded-[10px]  font-Archivo flex items-center justify-evenly gap-2">
