@@ -10,11 +10,15 @@ const Section = () => {
         <div>
           <img
             src={header_top_img}
-            className="h-[344.73px] absolute top-[-95.73px] right-0 "
+            className="h-[344.73px]  absolute top-[-95.73px] right-0 "
             alt=""
           />
         </div>
-        <img src={Topbanner} alt="" className="w-full object-cover h-[350px]" />
+        <img
+          src={Topbanner}
+          alt=""
+          className="w-full object-cover h-[350px]"
+        />
 
         <div className="absolute inset-0 flex flex-col justify-center items-center text-white top-60 text-center">
           <p className="text-[18px] bg-[#323232] font-bold mb-2">ABOUT US</p>

@@ -37,7 +37,7 @@ const Footer = () => {
               Purity & Heritage
             </span>
           </p>
-          <p className="text-[4vw] sm:text-[20px] md:text-[24px] max-w-[90vw] sm:max-w-[70%] text-white mt-2 mb-6">
+          <p className="text-[4vw] sm:text-[20px] md:text-[24px]  text-white mt-2 mb-6">
             Experience Sacred Frankincense, Ethically Harvested By Somali
             Communities
           </p>

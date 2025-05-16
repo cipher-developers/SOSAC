@@ -10,7 +10,7 @@ const SectionSix = () => {
         />
 
         <div className="flex items-center justify-center text-center w-full h-full relative z-10 px-4">
-          <p className="text-[55px] text-white w-full max-w-[1142px]">
+          <p className="text-[55px] text-white w-full ">
             To share
             {
               <span className="text-[#CE9B33]">

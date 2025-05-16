@@ -8,7 +8,7 @@ import { Star, StarHalf } from "lucide-react";
 
 const cards = [
   {
-    img: fst_image,
+    img: snd_image,
     title: "Essential Oil",
     desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
     price: "$125.00",
@@ -16,7 +16,7 @@ const cards = [
     ratingCount: 4,
   },
   {
-    img: snd_image,
+    img: frth_image,
     title: "Essential Oil",
     desc: "Harvested by hand. Distilled with tradition.",
     price: "$125.00",
@@ -32,7 +32,7 @@ const cards = [
     ratingCount: 4,
   },
   {
-    img: frth_image,
+    img: fst_image,
     title: "Essential Oil",
     desc: "Harvested Frankincense from Somalia’s Boswellia Trees.",
     price: "$125.00",
@@ -44,14 +44,14 @@ const cards = [
 const Sub_section = () => {
   return (
     <>
-      <div className="bg-[#292E25] w-full h-auto max-w-[1440px] ">
+      <div className="bg-[#292E25] w-full h-auto  ">
         <div className="w-full h-full flex flex-col items-center justify-center  pt-[40px] ">
           <div className="lg:w-[479px] w-full h-auto lg:h-[110px] mb-[-40px] lg:mb-0">
             <p className="text-center text-lg text-[#CBAF7C]">PRODUCTS</p>
-            <p className="lg:text-[36px] text-2xl font-averia text-center text-[#CBAF7C]">
+            <p className="lg:text-[36px] text-2xl font-['Averia'] text-center text-[#CBAF7C]">
               Premium
               {
-                <span className="text-[#CE9B33] font-averia Serif Libre">
+                <span className="text-[#CE9B33] font-['Averia'] Serif Libre">
                   {" "}
                   Frankincense Essential Oil
                 </span>
@@ -118,8 +118,8 @@ const Sub_section = () => {
             ))}
           </div>
           <div>
-            <button className=" w-[217px] h-[40px] bg-[#CBAF7C] text-[#223422] rounded-[10px] md:mt-40 mt-32 font-Archivo top-[16px] flex items-center justify-around">
-              Shop Now
+            <button className=" w-[217px] h-[40px] bg-[#CBAF7C] text-[#223422] rounded-[10px] md:mt-40 mt-32 font-Archivo top-[16px] flex items-center justify-around hover:cursor-pointer">
+              Explore More
               <img src={header_shop_arrow} alt="" />
             </button>
           </div>
@@ -158,7 +158,7 @@ const Sub_section = () => {
                   flex flex-col justify-center md:gap-y-2 md:pb-2 md:pt-2 md:mt-3 lg:mt-0  lg:mb-0 lg:gap-y-6 mb-2 lg:py-12 lg:pb-24 py-8 md:py-0  h-full lg:h-full 
                 "
               >
-                <p className="text-[5vw] md:text-[22px] lg:text-[58px]  w-full md:w-[548px] font-averia leading-tight">
+                <p className="text-[5vw] md:text-[22px] lg:text-[58px]  w-full md:w-[548px] font-['Averia'] leading-tight">
                   Rooted in
                   <span className="text-[#794316]"> Somali Tradition </span>
                 </p>
@@ -168,7 +168,7 @@ const Sub_section = () => {
                   generations. This sacred tradition is at the heart of Lubaan
                   Roots.
                 </p>
-                <button className="lg:w-[80vw] w-[100%] max-w-[217px] h-[40px] mt-6 bg-[#794316] text-[#CBAF7C] rounded-[10px] font-['Archivo'] flex items-center justify-center gap-2">
+                <button className="lg:w-[80vw] w-[100%] max-w-[217px] h-[40px] mt-6 bg-[#794316] text-[#CBAF7C] rounded-[10px] font-['Archivo'] flex items-center justify-center gap-2 hover:cursor-pointer">
                   Explore Our Oil
                   <img src={header_shop_arrow} alt="" className="w-4 h-4" />
                 </button>

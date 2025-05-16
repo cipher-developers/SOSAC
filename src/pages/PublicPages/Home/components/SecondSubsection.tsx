@@ -2,20 +2,19 @@ import section_img from "../../../../assets/secondbg.svg";
 import header_shop_arrow from "../../../../assets/east.svg";
 
 import bg_leaf from "../../../../assets/bg_leaf.svg";
-import { HandMetal, Landmark, Leaf } from "lucide-react";
+
 import Testimonal from "./Testimonial";
 
 const SecondSubsection = () => {
-
-
   return (
     <>
       <div className="bg-[#292E25] mx-auto w-full h-auto relative overflow-hidden">
         {/* About Us Section */}
-        <div className="absolute top-6 left-4 sm:top-10 sm:left-10 md:left-20 w-[90vw] max-w-[415px] z-10">
+        <div className="absolute top-6 left-4 sm:top-10 sm:left-10 md:left-20 w-[90vw]  z-10">
           <p className="text-[#CBAF7C] text-[4vw] sm:text-[20px]">ABOUT US</p>
-          <p className="text-[#FFFFFF] text-[8vw] sm:text-[38px] md:text-[48px] lg:text-[62px] w-full max-w-[415px] leading-tight">
-            Harvested with Respect for Earth & Community
+          <p className="text-[#FFFFFF] text-[8vw] sm:text-[38px] md:text-[48px] lg:text-[72px] w-full  leading-tight">
+            Harvested <br /> with Respect <br /> for Earth & <br />
+            Community
           </p>
         </div>
         <div className="absolute top-[120px] left-0 w-[180px] opacity-40 z-0">
@@ -31,26 +30,32 @@ const SecondSubsection = () => {
           />
           <div className="flex flex-col gap-6 sm:gap-10 w-full max-w-[420px]">
             <p className="flex items-center gap-3 text-white text-[4.2vw] sm:text-[20px] md:text-[22px] lg:text-[22px]">
-              <Leaf size={28} color="#7ED957" strokeWidth={2.2} />
+              <span className="text-[28px]" role="img" aria-label="leaf">
+                🌿
+              </span>
               Wild-harvested to protect Boswellia forests.
             </p>
             <p className="flex items-center gap-3 text-white text-[4.2vw] sm:text-[20px] md:text-[22px] lg:text-[22px]">
-              <HandMetal size={28} color="#B87333" strokeWidth={2.2} />
+              <span className="text-[28px]" role="img" aria-label="leaf">
+                ✊🏾
+              </span>
               Fair wages for Somali harvesters.
             </p>
             <p className="flex items-center gap-3 text-white text-[4.2vw] sm:text-[20px] md:text-[22px] lg:text-[22px]">
-              <Landmark size={28} color="#FF9900" strokeWidth={2.2} />
+              <span className="text-[28px]" role="img" aria-label="leaf">
+                🏺
+              </span>
               Preserving 1,000-year-old traditions.
             </p>
-            <button className="w-full max-w-[314px] h-[40px] bg-[#CBAF7C] text-[#223422] rounded-[10px] mt-8 sm:mt-20 font-Archivo flex items-center mx-auto lg:mx-0 justify-center lg:justify-around text-[4vw] sm:text-[18px]">
+            <button className="w-full md:w-[70%] py-5 h-[40px] lg:h-[55px] bg-[#CBAF7C] text-[#223422] rounded-[10px] lg:mt-8 sm:mt-20 md:mt-0 font-Archivo flex items-center mx-auto lg:mx-0 justify-center lg:justify-around text-[4vw] sm:text-[18px]">
               Meet Our Harversters
-              <img src={header_shop_arrow} alt="" className="w-5 h-5" />
+              <img src={header_shop_arrow} alt="" className="w-5 h-5 md:ml-6" />
             </button>
           </div>
         </div>
 
         {/* Testimonials Section */}
-       <Testimonal/>
+        <Testimonal />
       </div>
     </>
   );

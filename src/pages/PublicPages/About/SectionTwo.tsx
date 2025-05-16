@@ -3,12 +3,12 @@ const SectionTwo = () => {
   return (
     <>
       <div className="w-full min-h-[90vh] bg-[#223422] text-white py-60 pb-20">
-        <div className="flex flex-col md:flex-row items-center justify-center gap-10 max-w-[1280px] mx-auto px-6">
+        <div className="flex flex-col md:flex-row items-center justify-center gap-10  mx-auto px-6">
           <div className="text-center md:text-left space-y-4">
             <p className="text-[40px] md:text-[60px] font-semibold text-[#CE9B33]">
               Our Heritage
             </p>
-            <p className="text-base md:text-[20px] max-w-[380px] mx-auto md:mx-0">
+            <p className="text-base md:text-[20px]  mx-auto md:mx-0">
               Brief history of frankincense in Somali culture, including trade
               routes and traditional uses in medicine and rituals. Frankincense
               isn’t just a product—it’s a legacy passed down through
