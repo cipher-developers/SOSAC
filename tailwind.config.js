@@ -8,6 +8,9 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        averia: ['"Averia Serif Libre"', "serif"],
+      },
       // fontFamily: {
       //   // inter: ['Inter', 'sans-serif'],
       //   // poppins: ['Poppins', ...defaultTheme.fontFamily.sans],
@@ -26,8 +29,8 @@ export default {
       //   '120': '120px',
       //   '160': '160px',
 
-      //   // 
-   
+      //   //
+
       //     // '0': '0px',
       //     // 'px': '1px',
       //     // '1': '4px',
@@ -58,7 +61,7 @@ export default {
       //     // '72': '288px',
       //     // '80': '320px',
       //     // '96': '384px',
-     
+
       // },
       // boxShadow: {
       //   'drop-2': '0 2px 4px rgba(0, 0, 0, 0.1)',
@@ -160,4 +163,4 @@ export default {
     },
   },
   plugins: [],
-}
+};
