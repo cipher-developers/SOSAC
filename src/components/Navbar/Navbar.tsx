@@ -52,9 +52,21 @@ const Navbar = () => {
             onClick={() => setOpen(!open)}
             aria-label="Open menu"
           >
-            <span className={`block w-6 h-0.5 bg-white mb-1 transition-all ${open ? "rotate-45 translate-y-1.5" : ""}`}></span>
-            <span className={`block w-6 h-0.5 bg-white mb-1 transition-all ${open ? "opacity-0" : ""}`}></span>
-            <span className={`block w-6 h-0.5 bg-white transition-all ${open ? "-rotate-45 -translate-y-1.5" : ""}`}></span>
+            <span
+              className={`block w-6 h-0.5 bg-white mb-1 transition-all ${
+                open ? "rotate-45 translate-y-1.5" : ""
+              }`}
+            ></span>
+            <span
+              className={`block w-6 h-0.5 bg-white mb-1 transition-all ${
+                open ? "opacity-0" : ""
+              }`}
+            ></span>
+            <span
+              className={`block w-6 h-0.5 bg-white transition-all ${
+                open ? "-rotate-45 -translate-y-1.5" : ""
+              }`}
+            ></span>
           </button>
         </div>
       </div>

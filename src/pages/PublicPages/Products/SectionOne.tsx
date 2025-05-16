@@ -5,7 +5,7 @@ import header_top_img from "../../../assets/Ellipse 1.svg";
 const SectionOne = () => {
   return (
     <>
-      <div className="w-full h-[350px] relative">
+      <div className="w-full h-[350px] relative ">
         <div className="bg-[#223422] w-full h-[120px]"></div>
         <div>
           <img
