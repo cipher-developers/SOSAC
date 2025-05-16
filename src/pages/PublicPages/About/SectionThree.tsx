@@ -1,6 +1,6 @@
 import icon1 from "../../../assets/About_img/icon1.svg";
 import icon2 from "../../../assets/About_img/Icon2.svg";
-import icon3 from "../../../assets/About_img/icon3.svg";
+import icon3 from "../../../assets/About_img/Icon3.svg";
 import icon4 from "../../../assets/About_img/icon4.svg";
 import icon5 from "../../../assets/About_img/icon5.svg";
 import icon6 from "../../../assets/About_img/Icon6.svg";
