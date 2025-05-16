@@ -61,32 +61,32 @@ const ThirdSubsection = () => {
         <div className="w-full flex flex-col items-center justify-center mb-10">
           <Swiper
             modules={[Pagination]}
-            spaceBetween={30}
             slidesPerView={1}
             loop={true}
+            spaceBetween={10}
             breakpoints={{
               400: { slidesPerView: 1 },
               768: { slidesPerView: 2 },
-              1080: { slidesPerView: 3 },
+              1080: { slidesPerView: 2.75 },
             }}
             pagination={{
               clickable: true,
               el: ".blog-swiper-pagination",
             }}
-            className="w-full max-w-[1200px]"
+            className="w-full   "
           >
             {blogCards.map((card, idx) => (
               <SwiperSlide
                 key={idx}
-                className="flex justify-center md:justify-start"
+                className="flex justify-center px-4 lg:px-0"
               >
-                <div className="bg-[#fff0] w-[90vw] max-w-[320px] md:w-[370px] lg:w-[370px] rounded-[24px] flex flex-col p-0">
+                <div className="bg-[#CBAF7C] lg:ml-10  rounded-[24px] flex flex-col p-0 shadow-none">
                   <img
                     src={card.img}
                     alt={card.title}
-                    className="rounded-t-[24px] w-full h-[180px] object-cover"
+                    className="rounded-[24px] w-full h-[250px] object-cover"
                   />
-                  <div className="bg-[#CBAF7C] rounded-b-[24px] px-6 py-4 flex flex-col gap-2 min-h-[140px]">
+                  <div className=" py-4 flex flex-col gap-2 min-h-[140px] text-left">
                     <h2 className="text-[18px] md:text-[20px] font-semibold text-[#292E25] mb-1">
                       {card.title}
                     </h2>
@@ -105,10 +105,8 @@ const ThirdSubsection = () => {
           <div className="blog-swiper-pagination flex justify-center mt-6"></div>
         </div>
 
-    
-
         {/* Button */}
-        <button className="w-[180px] h-[40px] bg-[#794316] text-[#CBAF7C] rounded-[10px] font-Archivo flex items-center justify-center gap-2 border border-[#223422] text-[18px]">
+        <button className="w-[180px] h-[40px] bg-[#794316] text-[#CBAF7C] rounded-[10px] font-Archivo flex items-center justify-center gap-2 border border-[#223422] text-[18px] hover:cursor-pointer">
           Explore More
           <img src={header_shop_arrow} alt="" />
         </button>

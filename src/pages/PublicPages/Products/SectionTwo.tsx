@@ -201,7 +201,7 @@ const SectionTwo = () => {
             </div>
           </div>
           <div className="w-[1500px] h-[454px] bg-[#292E25] flex items-center rounded-3xl justify-between pl-10">
-            <div className="text-white max-w-[800px] space-y-4">
+            <div className="text-white  space-y-4">
               <p className="text-[36px] font-semibold text-[#CBAF7C]">
                 Key Features
               </p>

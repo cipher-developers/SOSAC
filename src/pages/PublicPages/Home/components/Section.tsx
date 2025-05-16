@@ -1,7 +1,7 @@
 import product_1 from "../../../../assets/p1.svg";
-import product_2 from "../../../../assets/p2.svg";
-import product_3 from "../../../../assets/p3.svg";
-import header_shop_arrow from "../../../../assets/east.svg";
+import product_2 from "../../../../assets/About_img/liquid-product.png";
+import product_3 from "../../../../assets/About_img/Mask group.png";
+import header_shop_arrow from "../../../../assets/About_img/east.svg";
 import corner_img from "../../../../assets/Asterisk 2.svg";
 
 const products = [
@@ -21,50 +21,57 @@ const products = [
 
 const Section = () => {
   return (
-    <div className="w-full bg-[#CBAF7C] rounded-tl-[6vw] rounded-tr-[6vw] overflow-hidden relative">
-      <div className="w-[92%] max-w-[1200px] mx-auto flex flex-col justify-center py-[5vw] relative z-10">
-        <p className="font-averia font-bold flex justify-center text-[5.7vw] md:text-[2.2vw] lg:text-[2.7vw]  mt-2 mb-6 md:mb-10  text-center">
-          Featured Products
-        </p>
-        <div className="flex flex-col md:flex-row gap-6 md:gap-5 lg:gap-8 items-center justify-center">
-          {products.map((product) => (
-            <div
-              key={product.name}
-              className="w-full md:w-1/3 bg-white rounded-2xl flex flex-col items-center pb-4 shadow-md"
-            >
-              <img
-                src={product.img}
-                alt={product.name}
-                className="w-full h-auto rounded-2xl object-cover"
-              />
-              <p className="font-averia font-bold text-[4.5vw] md:text-[2vw] lg:text-[1.4vw] text-center mt-4 md:mt-6">
-                {product.name}
-              </p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 md:mt-12 w-full flex justify-center lg:justify-start">
-          <p className="font-averia font-lg text-[3vw] md:text-[2.2vw] lg:text-[2.7vw] leading-snug text-[#292E25] text-center lg:text-start max-w-[900px]">
-            For generations,{" "}
-            <span className="text-[#223422] font-semibold">our community</span>{" "}
-            has <span className="text-[#794316] font-semibold">harvested</span>{" "}
-            <br /> frankincense with reverence. Discover the <br /> story behind{" "}
-            <span className="text-[#794316] font-semibold">Lubaan Roots</span>.
+    <div className="bg-[#292E25] w-full h-auto">
+      <div className="w-full bg-[#CBAF7C] rounded-tl-[6vw] rounded-tr-[6vw] overflow-hidden relative">
+        <div className="w-[92%]  mx-auto flex flex-col justify-center py-[5vw] relative z-10">
+          <p className="font-['Averia'] font-bold flex justify-center text-[5.7vw] md:text-[2.2vw] lg:text-[2.7vw]  mt-2 mb-6 md:mb-10  text-center">
+            Featured Products
           </p>
+          <div className="flex flex-col md:flex-row gap-6 md:gap-5 lg:gap-8 items-center justify-center">
+            {products.map((product) => (
+              <div
+                key={product.name}
+                className="w-full md:w-1/3 bg-white !overflow-hidden rounded-3xl flex flex-col items-center pb-4 shadow-md"
+              >
+                <img
+                  src={product.img}
+                  alt={product.name}
+                  className="w-full h-auto !overflow-hidden  rounded-2xl object-cover"
+                />
+                <p className="font-['Averia'] font-bold text-[4.5vw] md:text-[2vw] lg:text-[1.4vw] text-center mt-4 md:mt-6">
+                  {product.name}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 md:mt-12 w-full flex justify-center lg:justify-start">
+            <p className="font-['Averia'] font-lg text-[3vw] md:text-[2.2vw] lg:text-[2.7vw] leading-snug text-[#292E25] text-center lg:text-start ">
+              For generations,{" "}
+              <span className="text-[#223422] font-semibold">
+                our community
+              </span>{" "}
+              has{" "}
+              <span className="text-[#794316] font-semibold">harvested</span>{" "}
+              <br /> frankincense with reverence. Discover the <br /> story
+              behind{" "}
+              <span className="text-[#794316] font-semibold">Lubaan Roots</span>
+              .
+            </p>
+          </div>
+          <div className="flex justify-center lg:justify-start mt-8 md:mt-10">
+            <button className="w-[60%] md:w-[30%] lg:w-[14%] min-w-[120px] h-[40px] bg-[#794316] text-[#CBAF7C] rounded-[10px] border border-solid font-Archivo flex items-center justify-center gap-2 text-[4vw] md:text-[1.1vw] hover:cursor-pointer">
+              Explore More
+              <img src={header_shop_arrow} alt="" className="w-5 h-5" />
+            </button>
+          </div>
         </div>
-        <div className="flex justify-center lg:justify-start mt-8 md:mt-10">
-          <button className="w-[60%] md:w-[30%] lg:w-[18%] min-w-[120px] h-[40px] bg-[#794316] text-[#CBAF7C] rounded-[10px] border border-solid font-Archivo flex items-center justify-center gap-2 text-[4vw] md:text-[1.1vw]">
-            Explore More
-            <img src={header_shop_arrow} alt="" className="w-5 h-5" />
-          </button>
+        <div className="w-[32vw] absolute bottom-0 right-0 lg:bottom-[-30px] lg:right-0 rotate-[1.13deg] z-0 pointer-events-none">
+          <img
+            src={corner_img}
+            alt=""
+            className="w-full  absolute bottom-0 right-[-40%] h-full object-contain lg:w-full lg:h-[356px]"
+          />
         </div>
-      </div>
-      <div className="w-[32vw] max-w-[220px] absolute bottom-0 lg:bottom-[-30px] right-0 lg:right-[-25px] rotate-[1.13deg] z-0 pointer-events-none">
-        <img
-          src={corner_img}
-          alt=""
-          className="w-full h-full object-contain lg:w-full lg:h-[356px]"
-        />
       </div>
     </div>
   );
