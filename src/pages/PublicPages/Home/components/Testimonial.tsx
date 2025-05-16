@@ -9,6 +9,7 @@ import slider_img from "../../../../assets/sliderIndicator.svg";
 import right_arrow from "../../../../assets/Group 19.svg";
 import left_arrow from "../../../../assets/Group 18.svg";
 import { useRef } from "react";
+import leaf from "@/assets/About_img/leaf (1).png";
 
 const testimonials = [
   {
@@ -56,20 +57,29 @@ const testimonials = [
 const Testimonal = () => {
   const swiperRef = useRef<any>(null);
   return (
-    <div>
-      <div className="bg-[#292E25] min-h-[20vh] w-full flex flex-col items-center justify-center px-2 sm:px-4 text-center">
+    <div className="bg-[#292E25]">
+      <div className="relative">
+        <img
+          src={leaf}
+          alt=""
+          className=" absolute top-[-80px] w-[510px] z-0
+         h-[510px]"
+        />
+      </div>
+      <div className=" min-h-[20vh] w-full flex flex-col items-center justify-center px-2 sm:px-4 text-center">
         <p className="text-[4vw] sm:text-[20px] font-medium text-[#CBAF7C]">
           Testimonials
         </p>
-        <p className="w-full  text-[7vw] sm:text-[32px] md:text-[46px] flex flex-col leading-tight mb-2 font-['Averia_Serif_Libre']">
+        <p className="w-full max-w-[700px] text-[7vw] sm:text-[32px] md:text-[46px] flex flex-col leading-tight mb-2 font-['Averia_Serif_Libre']">
           <span className="text-[#CE9B33] font-bold">SOME WORDS</span>
           <span className="text-[#CBAF7C]">FROM OUR CLIENTS</span>
         </p>
       </div>
 
-      <div className=" w-full flex flex-col items-center justify-center relative">
+      <div className="w-full  flex flex-col items-center justify-center relative">
         <Swiper
           modules={[Pagination]}
+          spaceBetween={-16}
           slidesPerView={1}
           breakpoints={{
             420: { slidesPerView: 1 },
@@ -78,16 +88,19 @@ const Testimonal = () => {
           }}
           onSwiper={(swiper) => (swiperRef.current = swiper)}
           pagination={{ clickable: true, el: ".swiper-pagination" }}
-          className="w-full lg:w-[92%] flex  items-center justify-center "
+          className="w-full lg:w-[92%] flex items-center justify-center   "
           centeredSlides={false}
           loop={true}
         >
           {testimonials.map((item, idx) => (
-            <SwiperSlide key={idx} className="flex items-center justify-center lg:pl-[8px]">
+            <SwiperSlide
+              key={idx}
+              className="flex items-center justify-center  "
+            >
               <div
                 className={`
-                    ml-[-10px]   [275px] rounded-[40px] pt-[30px] pr-[35px] pb-[30px] pl-[55px] gap-[10px] 
-                    flex flex-col items-start justify-start shadow-md
+                      rounded-[40px] pt-[30px] pr-[35px] pb-[30px] pl-[55px] gap-[10px] 
+                    flex flex-col items-start justify-start shadow-md lg:h-72
                   `}
                 style={{
                   background: item.bg,

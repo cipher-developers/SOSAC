@@ -8,7 +8,7 @@ import twitter_img from "../../../../assets/twitter.svg";
 import insta_img from "../../../../assets/insta.svg";
 import linkdin_img from "../../../../assets/linkdin.svg";
 import curve_img from "../../../../assets/curve.svg";
-
+import { Link } from "react-router-dom";
 const Footer = () => {
   const [openSection, setOpenSection] = useState<string | null>(null);
 
@@ -40,10 +40,13 @@ const Footer = () => {
             Experience Sacred Frankincense, Ethically Harvested By Somali
             Communities
           </p>
-          <button className="w-[160px] sm:w-[217px] h-[44px] sm:h-[56px] bg-[#794316] text-[#CBAF7C] rounded-[10px] font-['Archivo'] flex items-center justify-center gap-2 mt-4 text-[16px] sm:text-[20px]">
+          <Link
+            to="/product"
+            className="w-[160px] sm:w-[217px] h-[44px] sm:h-[56px] bg-[#794316] text-[#CBAF7C] rounded-[10px] font-['Archivo'] flex items-center justify-center gap-2 mt-4 text-[16px] sm:text-[20px]"
+          >
             Shop Now
             <img src={header_shop_arrow} alt="" className="w-5 h-5" />
-          </button>
+          </Link>
         </div>
 
         {/* Footer links and info */}
@@ -77,9 +80,18 @@ const Footer = () => {
                     openSection === "resources" ? "block" : "hidden"
                   } md:block`}
                 >
-                  <p className="mb-1">Blog Articles</p>
-                  <p className="mb-1">Featured Products</p>
-                  <p className="mb-1">FAQ’s</p>
+                  <Link to="/blog" className="mb-1 hover:cursor-pointer block">
+                    Blog Articles
+                  </Link>
+                  <Link
+                    to="/product"
+                    className="mb-1 hover:cursor-pointer block"
+                  >
+                    Featured Products
+                  </Link>
+                  <Link to="/faq" className="mb-1 hover:cursor-pointer block">
+                    FAQ’s
+                  </Link>
                 </div>
               </div>
 
@@ -96,9 +108,14 @@ const Footer = () => {
                     openSection === "events" ? "block" : "hidden"
                   } md:block`}
                 >
-                  <p className="mb-1">Calendar</p>
-                  <p className="mb-1">Products</p>
-                  <p className="mb-1">Challenges</p>
+                  <p className="mb-1 cursor-pointer">Calendar</p>
+                  <Link
+                    to="/product"
+                    className="mb-1 hover:cursor-pointer block"
+                  >
+                    Products
+                  </Link>
+                  <p className="mb-1 cursor-pointer">Challenges</p>
                 </div>
               </div>
 
@@ -115,9 +132,9 @@ const Footer = () => {
                     openSection === "about" ? "block" : "hidden"
                   } md:block`}
                 >
-                  <p className="mb-1">Our Mission</p>
-                  <p className="mb-1">Vision</p>
-                  <p className="mb-1">Community</p>
+                  <p className="mb-1 cursor-pointer">Our Mission</p>
+                  <p className="mb-1 cursor-pointer">Vision</p>
+                  <p className="mb-1 cursor-pointer">Community</p>
                 </div>
               </div>
             </div>

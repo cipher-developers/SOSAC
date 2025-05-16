@@ -7,7 +7,7 @@ import SectionFive from "./SectionFive";
 import SectionSix from "./SectionSix";
 import SectionSeven from "./SectionSeven";
 import Footer from "../Home/components/Footer";
-import Testimonal from "./Testimonal";
+import Testimonal from "../Home/components/Testimonial";
 
 const About = () => {
   return (
@@ -20,7 +20,9 @@ const About = () => {
       <SectionFive />
       <SectionSix />
       <SectionSeven />
-      <Testimonal />
+      <div className="bg-[#292E25] py-10">
+        <Testimonal />
+      </div>
       <Footer />
     </>
   );

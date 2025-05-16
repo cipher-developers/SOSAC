@@ -2,7 +2,7 @@ import header_background from "../../../../assets/original-77d6c660206671b2e363f
 import header_top_img from "../../../../assets/Ellipse 1.svg";
 import header_end_img from "../../../../assets/vegan.svg";
 import header_shop_arrow from "../../../../assets/About_img/east copy.svg";
-
+import { Link } from "react-router-dom";
 const Header = () => {
   return (
     <>
@@ -35,10 +35,13 @@ const Header = () => {
             </p>
           </div>
           <div>
-            <button className="w-[17%] lg:w-[20%] min-w-[120px] h-[35px] lg:h-[40px] bg-[#CE9B33] text-[#223422] rounded-[10px] mt-10 font-Archivo flex items-center justify-around hover:cursor-pointer">
+            <Link
+              to="/product"
+              className="w-[17%] lg:w-[20%] min-w-[120px] h-[35px] lg:h-[40px] bg-[#CE9B33] text-[#223422] rounded-[10px] mt-10 font-Archivo flex items-center justify-around hover:cursor-pointer"
+            >
               Shop Now
               <img src={header_shop_arrow} alt="" />
-            </button>
+            </Link>
           </div>
         </div>
         <div>

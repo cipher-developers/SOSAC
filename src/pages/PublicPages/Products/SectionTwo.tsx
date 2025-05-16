@@ -7,11 +7,9 @@ import ratingno from "../../../assets/number 4.svg";
 import Banner2_img from "../../../assets/Product_img/second_img.png";
 import left_arrow from "../../../assets/Group 18.svg";
 import right_arrow from "../../../assets/Group 19.svg";
-import { useNavigate } from "react-router-dom";
 
+import { Link } from "react-router-dom";
 const SectionTwo = () => {
-  const navigate = useNavigate();
-
   return (
     <>
       <div className="bg-[#223422] w-full  pt-30">
@@ -29,9 +27,9 @@ const SectionTwo = () => {
             </p>
           </div>
           <div className="flex items-center gap-[20px] mt-[35px]  justify-between w-[90%] pt-20 pb-20">
-            <div
-              className="relative"
-              onClick={() => navigate("/product-detail")}
+            <Link
+              className="relative hover:cursor-pointer"
+              to={"/product-detail"}
             >
               <img className="w-[309px] h-[400px]" src={fst_image} alt="" />
               <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
@@ -50,8 +48,11 @@ const SectionTwo = () => {
                   </p>
                 </div>
               </div>
-            </div>
-            <div className="relative">
+            </Link>
+            <Link
+              to="/product-detail"
+              className="relative hover:cursor-pointer"
+            >
               <img className="w-[309px] h-[400px]" src={snd_image} alt="" />
               <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
                 <div className="flex items-center justify-center pt-[10px]">
@@ -69,8 +70,11 @@ const SectionTwo = () => {
                   </p>
                 </div>
               </div>
-            </div>
-            <div className="relative">
+            </Link>
+            <Link
+              to="/product-detail"
+              className="relative hover:cursor-pointer"
+            >
               <img className="w-[309px] h-[400px]" src={trd_image} alt="" />
               <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
                 <div className="flex items-center justify-center pt-[10px]">
@@ -88,8 +92,8 @@ const SectionTwo = () => {
                   </p>
                 </div>
               </div>
-            </div>
-            <div className="relative">
+            </Link>
+            <Link to="/product-detail" className="relative cursor-pointer">
               <img className="w-[309px] h-[400px]" src={frth_image} alt="" />
               <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
                 <div className="flex items-center justify-center pt-[10px]">
@@ -107,10 +111,13 @@ const SectionTwo = () => {
                   </p>
                 </div>
               </div>
-            </div>
+            </Link>
           </div>
           <div className="flex items-center gap-[20px] mt-[35px]  justify-between w-[90%] pt-20">
-            <div className="relative">
+            <Link
+              to="/product-detail"
+              className="relative hover:cursor-pointer"
+            >
               <img className="w-[309px] h-[400px]" src={fst_image} alt="" />
               <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
                 <div className="flex items-center justify-center pt-[10px]">
@@ -128,8 +135,8 @@ const SectionTwo = () => {
                   </p>
                 </div>
               </div>
-            </div>
-            <div className="relative">
+            </Link>
+            <Link to="product-detail" className="relative hover:cursor-pointer">
               <img className="w-[309px] h-[400px]" src={snd_image} alt="" />
               <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
                 <div className="flex items-center justify-center pt-[10px]">
@@ -147,8 +154,11 @@ const SectionTwo = () => {
                   </p>
                 </div>
               </div>
-            </div>
-            <div className="relative">
+            </Link>
+            <Link
+              to="/product-detail"
+              className="relative hover:cursor-pointer"
+            >
               <img className="w-[309px] h-[400px]" src={trd_image} alt="" />
               <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
                 <div className="flex items-center justify-center pt-[10px]">
@@ -166,8 +176,11 @@ const SectionTwo = () => {
                   </p>
                 </div>
               </div>
-            </div>
-            <div className="relative">
+            </Link>
+            <Link
+              to="/product-detail"
+              className="relative hover:cursor-pointer"
+            >
               <img className="w-[309px] h-[400px]" src={frth_image} alt="" />
               <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
                 <div className="flex items-center justify-center pt-[10px]">
@@ -185,7 +198,7 @@ const SectionTwo = () => {
                   </p>
                 </div>
               </div>
-            </div>
+            </Link>
           </div>
           <div className="mb-20">
             <div className="w-[300px] h-[40px] rounded-[10px] mt-40 font-Archivo  flex items-center justify-between px-3 bg-[#223422]">

@@ -1,14 +1,14 @@
 import { useState } from "react";
 import image from "../../assets/Frame 1321314702.svg";
 import Group from "../../assets/Group.svg";
-
+import { Link } from "react-router-dom";
 const navLinks = [
-  { name: "Home", href: "", highlight: true },
-  { name: "About Us", href: "about" },
-  { name: "Products", href: "product" },
-  { name: "Sustainability", href: "" },
-  { name: "Wholesale", href: "" },
-  { name: "Blog", href: "" },
+  { name: "Home", href: "/", highlight: true },
+  { name: "About Us", href: "/about" },
+  { name: "Products", href: "/product" },
+  { name: "Sustainability", href: "/" },
+  { name: "Wholesale", href: "/" },
+  { name: "Blog", href: "/blog" },
 ];
 
 const Navbar = () => {
@@ -25,13 +25,13 @@ const Navbar = () => {
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-[35px] text-[#fff] font-Figtree">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={link.href}
                 className={link.highlight ? "text-[#CBAF7C]" : ""}
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </div>
           {/* Desktop Actions */}
@@ -94,10 +94,13 @@ const Navbar = () => {
             ))}
           </nav>
           <div className="flex flex-col gap-4 items-center mt-10">
-            <img src={Group} alt="" className="h-8 w-auto" />
-            <button className="w-[120px] h-[40px] rounded-[10px] border border-solid border-white text-[#fff] font-Archivo">
+            <img src={Group} alt="" className="h-8 w-auto" />{" "}
+            <Link
+              to="/"
+              className="hover:cursor-pointer  w-[120px] h-[40px] rounded-[10px] border border-solid border-white text-[#fff] font-Archivo"
+            >
               Contact Us
-            </button>
+            </Link>
             <button className="w-[120px] h-[40px] rounded-[10px] border border-solid bg-[#CBAF7C] text-[#223422] font-Archivo">
               SignUp
             </button>
