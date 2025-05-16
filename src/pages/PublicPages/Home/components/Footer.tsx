@@ -12,7 +12,6 @@ import curve_img from "../../../../assets/curve.svg";
 const Footer = () => {
   const [openSection, setOpenSection] = useState<string | null>(null);
 
-
   const toggleSection = (section: string): void => {
     setOpenSection(openSection === section ? null : section);
   };
@@ -27,7 +26,7 @@ const Footer = () => {
       />
 
       {/* Main content */}
-      <div className="relative z-10 w-full max-w-[1280px] mx-auto flex flex-col items-center px-4">
+      <div className="relative z-10 w-full mx-auto lg:ml-10 flex flex-col items-center px-4">
         {/* Heading */}
         <div className="text-center flex flex-col items-center justify-center mb-8">
           <p className="text-[8vw] sm:text-[48px] md:text-[56px] lg:text-[62px] font-serif font-bold text-white leading-tight">
@@ -126,7 +125,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom: Copyright and Socials */}
-        <div className="flex flex-col md:flex-row items-center justify-between w-full border-t border-white/10 pt-6 gap-4">
+        <div className="flex flex-col md:flex-row items-center justify-between w-full pt-6 gap-4">
           <div className="flex items-center gap-2 text-white/60 text-[14px]">
             <img src={copywrite} alt="copyright" className="w-5 h-5" />
             <span>Copyright All Rights Reserved 2025 © Lubaan Roots</span>

@@ -1,7 +1,7 @@
 import header_background from "../../../../assets/original-77d6c660206671b2e363fe89af087225.svg";
 import header_top_img from "../../../../assets/Ellipse 1.svg";
 import header_end_img from "../../../../assets/vegan.svg";
-import header_shop_arrow from "../../../../assets/east.svg";
+import header_shop_arrow from "../../../../assets/About_img/east copy.svg";
 
 const Header = () => {
   return (
