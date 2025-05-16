@@ -130,12 +130,14 @@ const Sub_section = () => {
                   className="
                    !overflow-hidden
                     w-full
+                    md:mt-1
+                    lg:mt-0
                     min-h-[200px]
                     md:h-[420px] lg:h-[520px]
                     rounded-t-2xl
                     sm:rounded-l-none
-                    lg:rounded-l-4xl
-                    lg:rounded-t-none
+                    md:rounded-l-4xl
+                    md:rounded-t-none
                     object-cover
                   "
                 />
@@ -146,6 +148,7 @@ const Sub_section = () => {
                   w-full md:w-[55%]
                   bg-[#CBAF7C]
                   px-4 md:pl-6 md:pr-6
+
                   rounded-b-2xl
                   sm:rounded-b-none
                   md:rounded-r-4xl
