@@ -88,37 +88,30 @@ const Testimonal = () => {
           }}
           onSwiper={(swiper) => (swiperRef.current = swiper)}
           pagination={{ clickable: true, el: ".swiper-pagination" }}
-          className="w-full lg:w-[1280px] flex items-center justify-center"
+          className="w-full lg:w-[92%] flex  items-center justify-center "
           centeredSlides={false}
           loop={true}
         >
           {testimonials.map((item, idx) => (
-            <SwiperSlide key={idx} className="flex items-center justify-center">
+            <SwiperSlide
+              key={idx}
+              className="flex items-center justify-center lg:pl-[8px]"
+            >
               <div
+                className={`
+                    ml-[-10px]   [275px] rounded-[40px] pt-[30px] pr-[35px] pb-[30px] pl-[55px] gap-[10px] 
+                    flex flex-col items-start justify-start shadow-md
+                  `}
                 style={{
-                  width: "90vw",
-                  maxWidth: "442px",
-                  height: "275px",
-                  borderRadius: "40px",
-                  paddingTop: "30px",
-                  paddingRight: "35px",
-                  paddingBottom: "30px",
-                  paddingLeft: "55px",
-                  gap: "10px",
                   background: item.bg,
                   color: item.textColor,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "flex-start",
-                  justifyContent: "flex-start",
                 }}
-                className="shadow-md"
               >
                 <img
                   src={item.img}
                   alt={item.name}
                   className="w-[40px] h-[40px] rounded-full object-cover mb-2"
-                />
+                />{" "}
                 <p
                   className="text-[15px] md:text-[16px] lg:text-[17px] font-normal mb-4 leading-snug"
                   style={{ color: item.textColor }}

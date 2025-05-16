@@ -9,7 +9,7 @@ import ThirdSubsection from "./components/ThirdSubsection";
 
 const Home = () => {
   return (
-    <div className="max-w-[1440px]">
+    <div className="">
       <Navbar />
       <Header />
       <Section />
