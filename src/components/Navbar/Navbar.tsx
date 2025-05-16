@@ -1,13 +1,13 @@
 import { useState } from "react";
 import image from "../../assets/Frame 1321314702.svg";
 import Group from "../../assets/Group.svg";
-
+import { Link } from "react-router-dom";
 const navLinks = [
   { name: "Home", href: "/", highlight: true },
   { name: "About Us", href: "about" },
   { name: "Products", href: "product" },
-  { name: "Sustainability", href: "" },
-  { name: "Wholesale", href: "" },
+  { name: "Sustainability", href: "/" },
+  { name: "Wholesale", href: "/" },
   { name: "Blog", href: "blog" },
 ];
 
@@ -25,13 +25,13 @@ const Navbar = () => {
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-[35px] text-[#fff] font-Figtree">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={link.href}
                 className={link.highlight ? "text-[#CBAF7C]" : ""}
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </div>
           {/* Desktop Actions */}
