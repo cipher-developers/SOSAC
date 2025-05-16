@@ -4,11 +4,11 @@ import Group from "../../assets/Group.svg";
 import { Link } from "react-router-dom";
 const navLinks = [
   { name: "Home", href: "/", highlight: true },
-  { name: "About Us", href: "about" },
-  { name: "Products", href: "product" },
+  { name: "About Us", href: "/about" },
+  { name: "Products", href: "/product" },
   { name: "Sustainability", href: "/" },
   { name: "Wholesale", href: "/" },
-  { name: "Blog", href: "blog" },
+  { name: "Blog", href: "/blog" },
 ];
 
 const Navbar = () => {
