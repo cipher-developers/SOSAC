@@ -7,7 +7,7 @@ import youtube_img from "../../../assets/Blog-details_img/link (3).png";
 const SectionTwo = () => {
   return (
     <>
-      <div className="w-full h-[165vh] bg-[#223422] ">
+      <div className="w-full h-[165vh] bg-[#292E25] ">
         <div className="w-[1280px]    h-[150vh] m-auto pt-10">
           <div className="gap-3 flex flex-col">
             <p className="text-[20px] text-white/80">

@@ -7,7 +7,7 @@ import arrow_icon from "../../../assets/Blog-details_img/Group 19.png";
 const SectionOne = () => {
   return (
     <>
-      <div className="w-full bg-[#223422] h-[105vh] relative">
+      <div className="w-full bg-[#292E25] h-[105vh] relative">
         <div>
           <img
             src={header_top_img}
