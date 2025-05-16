@@ -5,7 +5,7 @@ import frth_image from "../../../../assets/p7.svg";
 import header_shop_arrow from "../../../../assets/east.svg";
 import banner_img from "../../../../assets/About_img/green-glass-serum-bottles-with-dropper-on-white-ba-2024-12-06-10-44-00-utc (1).png";
 import { Star } from "lucide-react";
-
+import { Link } from "react-router-dom";
 const cards = [
   {
     img: snd_image,
@@ -60,7 +60,8 @@ const Sub_section = () => {
           {/* Product Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-[90%]">
             {cards.map((card, idx) => (
-              <div
+              <Link
+                to="/product-detail"
                 key={idx}
                 className="relative flex flex-col items-center mt-24"
               >
@@ -108,15 +109,18 @@ const Sub_section = () => {
                     </p>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
           {/* Explore More Button */}
           <div>
-            <button className="w-[217px] h-[40px] bg-[#CBAF7C] text-[#223422] rounded-[10px] md:mt-40 mt-32 font-Archivo top-[16px] flex items-center justify-around hover:cursor-pointer">
+            <Link
+              to={"/product"}
+              className="w-[217px] h-[40px] bg-[#CBAF7C] text-[#223422] rounded-[10px] md:mt-40 mt-32 font-Archivo top-[16px] flex items-center justify-around hover:cursor-pointer"
+            >
               Explore More
               <img src={header_shop_arrow} alt="" />
-            </button>
+            </Link>
           </div>
           {/* Responsive image/text section */}
           <div className="mt-[30px] flex flex-col mb-4 lg:mb-0 md:flex-row items-center overflow-hidden w-[90%] lg:py-20">
@@ -166,10 +170,13 @@ const Sub_section = () => {
                   generations. This sacred tradition is at the heart of Lubaan
                   Roots.
                 </p>
-                <button className="lg:w-[80vw] w-[100%] max-w-[217px] h-[40px] mt-6 bg-[#794316] text-[#CBAF7C] rounded-[10px] font-['Archivo'] flex items-center justify-center gap-2 hover:cursor-pointer">
+                <Link
+                  to={"/product"}
+                  className="lg:w-[80vw] w-[100%] max-w-[217px] h-[40px] mt-6 bg-[#794316] text-[#CBAF7C] rounded-[10px] font-['Archivo'] flex items-center justify-center gap-2 hover:cursor-pointer"
+                >
                   Explore Our Oil
                   <img src={header_shop_arrow} alt="" className="w-4 h-4" />
-                </button>
+                </Link>
               </div>
             </div>
           </div>

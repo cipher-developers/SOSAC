@@ -1,6 +1,6 @@
 import sevenBanner from "../../../assets/About_img/SevenBanner.png";
 import header_shop_arrow from "../../../assets/east.svg";
-
+import { Link } from "react-router-dom";
 const SectionSeven = () => {
   return (
     <>
@@ -11,10 +11,10 @@ const SectionSeven = () => {
           <p className="md:text-[48px] text-4xl w-screen md:w-[521px] font-semibold md:mb-6 mb-3">
             Join Us in Honoring Tradition
           </p>
-          <button className="w-[321px] h-[40px] bg-[#CBAF7C] text-[#223422] rounded-[10px]  font-Archivo flex items-center justify-evenly gap-2">
+          <Link to="/product" className="w-[321px] h-[40px] bg-[#CBAF7C] text-[#223422] rounded-[10px]  font-Archivo flex items-center justify-evenly gap-2">
             Shop Frankincense Oil{" "}
             <img src={header_shop_arrow} alt="" className="w-4 h-4" />
-          </button>
+          </Link>
         </div>
       </div>
     </>

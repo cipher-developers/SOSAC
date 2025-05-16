@@ -94,10 +94,13 @@ const Navbar = () => {
             ))}
           </nav>
           <div className="flex flex-col gap-4 items-center mt-10">
-            <img src={Group} alt="" className="h-8 w-auto" />
-            <button className="w-[120px] h-[40px] rounded-[10px] border border-solid border-white text-[#fff] font-Archivo">
+            <img src={Group} alt="" className="h-8 w-auto" />{" "}
+            <Link
+              to="/"
+              className="hover:cursor-pointer  w-[120px] h-[40px] rounded-[10px] border border-solid border-white text-[#fff] font-Archivo"
+            >
               Contact Us
-            </button>
+            </Link>
             <button className="w-[120px] h-[40px] rounded-[10px] border border-solid bg-[#CBAF7C] text-[#223422] font-Archivo">
               SignUp
             </button>
