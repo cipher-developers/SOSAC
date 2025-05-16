@@ -47,6 +47,6 @@ jobs:
           target: /var/www/lubaan-roots
           overwrite: true
       - name: Delete Artifacts
-        uses: geekyeggo/delete-artifact@v1
+        uses: geekyeggo/delete-artifact@v5
         with:
           name: lubaan-roots
