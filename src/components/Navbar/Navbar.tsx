@@ -16,7 +16,7 @@ const Navbar = () => {
 
   return (
     <>
-      <div className="w-full absolute z-10 flex justify-center pt-4 max-w-[1440px]">
+      <div className="w-full absolute z-10 flex justify-center pt-4 ">
         <div className="bg-[#223422] w-[94%] min-h-[63px] rounded-4xl flex items-center justify-between px-3 lg:px-8">
           {/* Logo */}
           <div className="flex-shrink-0 py-2">
