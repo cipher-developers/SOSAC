@@ -76,10 +76,10 @@ const Testimonal = () => {
         </p>
       </div>
 
-      <div className="w-full min-h-[45vh] flex flex-col items-center justify-center relative">
+      <div className="w-full  flex flex-col items-center justify-center relative">
         <Swiper
           modules={[Pagination]}
-          spaceBetween={30}
+          spaceBetween={-16}
           slidesPerView={1}
           breakpoints={{
             420: { slidesPerView: 1 },
@@ -88,19 +88,19 @@ const Testimonal = () => {
           }}
           onSwiper={(swiper) => (swiperRef.current = swiper)}
           pagination={{ clickable: true, el: ".swiper-pagination" }}
-          className="w-full lg:w-[92%] flex  items-center justify-center "
+          className="w-full lg:w-[92%] flex items-center justify-center   "
           centeredSlides={false}
           loop={true}
         >
           {testimonials.map((item, idx) => (
             <SwiperSlide
               key={idx}
-              className="flex items-center justify-center lg:pl-[8px]"
+              className="flex items-center justify-center  "
             >
               <div
                 className={`
-                    ml-[-10px]   [275px] rounded-[40px] pt-[30px] pr-[35px] pb-[30px] pl-[55px] gap-[10px] 
-                    flex flex-col items-start justify-start shadow-md
+                      rounded-[40px] pt-[30px] pr-[35px] pb-[30px] pl-[55px] gap-[10px] 
+                    flex flex-col items-start justify-start shadow-md lg:h-72
                   `}
                 style={{
                   background: item.bg,
