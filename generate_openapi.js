@@ -4,25 +4,28 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const startGenerator = async () => {
-  // Make a GET request to the API
-  // const encodedCredentials = Buffer.from(
-  //   `${process.env.VITE_CLOUD_API_OPEN_AI_JSON_USER}:${process.env.VITE_CLOUD_API_OPEN_AI_JSON_PASSWORD}`
-  // ).toString('base64');
+  const response = await axios.get(`http://localhost:1337/api/hello`); // or wherever your Swagger/OpenAPI spec is
 
-  const response = await axios.get(
-    `http://localhost:8200/api/docs-json`
-    // {
-    //   headers: {
-    //     Authorization: `Basic ${encodedCredentials}`
-    //   }
-    // }
+  const fullSpec = response.data;
+
+  // Filter out `/upload` paths
+  const filteredPaths = Object.fromEntries(
+    Object.entries(fullSpec.paths).filter(
+      ([path]) => !path.startsWith('/upload')
+    )
   );
-  // Extract the data from the response
 
+  // Rebuild a complete OpenAPI document
+  const cleanedSpec = {
+    ...fullSpec,
+    paths: filteredPaths,
+  };
+
+  // Now pass the file path to the generator
   generate({
-    input: response?.data,
-    output: "./generated",
-    httpClient: "axios",
+    input: './openapi.cleaned.json', // ✅ Correct
+    output: './generated',
+    httpClient: 'axios',
   });
 };
 

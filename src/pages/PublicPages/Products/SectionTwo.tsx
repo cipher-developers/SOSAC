@@ -9,7 +9,17 @@ import left_arrow from "../../../assets/Group 18.svg";
 import right_arrow from "../../../assets/Group 19.svg";
 
 import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { ProductService } from "@generated/index";
 const SectionTwo = () => {
+  useEffect(() => {
+    ProductService.getProducts()
+      .then((el) => console.log(el))
+      .catch((er) => console.log(er));
+
+    return () => {};
+  }, []);
+
   return (
     <>
       <div className="bg-[#223422] w-full  pt-30">
