@@ -10,6 +10,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"), // 👈 Alias @ to /src
+      generated: path.resolve(__dirname, "./generated"), // 👈 Alias generated to /src/generated
     },
   },
 });
