@@ -20,7 +20,7 @@ const Banner: React.FC = () => {
       <img
         src={handImg}
         alt="Hand"
-        className="hidden md:block absolute left-4 md:left-[100px] bottom-4 md:bottom-[120px] md:w-[120px] lg:w-[180px] z-10"
+        className="hidden md:block absolute left-4 lg:left-[100px] bottom-4 md:bottom-42 md:left-3 lg:bottom-[120px] md:w-[120px] lg:w-[180px] z-10"
         style={{ transform: "translateY(20%)" }}
       />
 
@@ -35,7 +35,7 @@ const Banner: React.FC = () => {
       <img
         src={smilyImg}
         alt="Smily"
-        className="hidden md:block absolute right-2 md:right-0 top-8 md:top-[65px] w-[50px] md:w-[80px] lg:w-[120px] z-10"
+        className="hidden md:block absolute right-2 md:right-0 top-8 lg:top-55 md:top-40 w-[50px] md:w-[80px] lg:w-[120px] z-10"
       />
 
       {/* Content */}

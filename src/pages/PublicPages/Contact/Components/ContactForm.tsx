@@ -1,13 +1,16 @@
 // import vector4 from "@/assets/Contactus/Vector 4.png";
 // import vector5 from "@/assets/Contactus/Vector 5.png";
 // import CONTACT from "@/assets/Contactus/CONTACT US.png";
+import phone from "@/assets/Contactus/phone.svg";
+import email from "@/assets/Contactus/mail.svg";
+import location from "@/assets/Contactus/location.svg";
 
 const ContactForm = () => {
   return (
-    <div className="flex relative  items-center justify-center bg-[#292E25] px-4 pt-4 mb-8">
-      <form className="lg:w-full w-[80%] absolute top-[-180px] z-20 max-w-7xl bg-[#223422]  px-6 pt-6 rounded-4xl">
+    <div className="flex relative  items-center justify-center bg-[#292E25] pt-4 mb-8">
+      <form className="lg:w-full w-[80%] absolute top-[-180px] z-20 max-w-7xl bg-[#223422] pt-6 rounded-3xl overflow-hidden">
         {/* Two column layout for name fields */}
-        <div className="flex flex-col md:flex-row gap-4 mb-4">
+        <div className="flex flex-col md:flex-row gap-4  px-6  mb-4">
           <div className="flex-1">
             <label
               htmlFor="firstName"
@@ -38,7 +41,7 @@ const ContactForm = () => {
         </div>
 
         {/* Two column layout for email and phone */}
-        <div className="flex flex-col md:flex-row gap-4 mb-4">
+        <div className="flex flex-col md:flex-row gap-4  px-6  mb-4">
           <div className="flex-1">
             <label
               htmlFor="email"
@@ -75,7 +78,9 @@ const ContactForm = () => {
                       <span className="h-full w-1/3 bg-red-600"></span>
                     </span>
                   </span>
-                  <span className="text-white text-xs">+1</span>
+                  <span className="text-white text-[14px] font-['Figtree']">
+                    +1
+                  </span>
                 </span>
               </div>
               <input
@@ -90,7 +95,7 @@ const ContactForm = () => {
         </div>
 
         {/* Description textarea */}
-        <div className="mb-4">
+        <div className="mb-4  px-6 ">
           <label
             htmlFor="description"
             className="block text-white text-sm mb-2 font-['Figtree']"
@@ -107,7 +112,7 @@ const ContactForm = () => {
         </div>
 
         {/* File upload area */}
-        <div className="mb-6">
+        <div className="mb-6  px-6 ">
           <label className="block text-white text-sm mb-2">Attachments</label>
           <div className="border border-dashed border-[#5a6b5d] rounded-lg p-8 text-center cursor-pointer">
             <input type="file" id="fileInput" multiple className="hidden" />
@@ -140,7 +145,58 @@ const ContactForm = () => {
         </button>
       </form>
 
-   
+      <div className="w-full hidden  bg-[#292E25] absolute left-1/2 z-10 top-87 mb-8 overflow-hidden -translate-x-1/2 lg:flex justify-center pointer-events-none select-none">
+        <h1 className="text-[min(18vw,300px)]  w-auto whitespace-nowrap leading-[110%] tracking-normal font-['Figtree'] font-semibold text-[#313A2A]">
+          CONTACT US
+        </h1>
+      </div>
+      <div className="w-full z-0 lg:top-137 top-137 md:top-100 md:pt-12 flex flex-col md:flex-row gap-8 md:gap-12 lg:gap-24 bg-[#292E25] justify-center items-center pt-16 lg:pt-32 pb-12 md:pb-20 lg:pb-24 relative">
+        {/* Phone Card */}
+        <div
+          className="flex flex-col justify-center gap-5 items-center bg-[#20281C] rounded-3xl px-6 py-8 shadow-lg w-full max-w-xs"
+          style={{ minWidth: 0, height: 290 }}
+        >
+          <div className="mb-4 flex items-center justify-center w-12 h-12 rounded-xl bg-[#2C341C]">
+            <img src={phone} alt="" />
+          </div>
+          <div className="text-[#CBAF7C] text-lg font-medium mb-1 text-center">
+            +1 786 753 8442
+          </div>
+          <div className="text-[#D5B374] text-[14px] font-['Figtree'] text-center">
+            Phone call
+          </div>
+        </div>
+        {/* Email Card */}
+        <div
+          className="flex flex-col justify-center gap-5 items-center bg-[#20281C] rounded-3xl px-6 py-8 shadow-lg w-full max-w-xs"
+          style={{ minWidth: 0, height: 290 }}
+        >
+          <div className="mb-4 flex items-center justify-center w-12 h-12 rounded-xl bg-[#1C2C1C]">
+            <img src={email} alt="" />
+          </div>
+          <div className="text-[#CBAF7C] text-lg font-medium mb-1 text-center">
+            hello@lubaan.com
+          </div>
+          <div className="text-[#D5B374] text-[14px] font-['Figtree'] text-center">
+            Quick chat
+          </div>
+        </div>
+        {/* Address Card */}
+        <div
+          className="flex flex-col justify-center gap-5 items-center bg-[#20281C] rounded-3xl px-6 py-8 shadow-lg w-full max-w-xs"
+          style={{ minWidth: 0, height: 290 }}
+        >
+          <div className="mb-4 flex items-center justify-center w-12 h-12 rounded-xl bg-[#1C1C2C]">
+            <img src={location} alt="" />
+          </div>
+          <div className="text-[#CBAF7C] text-lg font-medium mb-1 text-center">
+            Orlando, United States
+          </div>
+          <div className="text-[#D5B374] text-[14px] font-['Figtree'] text-center">
+            Physical Address
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
