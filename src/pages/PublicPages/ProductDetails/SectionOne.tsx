@@ -4,9 +4,36 @@ import header_top_img from "../../../assets/Ellipse 1.svg";
 import arrow_icon from "../../../assets/Blog-details_img/Group 19.png";
 import fst_image from "../../../assets/p4.svg";
 import bottom_top_img from "../../../assets/ProductDetails/Ellipse 2.svg";
-import rating_img from "../../../assets/ProductDetails/Rating.svg";
+import { Link, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Product, ProductService } from "@generated/index";
+import { toast } from "react-toastify";
+import { Star } from "lucide-react";
 
 const SectionOne = () => {
+  const { id } = useParams();
+  console.log(id);
+  const [product, setProduct] = useState<Product | undefined>(undefined);
+  useEffect(() => {
+    if (id) {
+      // @ts-ignore
+      ProductService.getProductsId(id)
+        .then((el) => {
+          if (el) {
+            // setProducts(el.data);
+            setProduct(el.data);
+            console.log(el);
+          }
+        })
+        .catch(() => toast.error("Failed to fetch product"));
+    } else {
+      toast.error("Could not find product id");
+    }
+    return () => {};
+  }, []);
+  if (!product) {
+    return <h1>Loading.....</h1>;
+  }
   return (
     <>
       <div className="w-full bg-[#292E25] h-[105vh] relative">
@@ -27,7 +54,13 @@ const SectionOne = () => {
         <div className="w-full pt-30">
           <div className="max-w-[1280px] mx-auto pb-5">
             <div className="flex gap-3 py-2 justify-start">
-              <img src={arrow_icon} alt="" />
+              <Link to="/product">
+                <img
+                  src={arrow_icon}
+                  alt="Go Back"
+                  className="cursor-pointer"
+                />
+              </Link>
               <button className="text-[20px] text-white">Product Detail</button>
             </div>
           </div>
@@ -43,19 +76,32 @@ const SectionOne = () => {
 
             <div className="w-full max-w-[620px] flex flex-col gap-4 pt-8 text-white">
               <div className="flex justify-between items-center">
-                <p className="text-[#CE9B33] text-[36px] uppercase tracking-wide">
-                  <img src={rating_img} alt="" />
+                <p className="text-[#CE9B33] text-[36px] flex uppercase tracking-wide">
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      size={18}
+                      fill={
+                        product?.Rating && i < product.Rating
+                          ? "#FFC94A"
+                          : "none"
+                      }
+                      color="#FFC94A"
+                      strokeWidth={1}
+                    />
+                  ))}
                 </p>
-                <p className="text-[36px] text-[#CE9B33]">$125.00</p>
+                <p className="text-[36px] text-[#CE9B33]">
+                  {product?.Price || 0}
+                </p>
               </div>
 
               <p className="text-[28px] md:text-[32px] text-[#CBAF7C] font-semibold leading-tight">
-                Essential Oil
+                {product?.Title || ""}
               </p>
 
               <p className="text-[16px] w-[323px] text-white/80">
-                100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                Forests.
+                {product?.Description || ""}
               </p>
 
               <div className="flex flex-col mt-6 gap-4">

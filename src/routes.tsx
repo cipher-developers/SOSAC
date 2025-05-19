@@ -23,7 +23,7 @@ const routes = (): RouteConfig[] => [
   { path: "product", element: <Product /> },
   { path: "blog", element: <Blog /> },
   { path: "blog-detail", element: <BlogDetails /> },
-  { path: "product-detail", element: <ProductDetails /> },
+  { path: "product-detail/:id", element: <ProductDetails /> },
   { path: "faq", element: <Faq /> },
 
   // Additional Public Routes

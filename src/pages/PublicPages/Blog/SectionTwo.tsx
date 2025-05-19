@@ -1,9 +1,24 @@
+import { useEffect } from "react";
 import blog_1 from "../../../assets/Blog_img/blog_1.png";
 import left_arrow from "../../../assets/Group 18.svg";
 import right_arrow from "../../../assets/Group 19.svg";
 import { Link } from "react-router-dom";
+import { BlogService } from "@generated/index";
+import { toast } from "react-toastify";
 
 const SectionTwo = () => {
+  // const [blog, setBlog] = useState([]);
+
+  useEffect(() => {
+    BlogService.getBlogs()
+      .then((res) => console.log(res))
+      .catch(() => toast.error("Failed to fetch blogs"));
+
+    return () => {};
+  }, []);
+
+  // console.log(blog);
+
   return (
     <>
       <div className="bg-[#223422] w-full pt-30">

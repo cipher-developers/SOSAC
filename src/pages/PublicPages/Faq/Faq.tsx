@@ -12,6 +12,7 @@ const Faq = () => {
       <SectionTwo />
       <SectionFour />
       <SectionThree />
+      {/* isme ab kam krlo */}
     </>
   );
 };
