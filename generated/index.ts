@@ -37,6 +37,5 @@ export { BlogService } from './services/BlogService';
 export { ContactUsService } from './services/ContactUsService';
 export { CustomerReviewService } from './services/CustomerReviewService';
 export { ProductService } from './services/ProductService';
-export { UploadFileService } from './services/UploadFileService';
 export { UsersPermissionsAuthService } from './services/UsersPermissionsAuthService';
 export { UsersPermissionsUsersRolesService } from './services/UsersPermissionsUsersRolesService';
