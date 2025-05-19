@@ -1,12 +1,18 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import svgr from "vite-plugin-svgr"; // Import the SVGR plugin
-import tailwindcss from '@tailwindcss/vite'
+import svgr from "vite-plugin-svgr";
+import tailwindcss from '@tailwindcss/vite';
+import { fileURLToPath, URL } from 'node:url';
 
-// https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), svgr(),
-
-  tailwindcss(),
+  plugins: [
+    react(),
+    svgr(),
+    tailwindcss(),
   ],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
 });

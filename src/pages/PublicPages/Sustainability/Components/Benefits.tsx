@@ -2,7 +2,7 @@ import profile from "@/assets/Sustainability/profile.png";
 // import userImg from "@/assets/Sustainability/bgimage.png"; // No longer needed
 
 const Benefits = () => (
-  <div className="w-full bg-[#31372B] py-10 px-4 md:px-0 flex justify-center">
+  <div className="w-full bg-[#292E25] py-10 px-4 md:px-0 flex justify-center">
     <div className="max-w-2xl w-full">
       <div className="text-[#CBAF7C] text-[15px] mb-2 font-['Figtree']">
         Sustainability, Ethics
@@ -18,7 +18,7 @@ const Benefits = () => (
       </p>
       <div className="flex items-center gap-3 mb-2">
         <div className="w-12 h-12 rounded-full flex ">
-         <img src={profile} alt="" />
+          <img src={profile} alt="" />
         </div>
         <div>
           <div className="text-white text-[13px] font-semibold leading-tight font-['Outfit']">
