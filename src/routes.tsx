@@ -19,6 +19,9 @@ import BlogDetails from "./pages/PublicPages/BlogDetails/BlogDetails";
 import ProductDetails from "./pages/PublicPages/ProductDetails/ProductDetails";
 import Faq from "./pages/PublicPages/Faq/Faq";
 
+
+// import ContactUs from "./pages/PublicPages/Contact/ContactUs";
+import Sustainability from "./pages/PublicPages/Sustainability/Sustainability";
 export interface RouteConfig {
   path: string;
   element: ReactNode;
@@ -36,6 +39,8 @@ const routes = (currentUser: User | null): RouteConfig[] => [
   { path: "blog-detail", element: <BlogDetails /> },
   { path: "product-detail", element: <ProductDetails /> },
   { path: "faq", element: <Faq /> },
+  // { path: "contactus", element: <ContactUs /> },
+  { path: "sustainability", element: <Sustainability /> },
   {
     path: "/",
     element: !currentUser ? <Outlet /> : <Navigate to="/dashboard" />,
@@ -64,6 +69,7 @@ const routes = (currentUser: User | null): RouteConfig[] => [
 
   // Additional Public Routes
   // { path: "/", element: <div /> },
+  { path: "/sustainability", element: <Sustainability /> },
 ];
 
 export default routes;
