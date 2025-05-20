@@ -2,12 +2,11 @@ import axios from "axios";
 import React, { createContext, useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
 import { socketListeners } from "../interfaces/socket.interface";
-import { User } from "../../generated/models/User";
 
 interface GlobalContextType {
-  user: User | null;
-  updateUser: (data: User) => void;
-  loginUser: (data: User, token: string) => void;
+  user: any | null;
+  updateUser: (data: any) => void;
+  loginUser: (data: any, token: string) => void;
   loading: boolean;
   socket: any;
   logoutUser: () => void;
@@ -97,7 +96,7 @@ const Context = ({ children }: { children: React.ReactNode }) => {
     });
   };
 
-  const loginUser = (user: User, token: string) => {
+  const loginUser = (user: any, token: string) => {
     setUser(user);
     axios.defaults.headers.Authorization = `Bearer ${token}`;
 
@@ -116,7 +115,7 @@ const Context = ({ children }: { children: React.ReactNode }) => {
     // Remove authorization header
     delete axios.defaults.headers.Authorization;
   };
-  const updateUser = (user: User) => {
+  const updateUser = (user: any) => {
     setUser(user);
     localStorage.setItem("currentUser", JSON.stringify(user));
   };

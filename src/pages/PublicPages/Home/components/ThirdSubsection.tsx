@@ -2,7 +2,7 @@ import header_shop_arrow from "../../../../assets/east.svg";
 import blog_1 from "../../../../assets/blog_1.svg";
 import blog_2 from "../../../../assets/blog_2.svg";
 import blog_3 from "../../../../assets/blog_3.svg";
-
+import { Link } from "react-router-dom";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import "swiper/css";
@@ -73,31 +73,33 @@ const ThirdSubsection = () => {
               clickable: true,
               el: ".blog-swiper-pagination",
             }}
-            className="w-full   "
+            className="w-full"
           >
             {blogCards.map((card, idx) => (
               <SwiperSlide
                 key={idx}
                 className="flex justify-center px-4 lg:px-0"
               >
-                <div className="bg-[#CBAF7C] lg:ml-10  rounded-[24px] flex flex-col p-0 shadow-none">
-                  <img
-                    src={card.img}
-                    alt={card.title}
-                    className="rounded-[24px] w-full h-[250px] object-cover"
-                  />
-                  <div className=" py-4 flex flex-col gap-2 min-h-[140px] text-left">
-                    <h2 className="text-[18px] md:text-[20px] font-semibold text-[#292E25] mb-1">
-                      {card.title}
-                    </h2>
-                    <p className="text-[#292E25] text-[15px] mb-1">
-                      {card.desc}
-                    </p>
-                    <p className="text-[#292E25] text-[13px] opacity-70">
-                      {card.date}
-                    </p>
+                <Link to={`/blog/`} className="w-full">
+                  <div className="bg-[#CBAF7C] lg:ml-10  rounded-[24px] flex flex-col p-0 shadow-none">
+                    <img
+                      src={card.img}
+                      alt={card.title}
+                      className="rounded-[24px] w-full h-[250px] object-cover"
+                    />
+                    <div className=" py-4 flex flex-col gap-2 min-h-[140px] text-left">
+                      <h2 className="text-[18px] md:text-[20px] font-semibold text-[#292E25] mb-1">
+                        {card.title}
+                      </h2>
+                      <p className="text-[#292E25] text-[15px] mb-1">
+                        {card.desc}
+                      </p>
+                      <p className="text-[#292E25] text-[13px] opacity-70">
+                        {card.date}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </Link>
               </SwiperSlide>
             ))}
           </Swiper>
