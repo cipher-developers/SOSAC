@@ -10,7 +10,12 @@ const Product = () => {
       <Navbar />
       <SectionOne />
       <SectionTwo />
-      <Testimonal />
+      <div>
+        <div className="bg-[#292E25] pt-10">
+          <Testimonal />
+        </div>
+      </div>
+     
       <Footer />
     </>
   );

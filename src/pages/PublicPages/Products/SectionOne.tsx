@@ -28,10 +28,10 @@ const SectionOne = () => {
               Products
             </p>
           </div>
-          <p className="text-[64px] w-[944px] font-['Averia'] ">
+          <p className="text-[64px] font-['Averia'] ">
             Our {<span className="text-[#CE9B33]"> Products </span>}
           </p>
-          <p className="w-[747px] font-['Figtree'] h-[52px]">
+          <p className=" font-['Figtree'] h-[52px]">
             Home /{<span className="text-[#CE9B33]"> Products </span>}
           </p>
         </div>
