@@ -1,23 +1,27 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import blog_1 from "../../../assets/Blog_img/blog_1.png";
 import left_arrow from "../../../assets/Group 18.svg";
 import right_arrow from "../../../assets/Group 19.svg";
 import { Link } from "react-router-dom";
-import { BlogService } from "@generated/index";
+import { Blog, BlogService } from "@generated/index";
 import { toast } from "react-toastify";
 
 const SectionTwo = () => {
-  // const [blog, setBlog] = useState([]);
+  const [blog, setBlog] = useState<Blog[]>([]);
 
   useEffect(() => {
     BlogService.getBlogs()
-      .then((res) => console.log(res))
+      .then((res) => {
+        if (res.data?.length) {
+          setBlog(res.data);
+        }
+      })
       .catch(() => toast.error("Failed to fetch blogs"));
 
     return () => {};
   }, []);
 
-  // console.log(blog);
+  console.log(blog);
 
   return (
     <>
@@ -38,142 +42,30 @@ const SectionTwo = () => {
           </div>
           <div className="w-full px-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 max-w-[1350px] mx-auto">
-              <Link
-                to="/blog-detail"
-                className="w-full h-[333px] border flex flex-col gap-5 no-underline hover:cursor-pointer"
-              >
-                <img
-                  src={blog_1}
-                  alt=""
-                  className="w-full h-[180px] object-cover rounded-2xl"
-                />
-                <div className="flex flex-col gap-2 px-2">
-                  <p className="text-[17px] text-white">
-                    5 Science-Backed Benefits of Frankincense Essential Oil
-                  </p>
-                  <p className="text-[#CE9B33] text-[13px]">Wellness</p>
-                  <p className="text-white/60 text-[13px]">October 10, 2023</p>
-                </div>
-              </Link>
-              <Link
-                to="/blog-detail"
-                className="w-full h-[333px] border flex flex-col gap-5 no-underline hover:cursor-pointer"
-              >
-                <img
-                  src={blog_1}
-                  alt=""
-                  className="w-full h-[180px] object-cover rounded-2xl"
-                />
-                <div className="flex flex-col gap-2 px-2">
-                  <p className="text-[17px] text-white">
-                    5 Science-Backed Benefits of Frankincense Essential Oil
-                  </p>
-                  <p className="text-[#CE9B33] text-[13px]">Wellness</p>
-                  <p className="text-white/60 text-[13px]">October 10, 2023</p>
-                </div>
-              </Link>
-              <Link
-                to="/blog-detail"
-                className="w-full h-[333px] border flex flex-col gap-5 no-underline hover:cursor-pointer"
-              >
-                <img
-                  src={blog_1}
-                  alt=""
-                  className="w-full h-[180px] object-cover rounded-2xl"
-                />
-                <div className="flex flex-col gap-2 px-2">
-                  <p className="text-[17px] text-white">
-                    5 Science-Backed Benefits of Frankincense Essential Oil
-                  </p>
-                  <p className="text-[#CE9B33] text-[13px]">Wellness</p>
-                  <p className="text-white/60 text-[13px]">October 10, 2023</p>
-                </div>
-              </Link>
-              <Link
-                to="/blog-detail"
-                className="w-full h-[333px] border flex flex-col gap-5 no-underline hover:cursor-pointer"
-              >
-                <img
-                  src={blog_1}
-                  alt=""
-                  className="w-full h-[180px] object-cover rounded-2xl"
-                />
-                <div className="flex flex-col gap-2 px-2">
-                  <p className="text-[17px] text-white">
-                    5 Science-Backed Benefits of Frankincense Essential Oil
-                  </p>
-                  <p className="text-[#CE9B33] text-[13px]">Wellness</p>
-                  <p className="text-white/60 text-[13px]">October 10, 2023</p>
-                </div>
-              </Link>
-              <Link
-                to="/blog-detail"
-                className="w-full h-[333px] border flex flex-col gap-5 no-underline hover:cursor-pointer"
-              >
-                <img
-                  src={blog_1}
-                  alt=""
-                  className="w-full h-[180px] object-cover rounded-2xl"
-                />
-                <div className="flex flex-col gap-2 px-2">
-                  <p className="text-[17px] text-white">
-                    5 Science-Backed Benefits of Frankincense Essential Oil
-                  </p>
-                  <p className="text-[#CE9B33] text-[13px]">Wellness</p>
-                  <p className="text-white/60 text-[13px]">October 10, 2023</p>
-                </div>
-              </Link>
-              <Link
-                to="/blog-detail"
-                className="w-full h-[333px] border flex flex-col gap-5 no-underline hover:cursor-pointer"
-              >
-                <img
-                  src={blog_1}
-                  alt=""
-                  className="w-full h-[180px] object-cover rounded-2xl"
-                />
-                <div className="flex flex-col gap-2 px-2">
-                  <p className="text-[17px] text-white">
-                    5 Science-Backed Benefits of Frankincense Essential Oil
-                  </p>
-                  <p className="text-[#CE9B33] text-[13px]">Wellness</p>
-                  <p className="text-white/60 text-[13px]">October 10, 2023</p>
-                </div>
-              </Link>
-              <Link
-                to="/blog-detail"
-                className="w-full h-[333px] border flex flex-col gap-5 no-underline hover:cursor-pointer"
-              >
-                <img
-                  src={blog_1}
-                  alt=""
-                  className="w-full h-[180px] object-cover rounded-2xl"
-                />
-                <div className="flex flex-col gap-2 px-2">
-                  <p className="text-[17px] text-white">
-                    5 Science-Backed Benefits of Frankincense Essential Oil
-                  </p>
-                  <p className="text-[#CE9B33] text-[13px]">Wellness</p>
-                  <p className="text-white/60 text-[13px]">October 10, 2023</p>
-                </div>
-              </Link>
-              <Link
-                to="/blog-detail"
-                className="w-full h-[333px] border flex flex-col gap-5 no-underline hover:cursor-pointer"
-              >
-                <img
-                  src={blog_1}
-                  alt=""
-                  className="w-full h-[180px] object-cover rounded-2xl"
-                />
-                <div className="flex flex-col gap-2 px-2">
-                  <p className="text-[17px] text-white">
-                    5 Science-Backed Benefits of Frankincense Essential Oil
-                  </p>
-                  <p className="text-[#CE9B33] text-[13px]">Wellness</p>
-                  <p className="text-white/60 text-[13px]">October 10, 2023</p>
-                </div>
-              </Link>
+              {blog.map((item, index) => (
+                <Link
+                  key={index}
+                  to={`/blog-detail/${item.documentId}`}
+                  className="w-full h-[333px]  flex flex-col gap-5 no-underline hover:cursor-pointer"
+                >
+                  <img
+                    src={blog_1}
+                    alt=""
+                    className="w-full h-[180px] object-cover rounded-2xl"
+                  />
+                  <div className="flex flex-col gap-2 px-2">
+                    <p className="text-[17px] text-white">
+                      {item?.Description || "Item Discription"}
+                    </p>
+                    <p className="text-[#CE9B33] text-[13px]">
+                      {item?.Title || "Title"}
+                    </p>
+                    <p className="text-white/60 text-[13px]">
+                      {item?.publishedAt || "02-02-2025"}
+                    </p>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
 

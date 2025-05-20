@@ -22,7 +22,7 @@ const routes = (): RouteConfig[] => [
   { path: "about", element: <About /> },
   { path: "product", element: <Product /> },
   { path: "blog", element: <Blog /> },
-  { path: "blog-detail", element: <BlogDetails /> },
+  { path: "blog-detail/:id", element: <BlogDetails /> },
   { path: "product-detail/:id", element: <ProductDetails /> },
   { path: "faq", element: <Faq /> },
 

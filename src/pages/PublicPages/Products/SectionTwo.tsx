@@ -17,6 +17,7 @@ const SectionTwo = () => {
   const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
     ProductService.getProducts()
       .then((el) => {
         if (el.data?.length) {

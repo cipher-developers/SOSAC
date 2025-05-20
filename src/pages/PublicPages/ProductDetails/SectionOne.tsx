@@ -15,6 +15,7 @@ const SectionOne = () => {
   console.log(id);
   const [product, setProduct] = useState<Product | undefined>(undefined);
   useEffect(() => {
+    window.scrollTo(0, 0);
     if (id) {
       // @ts-ignore
       ProductService.getProductsId(id)
@@ -22,7 +23,6 @@ const SectionOne = () => {
           if (el) {
             // setProducts(el.data);
             setProduct(el.data);
-            console.log(el);
           }
         })
         .catch(() => toast.error("Failed to fetch product"));
@@ -31,9 +31,7 @@ const SectionOne = () => {
     }
     return () => {};
   }, []);
-  if (!product) {
-    return <h1>Loading.....</h1>;
-  }
+
   return (
     <>
       <div className="w-full bg-[#292E25] h-[105vh] relative">
