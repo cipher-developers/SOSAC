@@ -11,209 +11,137 @@ import right_arrow from "../../../assets/Group 19.svg";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import { ProductService } from "@generated/index";
+
+// Product array
+const productCards = [
+  {
+    img: fst_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: snd_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: trd_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: frth_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: fst_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: snd_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: trd_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: frth_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+];
+
 const SectionTwo = () => {
   useEffect(() => {
     ProductService.getProducts()
       .then((el) => console.log(el))
       .catch((er) => console.log(er));
-
     return () => {};
   }, []);
 
   return (
     <>
-      <div className="bg-[#223422] w-full  pt-30">
-        <div className="w-[80%] h-full   flex flex-col items-center justify-center  mx-auto pt-[40px] ">
-          <div className="w-[867px] h-[110px]  ">
-            <p className="text-center text-[20px] text-[#CBAF7C]">PRODUCTS</p>
-            <p className="text-[36px] text-center text-[#CBAF7C]">
-              Premium Frankincense Essential
-              {
-                <span className="text-[#CE9B33] font-Averia Serif Libre">
-                  {" "}
-                  Oil – Wild Harvested in Somalia
-                </span>
-              }
+      <div className="bg-[#223422] w-full pt-30">
+        <div className="w-[80%] h-full flex flex-col items-center justify-center mx-auto pt-[40px] ">
+            <div className="w-full max-w-[867px] h-auto px-2 md:px-0 mb-6">
+            <p className="text-center text-[16px] md:text-[20px] font-['Figtree'] text-[#CBAF7C]">
+              PRODUCTS
             </p>
+            <p className="text-center font-['Averia'] text-[#CBAF7C] text-[20px] md:text-[32px] lg:text-[48px] leading-tight">
+              Premium Frankincense Essential
+              <span className="text-[#CE9B33] font-['Averia']">
+              {" "}
+              Oil – Wild Harvested in Somalia
+              </span>
+            </p>
+            </div>
+          {/* First row */}
+          <div className="grid grid-cols-1  sm:grid-cols-2 lg:grid-cols-4 gap-[20px] mt-[35px] w-full pt-20 pb-20 justify-items-center">
+            {productCards.map((item, idx) => (
+              <Link
+                key={idx}
+                to={item.link}
+                className="relative hover:cursor-pointer mb-30"
+              >
+                <img className="" src={item.img} alt="" />
+                <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
+                  <div className="flex items-center justify-center pt-[10px]">
+                    <img src={item.rating} alt="" />
+                    <img src={item.ratingno} alt="" />
+                  </div>
+                  <div className="flex flex-col items-center justify-center space-y-2 text-center  pt-[10px]">
+                    <p className="text-[20px] font-semibold">{item.title}</p>
+                    <p className="text-[12px]">{item.desc}</p>
+                    <p className="text-[#794316] text-[16px] font-medium">
+                      {item.price}
+                    </p>
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
-          <div className="flex items-center gap-[20px] mt-[35px]  justify-between w-[90%] pt-20 pb-20">
-            <Link
-              className="relative hover:cursor-pointer"
-              to={"/product-detail"}
-            >
-              <img className="w-[309px] h-[400px]" src={fst_image} alt="" />
-              <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                <div className="flex items-center justify-center pt-[10px]">
-                  <img src={rating} alt="" />
-                  <img src={ratingno} alt="" />
-                </div>
-                <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                  <p className="text-[20px] font-semibold">Essential Oil</p>
-                  <p className="text-[12px]">
-                    100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                    Forests.
-                  </p>
-                  <p className="text-[#794316] text-[16px] font-medium">
-                    $125.00
-                  </p>
-                </div>
-              </div>
-            </Link>
-            <Link
-              to="/product-detail"
-              className="relative hover:cursor-pointer"
-            >
-              <img className="w-[309px] h-[400px]" src={snd_image} alt="" />
-              <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                <div className="flex items-center justify-center pt-[10px]">
-                  <img src={rating} alt="" />
-                  <img src={ratingno} alt="" />
-                </div>
-                <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                  <p className="text-[20px] font-semibold">Essential Oil</p>
-                  <p className="text-[12px]">
-                    100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                    Forests.
-                  </p>
-                  <p className="text-[#794316] text-[16px] font-medium">
-                    $125.00
-                  </p>
-                </div>
-              </div>
-            </Link>
-            <Link
-              to="/product-detail"
-              className="relative hover:cursor-pointer"
-            >
-              <img className="w-[309px] h-[400px]" src={trd_image} alt="" />
-              <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                <div className="flex items-center justify-center pt-[10px]">
-                  <img src={rating} alt="" />
-                  <img src={ratingno} alt="" />
-                </div>
-                <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                  <p className="text-[20px] font-semibold">Essential Oil</p>
-                  <p className="text-[12px]">
-                    100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                    Forests.
-                  </p>
-                  <p className="text-[#794316] text-[16px] font-medium">
-                    $125.00
-                  </p>
-                </div>
-              </div>
-            </Link>
-            <Link to="/product-detail" className="relative cursor-pointer">
-              <img className="w-[309px] h-[400px]" src={frth_image} alt="" />
-              <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                <div className="flex items-center justify-center pt-[10px]">
-                  <img src={rating} alt="" />
-                  <img src={ratingno} alt="" />
-                </div>
-                <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                  <p className="text-[20px] font-semibold">Essential Oil</p>
-                  <p className="text-[12px]">
-                    100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                    Forests.
-                  </p>
-                  <p className="text-[#794316] text-[16px] font-medium">
-                    $125.00
-                  </p>
-                </div>
-              </div>
-            </Link>
-          </div>
-          <div className="flex items-center gap-[20px] mt-[35px]  justify-between w-[90%] pt-20">
-            <Link
-              to="/product-detail"
-              className="relative hover:cursor-pointer"
-            >
-              <img className="w-[309px] h-[400px]" src={fst_image} alt="" />
-              <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                <div className="flex items-center justify-center pt-[10px]">
-                  <img src={rating} alt="" />
-                  <img src={ratingno} alt="" />
-                </div>
-                <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                  <p className="text-[20px] font-semibold">Essential Oil</p>
-                  <p className="text-[12px]">
-                    100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                    Forests.
-                  </p>
-                  <p className="text-[#794316] text-[16px] font-medium">
-                    $125.00
-                  </p>
-                </div>
-              </div>
-            </Link>
-            <Link to="product-detail" className="relative hover:cursor-pointer">
-              <img className="w-[309px] h-[400px]" src={snd_image} alt="" />
-              <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                <div className="flex items-center justify-center pt-[10px]">
-                  <img src={rating} alt="" />
-                  <img src={ratingno} alt="" />
-                </div>
-                <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                  <p className="text-[20px] font-semibold">Essential Oil</p>
-                  <p className="text-[12px]">
-                    100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                    Forests.
-                  </p>
-                  <p className="text-[#794316] text-[16px] font-medium">
-                    $125.00
-                  </p>
-                </div>
-              </div>
-            </Link>
-            <Link
-              to="/product-detail"
-              className="relative hover:cursor-pointer"
-            >
-              <img className="w-[309px] h-[400px]" src={trd_image} alt="" />
-              <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                <div className="flex items-center justify-center pt-[10px]">
-                  <img src={rating} alt="" />
-                  <img src={ratingno} alt="" />
-                </div>
-                <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                  <p className="text-[20px] font-semibold">Essential Oil</p>
-                  <p className="text-[12px]">
-                    100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                    Forests.
-                  </p>
-                  <p className="text-[#794316] text-[16px] font-medium">
-                    $125.00
-                  </p>
-                </div>
-              </div>
-            </Link>
-            <Link
-              to="/product-detail"
-              className="relative hover:cursor-pointer"
-            >
-              <img className="w-[309px] h-[400px]" src={frth_image} alt="" />
-              <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                <div className="flex items-center justify-center pt-[10px]">
-                  <img src={rating} alt="" />
-                  <img src={ratingno} alt="" />
-                </div>
-                <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                  <p className="text-[20px] font-semibold">Essential Oil</p>
-                  <p className="text-[12px]">
-                    100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                    Forests.
-                  </p>
-                  <p className="text-[#794316] text-[16px] font-medium">
-                    $125.00
-                  </p>
-                </div>
-              </div>
-            </Link>
-          </div>
+
+          {/* Pagination and features section remain unchanged */}
           <div className="mb-20">
             <div className="w-[300px] h-[40px] rounded-[10px] mt-40 font-Archivo  flex items-center justify-between px-3 bg-[#223422]">
               <img src={right_arrow} alt="Previous" className="w-8   h-8" />
-
               <div className="flex gap-6">
                 <p className="w-8 h-8 flex items-center justify-center bg-[#CBAF7C] text-white rounded-full text-sm">
                   1
@@ -225,7 +153,6 @@ const SectionTwo = () => {
                   3
                 </p>
               </div>
-
               <img src={left_arrow} alt="Next" className="w-8 h-8" />
             </div>
           </div>
