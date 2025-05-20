@@ -7,7 +7,7 @@ const navLinks = [
   { name: "About Us", href: "about" },
   { name: "Products", href: "product" },
   { name: "Sustainability", href: "sustainability" },
-  { name: "Wholesale", href: "" },
+  { name: "Wholesale", href: "wholesale" },
   { name: "Blog", href: "blog" },
 ];
 
