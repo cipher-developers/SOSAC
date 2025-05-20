@@ -1,7 +1,7 @@
 import SectionOne from "./SectionOne";
 import Navbar from "../../../components/Navbar/Navbar";
 import SectionTwo from "./SectionTwo";
-import Testimonal from "../About/Testimonal";
+import Testimonal from "@/pages/PublicPages/Home/components/Testimonial";
 import Footer from "../Home/components/Footer";
 
 const Product = () => {
@@ -10,7 +10,12 @@ const Product = () => {
       <Navbar />
       <SectionOne />
       <SectionTwo />
-      <Testimonal />
+      <div>
+        <div className="bg-[#292E25] pt-10">
+          <Testimonal />
+        </div>
+      </div>
+     
       <Footer />
     </>
   );
