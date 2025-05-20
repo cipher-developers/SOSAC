@@ -12,7 +12,7 @@ import Faq from "./pages/PublicPages/Faq/Faq";
 
 import ContactUs from "./pages/PublicPages/Contact/ContactUs";
 import Sustainability from "./pages/PublicPages/Sustainability/Sustainability";
-
+import WholeSale from "./pages/PublicPages/WholeSale/Wholesale";
 export interface RouteConfig {
   path: string;
   element: ReactNode;
@@ -31,27 +31,10 @@ const routes = (): RouteConfig[] => [
 
   { path: "contactus", element: <ContactUs /> },
   { path: "sustainability", element: <Sustainability /> },
-  {
-    path: "/",
-    element: !currentUser ? <Outlet /> : <Navigate to="/dashboard" />,
-    children: [
-      { path: "forgot-password", element: <ForgotPassword /> },
-      { path: "reset-password/:encodedlink", element: <ResetPassword /> },
-      // { path: "aboutorg", element: <AboutOrg /> },
-      {
-        path: "auth",
-        element: <AuthLayout />,
-        children: [
-          { path: "", element: <SignIn /> },
-          { path: "signup", element: <Signup /> },
-        ],
-      },
-
-
+  { path: "wholesale", element: <WholeSale /> },
 
   // Additional Public Routes
   // { path: "/", element: <div /> },
- 
 ];
 
 export default routes;

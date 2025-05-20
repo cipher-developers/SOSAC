@@ -32,8 +32,8 @@ const Banner = () => {
               Sustainability
             </p>
           </div>
-          <p className="text-[28px] sm:text-[36px] md:text-[64px] w-[90vw] max-w-[944px] font-['Averia'] font-bold leading-tight">
-            Sustainability
+          <p className="text-[28px] sm:text-[36px] md:text-[64px] w-[90vw] max-w-[944px] font-['Averia'] ">
+          <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400"> Sustainability </span>
           </p>
           <p className="w-[90vw] max-w-[747px] h-auto text-[13px] md:text-base">
             Home /<span className="text-[#CE9B33]"> Sustainability </span>
