@@ -1,8 +1,8 @@
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../Home/components/Footer";
 import SectionOne from "./SectionOne";
-import SectionThree from "./Sectionthree";
 import SectionTwo from "./SectionTwo";
+import Testimonial from "../Home/components/Testimonial";
 
 const ProductDetails = () => {
   return (
@@ -10,7 +10,7 @@ const ProductDetails = () => {
       <Navbar />
       <SectionOne />
       <SectionTwo />
-      <SectionThree />
+      <Testimonial />
       <Footer />
     </>
   );

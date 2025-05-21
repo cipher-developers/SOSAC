@@ -4,13 +4,42 @@ import profile_icon from "../../../assets/ProductDetails/profile.png";
 import raiting_star from "../../../assets/ProductDetails/rating.png";
 import review from "../../../assets/ProductDetails/review.png";
 import fst_image from "../../../assets/p4.svg";
-import snd_image from "../../../assets/p5.svg";
-import trd_image from "../../../assets/p6.svg";
-import frth_image from "../../../assets/p7.svg";
-import rating from "../../../assets/Rating.svg";
-import ratingno from "../../../assets/number 4.svg";
+// import snd_image from "../../../assets/p5.svg";
+// import trd_image from "../../../assets/p6.svg";
+// import frth_image from "../../../assets/p7.svg";
+// import rating from "../../../assets/Rating.svg";
+// import ratingno from "../../../assets/number 4.svg";
+import { useEffect, useState } from "react";
+import { Product, ProductService } from "@generated/index";
+import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
+import { Star } from "lucide-react";
 
 const SectionTwo = () => {
+  const [products, setProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    ProductService.getProducts(
+      undefined, // sort
+      true, // paginationWithCount
+      undefined, // paginationPage
+      undefined, // paginationPageSizes
+      undefined, // paginationStart
+      4 // paginationLimit
+    )
+      .then((el) => {
+        if (el.data?.length) {
+          setProducts(el.data);
+        }
+      })
+      .catch(() => toast.error("Failed to fetch products"));
+
+    return () => {};
+  }, []);
+
+  console.log(products);
+
   return (
     <>
       <div className="bg-[#292E25] w-full h-[200vh]">
@@ -109,83 +138,46 @@ const SectionTwo = () => {
                 }
               </p>
             </div>
-            <div className="flex items-center gap-[20px]   justify-between   pb-20">
-              <div className="relative">
-                <img className="w-[309px] h-[400px]" src={fst_image} alt="" />
-                <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                  <div className="flex items-center justify-center pt-[10px]">
-                    <img src={rating} alt="" />
-                    <img src={ratingno} alt="" />
+            <div className="grid grid-cols-1  sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[20px]  w-[90%] pt-20 pb-20 mx-auto">
+              {products.map((el) => (
+                <Link
+                  key={el.id}
+                  className="hover:cursor-pointer block relative"
+                  to=""
+                >
+                  <div className=" py-10  max-w-[380px] flex flex-col justify-center items-center">
+                    <img
+                      className="w-[309px] h-[400px] "
+                      src={fst_image}
+                      alt={el.Title}
+                    />
+
+                    <div className="max-w-[280px] top-90 h-[155px] z-1 absolute bg-white rounded-4xl mt-4 ">
+                      <div className="flex items-center justify-center pt-[10px] space-x-2">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            size={18}
+                            fill={
+                              el.Rating && i < el.Rating ? "#FFC94A" : "none"
+                            }
+                            color="#FFC94A"
+                            strokeWidth={1}
+                          />
+                        ))}
+                        <p>{el.Rating}</p>
+                      </div>
+                      <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px] px-4">
+                        <p className="text-[20px] font-semibold">{el.Title}</p>
+                        <p className="text-[12px]">{el.Description}</p>
+                        <p className="text-[#794316] text-[16px] font-medium">
+                          ${el.Price}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                    <p className="text-[20px] font-semibold">Essential Oil</p>
-                    <p className="text-[12px]">
-                      100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                      Forests.
-                    </p>
-                    <p className="text-[#794316] text-[16px] font-medium">
-                      $125.00
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="relative">
-                <img className="w-[309px] h-[400px]" src={snd_image} alt="" />
-                <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                  <div className="flex items-center justify-center pt-[10px]">
-                    <img src={rating} alt="" />
-                    <img src={ratingno} alt="" />
-                  </div>
-                  <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                    <p className="text-[20px] font-semibold">Essential Oil</p>
-                    <p className="text-[12px]">
-                      100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                      Forests.
-                    </p>
-                    <p className="text-[#794316] text-[16px] font-medium">
-                      $125.00
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="relative">
-                <img className="w-[309px] h-[400px]" src={trd_image} alt="" />
-                <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                  <div className="flex items-center justify-center pt-[10px]">
-                    <img src={rating} alt="" />
-                    <img src={ratingno} alt="" />
-                  </div>
-                  <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                    <p className="text-[20px] font-semibold">Essential Oil</p>
-                    <p className="text-[12px]">
-                      100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                      Forests.
-                    </p>
-                    <p className="text-[#794316] text-[16px] font-medium">
-                      $125.00
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="relative">
-                <img className="w-[309px] h-[400px]" src={frth_image} alt="" />
-                <div className="w-[280px] h-[155px] absolute bottom-[-120px] left-[15px] bg-white rounded-4xl">
-                  <div className="flex items-center justify-center pt-[10px]">
-                    <img src={rating} alt="" />
-                    <img src={ratingno} alt="" />
-                  </div>
-                  <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
-                    <p className="text-[20px] font-semibold">Essential Oil</p>
-                    <p className="text-[12px]">
-                      100% Wild-Harvested Frankincense from Somalia’s Boswellia
-                      Forests.
-                    </p>
-                    <p className="text-[#794316] text-[16px] font-medium">
-                      $125.00
-                    </p>
-                  </div>
-                </div>
-              </div>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
