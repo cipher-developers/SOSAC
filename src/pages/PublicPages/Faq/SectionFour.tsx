@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronUp } from "lucide-react";
-
+import sideimage from "@/assets/FAQ/A close-up of a clear glass bottle filled with golden Boswellia oil on a rustic wooden surface with Boswellia tree bark in the background..png";
 function SectionFour() {
   const [openAccordion, setOpenAccordion] = useState<number>(0);
 
@@ -32,21 +32,23 @@ function SectionFour() {
   ];
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#2a2e25] p-4">
-      <div className="w-full max-w-6xl flex flex-col md:flex-row gap-8 items-center">
-        <div className="w-full md:w-1/2">
-          <h1 className="text-2xl font-semibold text-[#e0b971] mb-6">
+    <div className=" flex items-center justify-center bg-[#292E25] p-4 pt-12 md:pt-0">
+      <div className="w-full max-w-6xl flex flex-row gap-8 items-start">
+        <div className="w-2/3">
+          <h1 className="lg:text-[24px] md:text-[16px] text-[10px] font-['Figtree'] text-[#CE9B33] md:mb-6">
             Frankincense Oil
           </h1>
 
-          <div className="space-y-4">
+          <div className="md:space-y-4">
             {accordionItems.map((item, index) => (
               <div key={index} className="border-t border-[#4a4e45]">
                 <button
-                  className="w-full py-4 flex justify-between items-center text-left text-[#e0b971] font-medium"
+                  className="w-full py-3 md:py-4 flex justify-between items-center text-left text-[#e0b971] font-medium"
                   onClick={() => toggleAccordion(index)}
                 >
-                  <span>{item.question}</span>
+                  <span className="font-['Outfit'] lg:text-[32px] md:text-[20px] text-[14px]">
+                    {item.question}
+                  </span>
                   <ChevronUp
                     className={`transition-transform duration-300 ${
                       openAccordion === index ? "" : "rotate-180"
@@ -59,7 +61,7 @@ function SectionFour() {
                     openAccordion === index ? "max-h-96 pb-4" : "max-h-0"
                   }`}
                 >
-                  <p className="text-[#c0c0b0] text-sm leading-relaxed">
+                  <p className="text-white lg:text-[18px] md:text-[14px] text-[10px] ">
                     {item.answer}
                   </p>
                 </div>
@@ -68,9 +70,9 @@ function SectionFour() {
           </div>
         </div>
 
-        <div className="w-full md:w-1/2">
+        <div className="w-1/3">
           <img
-            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-zGPG3xKWCxdSiDPxDMpja2Z17v1ISm.png"
+            src={sideimage}
             alt="Bottle of frankincense oil with resin pieces on wooden surface"
             className="rounded-lg w-full max-w-md mx-auto"
           />
