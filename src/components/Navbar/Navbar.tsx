@@ -3,7 +3,7 @@ import image from "../../assets/Frame 1321314702.svg";
 import Group from "../../assets/Group.svg";
 import { Link } from "react-router-dom";
 const navLinks = [
-  { name: "Home", href: "", highlight: true },
+  { name: "Home", href: "/", highlight: true },
   { name: "About Us", href: "/about" },
   { name: "Products", href: "/product" },
   { name: "Sustainability", href: "/sustainability" },
