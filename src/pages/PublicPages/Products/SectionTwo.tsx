@@ -1,9 +1,5 @@
 import fst_image from "../../../assets/p4.svg";
-// import snd_image from "../../../assets/p5.svg";
-// import trd_image from "../../../assets/p6.svg";
-// import frth_image from "../../../assets/p7.svg";
-// import rating from "../../../assets/Rating.svg";
-// import ratingno from "../../../assets/number 4.svg";
+
 import Banner2_img from "../../../assets/Product_img/second_img.png";
 import left_arrow from "../../../assets/Group 18.svg";
 import right_arrow from "../../../assets/Group 19.svg";
@@ -14,7 +10,7 @@ import { useEffect, useState } from "react";
 import { Product, ProductService } from "@generated/index";
 import { toast } from "react-toastify";
 
-// Product array
+
 
 const SectionTwo = () => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -58,6 +54,7 @@ const SectionTwo = () => {
                 // to={`/product-detail/${el.documentId}`}
                 to={"/product-detail/" + item.documentId}
               >
+
                 <img className="" src={fst_image} alt="" />
                 <div className="md:w-[280px] md:h-[155px] absolute bottom-[-120px] lg:left-[15px] md:left-[10px] left-[2px] bg-white rounded-4xl">
                   <div className="flex items-center justify-center pt-[10px]">
@@ -97,6 +94,7 @@ const SectionTwo = () => {
               <img src={right_arrow} alt="Previous" className="w-8   h-8" />
             </div>
           </div>
+
 
           {/* Pagination and features section remain unchanged */}
           <div className="mb-20 mt-2 flex justify-center lg:justify-end w-full">
@@ -138,6 +136,7 @@ const SectionTwo = () => {
               alt="Features"
               className="w-full max-w-[150px] md:max-w-[220px] lg:max-w-[520px] h-auto lg:h-[443px] object-cover rounded-xl md:mt-0 lg:mt-0"
             />
+
           </div>
         </div>
       </div>
