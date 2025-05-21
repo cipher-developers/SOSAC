@@ -5,15 +5,15 @@ const forestPoints = [
 ];
 
 // Replace with your actual image imports
-import img1 from "@/assets/sustainability/forest1.png";
-import img2 from "@/assets/sustainability/forest2.png";
-import img3 from "@/assets/sustainability/forest3.png";
-import img4 from "@/assets/sustainability/forest4.png";
-import img5 from "@/assets/sustainability/forest5.png";
-import img6 from "@/assets/sustainability/forest6.png";
-import img7 from "@/assets/sustainability/forest7.png";
-import img8 from "@/assets/sustainability/forest8.png";
-import img9 from "@/assets/sustainability/forest9.png";
+import img1 from "@/assets/Sustainability/forest1.png";
+import img2 from "@/assets/Sustainability/forest2.png";
+import img3 from "@/assets/Sustainability/forest3.png";
+import img4 from "@/assets/Sustainability/forest4.png";
+import img5 from "@/assets/Sustainability/forest5.png";
+import img6 from "@/assets/Sustainability/forest6.png";
+import img7 from "@/assets/Sustainability/forest7.png";
+import img8 from "@/assets/Sustainability/forest8.png";
+import img9 from "@/assets/Sustainability/forest9.png";
 
 const forestImages = [img1, img2, img3, img4, img5, img6, img7, img8, img9];
 

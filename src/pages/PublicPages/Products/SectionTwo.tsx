@@ -1,16 +1,19 @@
 import fst_image from "../../../assets/p4.svg";
-import snd_image from "../../../assets/p5.svg";
-import trd_image from "../../../assets/p6.svg";
-import frth_image from "../../../assets/p7.svg";
-import rating from "../../../assets/Rating.svg";
-import ratingno from "../../../assets/number 4.svg";
+// import snd_image from "../../../assets/p5.svg";
+// import trd_image from "../../../assets/p6.svg";
+// import frth_image from "../../../assets/p7.svg";
+// import rating from "../../../assets/Rating.svg";
+// import ratingno from "../../../assets/number 4.svg";
 import Banner2_img from "../../../assets/Product_img/second_img.png";
 import left_arrow from "../../../assets/Group 18.svg";
 import right_arrow from "../../../assets/Group 19.svg";
+import { Star } from "lucide-react";
 
 
 import { Link } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Product, ProductService } from "@generated/index";
+import { toast } from "react-toastify";
 import { ProductService } from "@generated/index";
 
 // Product array
@@ -90,10 +93,19 @@ const productCards = [
 ];
 
 const SectionTwo = () => {
+  const [products, setProducts] = useState<Product[]>([]);
+
   useEffect(() => {
+    window.scrollTo(0, 0);
     ProductService.getProducts()
-      .then((el) => console.log(el))
-      .catch((er) => console.log(er));
+      .then((el) => {
+        if (el.data?.length) {
+          setProducts(el.data);
+        }
+      })
+      .catch(() => toast.error("Failed to fetch products"));
+
+
     return () => {};
   }, []);
 
@@ -113,13 +125,16 @@ const SectionTwo = () => {
               </span>
             </p>
           </div>
+
           {/* First row */}
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-[20px] lg:gap-[15px] mt-[35px] w-full pt-10 pb-8 justify-items-center">
             {productCards.map((item, idx) => (
+
               <Link
-                key={idx}
-                to={item.link}
-                className="relative hover:cursor-pointer mb-30"
+                key={el.id}
+                className="hover:cursor-pointer block relative"
+                // to={`/product-detail/${el.documentId}`}
+                to={"/product-detail/" + el.documentId}
               >
                 <img className="" src={item.img} alt="" />
                 <div className="md:w-[280px] md:h-[155px] absolute bottom-[-120px] lg:left-[15px] md:left-[10px] left-[2px] bg-white rounded-4xl">
@@ -145,6 +160,10 @@ const SectionTwo = () => {
               </Link>
             ))}
           </div>
+
+          <div className="mb-20">
+            <div className="w-[300px] h-[40px] rounded-[10px] mt-40 font-Archivo  flex items-center justify-between px-3 bg-[#223422]">
+              <img src={right_arrow} alt="Previous" className="w-8   h-8" />
 
           {/* Pagination and features section remain unchanged */}
           <div className="mb-20 mt-2 flex justify-center lg:justify-end w-full">
