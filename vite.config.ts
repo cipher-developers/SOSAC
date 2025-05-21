@@ -4,8 +4,8 @@ import svgr from "vite-plugin-svgr"; // Import the SVGR plugin
 import tailwindcss from "@tailwindcss/vite";
 import path from "path"; // Import path module
 
-// https://vitejs.dev/config/
 export default defineConfig({
+
   plugins: [react(), svgr(), tailwindcss()],
   resolve: {
     alias: {

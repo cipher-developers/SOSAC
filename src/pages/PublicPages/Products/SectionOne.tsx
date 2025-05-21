@@ -17,11 +17,21 @@ const SectionOne = () => {
         <img src={Topbanner} alt="" className="w-full object-cover h-[350px]" />
 
         <div className="absolute inset-0 flex flex-col justify-center items-center text-white top-60 text-center">
-          <p className="text-[18px] bg-[#323232] font-bold mb-2">Products</p>
-          <p className="text-[64px] w-[944px] font-semibold ">
+          <div
+            className="mb-8 px-4 py-1 rounded"
+            style={{
+              background: "transparent",
+              backdropFilter: "blur(24px)",
+            }}
+          >
+            <p className="text-[14px] md:text-[18px] font-['Figtree'] font-normal text-[#D1D5DB] ">
+              Products
+            </p>
+          </div>
+          <p className="text-[64px] font-['Averia'] ">
             Our {<span className="text-[#CE9B33]"> Products </span>}
           </p>
-          <p className="w-[747px]  h-[52px]">
+          <p className=" font-['Figtree'] h-[52px]">
             Home /{<span className="text-[#CE9B33]"> Products </span>}
           </p>
         </div>

@@ -2,6 +2,7 @@ import SectionOne from "./SectionOne";
 import Navbar from "../../../components/Navbar/Navbar";
 import SectionTwo from "./SectionTwo";
 import Testimonial from "../Home/components/Testimonial";
+
 import Footer from "../Home/components/Footer";
 
 const Product = () => {

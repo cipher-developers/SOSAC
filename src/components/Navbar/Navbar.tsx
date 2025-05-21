@@ -3,11 +3,11 @@ import image from "../../assets/Frame 1321314702.svg";
 import Group from "../../assets/Group.svg";
 import { Link } from "react-router-dom";
 const navLinks = [
-  { name: "Home", href: "/", highlight: true },
+  { name: "Home", href: "", highlight: true },
   { name: "About Us", href: "/about" },
   { name: "Products", href: "/product" },
-  { name: "Sustainability", href: "/" },
-  { name: "Wholesale", href: "/" },
+  { name: "Sustainability", href: "/sustainability" },
+  { name: "Wholesale", href: "/wholesale" },
   { name: "Blog", href: "/blog" },
 ];
 
@@ -96,7 +96,7 @@ const Navbar = () => {
           <div className="flex flex-col gap-4 items-center mt-10">
             <img src={Group} alt="" className="h-8 w-auto" />{" "}
             <Link
-              to="/"
+              to="/contactus"
               className="hover:cursor-pointer  w-[120px] h-[40px] rounded-[10px] border border-solid border-white text-[#fff] font-Archivo"
             >
               Contact Us

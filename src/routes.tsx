@@ -10,6 +10,9 @@ import BlogDetails from "./pages/PublicPages/BlogDetails/BlogDetails";
 import ProductDetails from "./pages/PublicPages/ProductDetails/ProductDetails";
 import Faq from "./pages/PublicPages/Faq/Faq";
 
+import ContactUs from "./pages/PublicPages/Contact/ContactUs";
+import Sustainability from "./pages/PublicPages/Sustainability/Sustainability";
+import WholeSale from "./pages/PublicPages/WholeSale/Wholesale";
 export interface RouteConfig {
   path: string;
   element: ReactNode;
@@ -25,6 +28,10 @@ const routes = (): RouteConfig[] => [
   { path: "blog-detail/:id", element: <BlogDetails /> },
   { path: "product-detail/:id", element: <ProductDetails /> },
   { path: "faq", element: <Faq /> },
+
+  { path: "contactus", element: <ContactUs /> },
+  { path: "sustainability", element: <Sustainability /> },
+  { path: "wholesale", element: <WholeSale /> },
 
   // Additional Public Routes
   // { path: "/", element: <div /> },

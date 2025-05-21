@@ -13,6 +13,84 @@ import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Product, ProductService } from "@generated/index";
 import { toast } from "react-toastify";
+import { ProductService } from "@generated/index";
+
+// Product array
+const productCards = [
+  {
+    img: fst_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: snd_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: trd_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: frth_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: fst_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: snd_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: trd_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+  {
+    img: frth_image,
+    title: "Essential Oil",
+    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
+    price: "$125.00",
+    rating,
+    ratingno,
+    link: "/product-detail",
+  },
+];
+
 const SectionTwo = () => {
   const [products, setProducts] = useState<Product[]>([]);
 
@@ -26,23 +104,24 @@ const SectionTwo = () => {
       })
       .catch(() => toast.error("Failed to fetch products"));
 
+
     return () => {};
   }, []);
 
   return (
     <>
-      <div className="bg-[#223422] w-full  pt-30">
-        <div className="w-[80%] h-full   flex flex-col items-center justify-center  mx-auto pt-[40px] ">
-          <div className="w-[867px] h-[110px]  ">
-            <p className="text-center text-[20px] text-[#CBAF7C]">PRODUCTS</p>
-            <p className="text-[36px] text-center text-[#CBAF7C]">
+      <div className="bg-[#292E25] w-full pt-30">
+        <div className="w-[80%] h-full flex flex-col items-center justify-center mx-auto pt-[40px] ">
+          <div className="w-screen  h-auto px-2 md:px-0 ">
+            <p className="text-center text-[16px] md:text-[20px] font-['Figtree'] text-[#CBAF7C]">
+              PRODUCTS
+            </p>
+            <p className="text-center font-['Averia'] text-[#CBAF7C] text-[20px] md:text-[32px] lg:text-[48px] leading-tight">
               Premium Frankincense Essential
-              {
-                <span className="text-[#CE9B33] font-Averia Serif Libre">
-                  {" "}
-                  Oil – Wild Harvested in Somalia
-                </span>
-              }
+              <span className="text-[#CE9B33] font-['Averia']">
+                {" "}
+                Oil – Wild Harvested in Somalia
+              </span>
             </p>
           </div>
           <div className="grid grid-cols-1  sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[20px] mt-[35px] w-[90%] pt-20 pb-20 mx-auto">
@@ -80,6 +159,7 @@ const SectionTwo = () => {
                         ${el.Price}
                       </p>
                     </div>
+
                   </div>
                 </div>
               </Link>
@@ -90,8 +170,12 @@ const SectionTwo = () => {
             <div className="w-[300px] h-[40px] rounded-[10px] mt-40 font-Archivo  flex items-center justify-between px-3 bg-[#223422]">
               <img src={right_arrow} alt="Previous" className="w-8   h-8" />
 
+          {/* Pagination and features section remain unchanged */}
+          <div className="mb-20 mt-2 flex justify-center lg:justify-end w-full">
+            <div className="w-[300px] h-[40px] rounded-[10px]  font-Archivo  flex items-center justify-between px-3 bg-[#223422]">
+              <img src={right_arrow} alt="Previous" className="w-8   h-8" />
               <div className="flex gap-6">
-                <p className="w-8 h-8 flex items-center justify-center bg-[#CBAF7C] text-white rounded-full text-sm">
+                <p className="w-8 h-8 flex items-center justify-center bg-[#794316] text-white rounded-full text-sm">
                   1
                 </p>
                 <p className="w-8 h-8 flex items-center justify-center border border-[#CBAF7C] text-white rounded-full text-sm">
@@ -101,16 +185,21 @@ const SectionTwo = () => {
                   3
                 </p>
               </div>
-
               <img src={left_arrow} alt="Next" className="w-8 h-8" />
             </div>
           </div>
-          <div className="max-w-[1500px] h-[454px] bg-[#292E25] flex items-center rounded-3xl justify-between pl-10">
-            <div className="text-white  space-y-4">
-              <p className="text-[8px] lg:text-[38px] md:text-[18px] font-semibold text-[#CBAF7C]">
+          <div
+            className="flex flex-col lg:flex-row items-center rounded-3xl justify-between pl-4 pr-0 lg:pl-10 lg:pr-0 w-full max-w-[1500px] h-auto lg:h-[454px] mx-auto"
+            style={{
+              background:
+                "linear-gradient(175.81deg, rgba(184, 224, 203, 0.063) 27.37%, rgba(178, 220, 198, 0.112) 96.85%)",
+            }}
+          >
+            <div className="text-white space-y-4 max-w-full lg:max-w-[752px] py-6 lg:py-0">
+              <p className="text-[32px] md:text-[40px] lg:text-[48px] font-['Averia'] text-white">
                 Key Features
               </p>
-              <p className="lg:text-[20px] md:text-[12px] text-[8px]">
+              <p className="text-[16px] md:text-[20px] lg:text-[24px] font-['Figtree']">
                 🌿 Cold-distilled from Boswellia sacra resin. ✊🏾 Directly
                 sourced from Puntland harvesters. 🕊️ Used in Somali rituals for
                 centuries.
@@ -119,7 +208,7 @@ const SectionTwo = () => {
             <img
               src={Banner2_img}
               alt="Features"
-              className=" w-[300px] h-[300px] lg:w-[520px] lg:h-[443px] md:w-200px md:h-200px  object-cover rounded-xl"
+              className="w-full max-w-[350px] md:max-w-[420px] lg:max-w-[520px] h-auto lg:h-[443px] object-cover rounded-xl mt-4 lg:mt-0"
             />
           </div>
         </div>
