@@ -8,6 +8,7 @@ import Banner2_img from "../../../assets/Product_img/second_img.png";
 import left_arrow from "../../../assets/Group 18.svg";
 import right_arrow from "../../../assets/Group 19.svg";
 
+
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import { ProductService } from "@generated/index";
@@ -100,11 +101,11 @@ const SectionTwo = () => {
     <>
       <div className="bg-[#292E25] w-full pt-30">
         <div className="w-[80%] h-full flex flex-col items-center justify-center mx-auto pt-[40px] ">
-          <div className="w-screen  h-auto px-2 md:px-0 ">
+          <div className="max-w-4xl  h-auto px-2 md:px-0 ">
             <p className="text-center text-[16px] md:text-[20px] font-['Figtree'] text-[#CBAF7C]">
               PRODUCTS
             </p>
-            <p className="text-center font-['Averia'] text-[#CBAF7C] text-[20px] md:text-[32px] lg:text-[48px] leading-tight">
+            <p className="text-center font-['Averia'] text-[#CBAF7C] text-[21px] md:text-[32px]  lg:text-[48px] leading-tight">
               Premium Frankincense Essential
               <span className="text-[#CE9B33] font-['Averia']">
                 {" "}
@@ -113,7 +114,7 @@ const SectionTwo = () => {
             </p>
           </div>
           {/* First row */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[20px] mt-[35px] w-full pt-10 pb-8 justify-items-center">
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-[20px] lg:gap-[15px] mt-[35px] w-full pt-10 pb-8 justify-items-center">
             {productCards.map((item, idx) => (
               <Link
                 key={idx}
@@ -121,17 +122,22 @@ const SectionTwo = () => {
                 className="relative hover:cursor-pointer mb-30"
               >
                 <img className="" src={item.img} alt="" />
-                <div className="w-[280px] h-[155px] absolute bottom-[-120px] lg:left-[15px] md:left-[10px] left-[15px] bg-white rounded-4xl">
+                <div className="md:w-[280px] md:h-[155px] absolute bottom-[-120px] lg:left-[15px] md:left-[10px] left-[2px] bg-white rounded-4xl">
                   <div className="flex items-center justify-center pt-[10px]">
                     <img src={item.rating} alt="" />
                     <img src={item.ratingno} alt="" />
                   </div>
                   <div className="flex flex-col items-center justify-center space-y-2 text-center   pt-[10px]">
-                    <p className="text-[20px] font-['Averia'] font-semibold">
+                    <p className="md:text-[20px] text-[16px] font-['Averia'] font-semibold">
                       {item.title}
                     </p>
-                    <p className="text-[12px] font-['Figtree']">{item.desc}</p>
-                    <p className="text-[#794316] font-['Figtree']  text-[16px] font-bold">
+                    <p className="md:text-[14px] text-[10px] font-['Figtree'] px-1 md:px-4">
+                      {item.desc}
+                    </p>
+                    <p
+                      className="text-[#794316] font-['Figtree']  md:text-[16px] text-[10px] pb-4 md:pb-0 "
+                      style={{ fontWeight: "900" }}
+                    >
                       {item.price}
                     </p>
                   </div>
@@ -142,16 +148,16 @@ const SectionTwo = () => {
 
           {/* Pagination and features section remain unchanged */}
           <div className="mb-20 mt-2 flex justify-center lg:justify-end w-full">
-            <div className="w-[300px] h-[40px] rounded-[10px]  font-Archivo  flex items-center justify-between px-3 bg-[#223422]">
+            <div className="w-[300px] h-[40px] rounded-[10px]  font-Archivo  flex items-center justify-between px-3 bg-[#292E25]">
               <img src={right_arrow} alt="Previous" className="w-8   h-8" />
               <div className="flex gap-6">
                 <p className="w-8 h-8 flex items-center justify-center bg-[#794316] text-white rounded-full text-sm">
                   1
                 </p>
-                <p className="w-8 h-8 flex items-center justify-center border border-[#CBAF7C] text-white rounded-full text-sm">
+                <p className="w-8 h-8 flex items-center justify-center bg-[#223422] border border-[#CBAF7C] text-white rounded-full text-sm">
                   2
                 </p>
-                <p className="w-8 h-8 flex items-center justify-center border border-[#CBAF7C] text-white rounded-full text-sm">
+                <p className="w-8 h-8 flex items-center justify-center bg-[#223422] border border-[#CBAF7C] text-white rounded-full text-sm">
                   3
                 </p>
               </div>
@@ -159,17 +165,17 @@ const SectionTwo = () => {
             </div>
           </div>
           <div
-            className="flex flex-col lg:flex-row items-center rounded-3xl justify-between pl-4 pr-0 lg:pl-10 lg:pr-0 w-full max-w-[1500px] h-auto lg:h-[454px] mx-auto"
+            className="flex flex-row items-center rounded-3xl justify-between pl-4 pr-0 lg:pl-10 lg:pr-0 w-full max-w-[1500px] h-auto lg:h-[454px] mx-auto"
             style={{
               background:
                 "linear-gradient(175.81deg, rgba(184, 224, 203, 0.063) 27.37%, rgba(178, 220, 198, 0.112) 96.85%)",
             }}
           >
             <div className="text-white space-y-4 max-w-full lg:max-w-[752px] py-6 lg:py-0">
-              <p className="text-[32px] md:text-[40px] lg:text-[48px] font-['Averia'] text-white">
+              <p className="text-[22px] md:text-[32px] lg:text-[48px] font-['Averia'] text-white">
                 Key Features
               </p>
-              <p className="text-[16px] md:text-[20px] lg:text-[24px] font-['Figtree']">
+              <p className="text-[7px] md:text-[14px] lg:text-[24px] font-['Figtree']">
                 🌿 Cold-distilled from Boswellia sacra resin. ✊🏾 Directly
                 sourced from Puntland harvesters. 🕊️ Used in Somali rituals for
                 centuries.
@@ -178,7 +184,7 @@ const SectionTwo = () => {
             <img
               src={Banner2_img}
               alt="Features"
-              className="w-full max-w-[350px] md:max-w-[420px] lg:max-w-[520px] h-auto lg:h-[443px] object-cover rounded-xl mt-4 lg:mt-0"
+              className="w-full max-w-[150px] md:max-w-[220px] lg:max-w-[520px] h-auto lg:h-[443px] object-cover rounded-xl md:mt-0 lg:mt-0"
             />
           </div>
         </div>
