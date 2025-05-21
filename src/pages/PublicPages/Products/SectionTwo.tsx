@@ -9,88 +9,12 @@ import left_arrow from "../../../assets/Group 18.svg";
 import right_arrow from "../../../assets/Group 19.svg";
 import { Star } from "lucide-react";
 
-
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Product, ProductService } from "@generated/index";
 import { toast } from "react-toastify";
-import { ProductService } from "@generated/index";
 
 // Product array
-const productCards = [
-  {
-    img: fst_image,
-    title: "Essential Oil",
-    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-    price: "$125.00",
-    rating,
-    ratingno,
-    link: "/product-detail",
-  },
-  {
-    img: snd_image,
-    title: "Essential Oil",
-    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-    price: "$125.00",
-    rating,
-    ratingno,
-    link: "/product-detail",
-  },
-  {
-    img: trd_image,
-    title: "Essential Oil",
-    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-    price: "$125.00",
-    rating,
-    ratingno,
-    link: "/product-detail",
-  },
-  {
-    img: frth_image,
-    title: "Essential Oil",
-    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-    price: "$125.00",
-    rating,
-    ratingno,
-    link: "/product-detail",
-  },
-  {
-    img: fst_image,
-    title: "Essential Oil",
-    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-    price: "$125.00",
-    rating,
-    ratingno,
-    link: "/product-detail",
-  },
-  {
-    img: snd_image,
-    title: "Essential Oil",
-    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-    price: "$125.00",
-    rating,
-    ratingno,
-    link: "/product-detail",
-  },
-  {
-    img: trd_image,
-    title: "Essential Oil",
-    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-    price: "$125.00",
-    rating,
-    ratingno,
-    link: "/product-detail",
-  },
-  {
-    img: frth_image,
-    title: "Essential Oil",
-    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-    price: "$125.00",
-    rating,
-    ratingno,
-    link: "/product-detail",
-  },
-];
 
 const SectionTwo = () => {
   const [products, setProducts] = useState<Product[]>([]);
@@ -104,7 +28,6 @@ const SectionTwo = () => {
         }
       })
       .catch(() => toast.error("Failed to fetch products"));
-
 
     return () => {};
   }, []);
@@ -128,32 +51,40 @@ const SectionTwo = () => {
 
           {/* First row */}
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-[20px] lg:gap-[15px] mt-[35px] w-full pt-10 pb-8 justify-items-center">
-            {productCards.map((item, idx) => (
-
+            {products.map((item) => (
               <Link
-                key={el.id}
+                key={item.id}
                 className="hover:cursor-pointer block relative"
                 // to={`/product-detail/${el.documentId}`}
-                to={"/product-detail/" + el.documentId}
+                to={"/product-detail/" + item.documentId}
               >
-                <img className="" src={item.img} alt="" />
+                <img className="" src={fst_image} alt="" />
                 <div className="md:w-[280px] md:h-[155px] absolute bottom-[-120px] lg:left-[15px] md:left-[10px] left-[2px] bg-white rounded-4xl">
                   <div className="flex items-center justify-center pt-[10px]">
-                    <img src={item.rating} alt="" />
-                    <img src={item.ratingno} alt="" />
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        size={18}
+                        fill={
+                          item.Rating && i < item.Rating ? "#FFC94A" : "none"
+                        }
+                        color="#FFC94A"
+                        strokeWidth={1}
+                      />
+                    ))}
                   </div>
                   <div className="flex flex-col items-center justify-center space-y-2 text-center   pt-[10px]">
                     <p className="md:text-[20px] text-[16px] font-['Averia'] font-semibold">
-                      {item.title}
+                      {item.Title}
                     </p>
                     <p className="md:text-[14px] text-[10px] font-['Figtree'] px-1 md:px-4">
-                      {item.desc}
+                      {item.Description}
                     </p>
                     <p
                       className="text-[#794316] font-['Figtree']  md:text-[16px] text-[10px] pb-4 md:pb-0 "
                       style={{ fontWeight: "900" }}
                     >
-                      {item.price}
+                      {item.Price}
                     </p>
                   </div>
                 </div>
@@ -164,6 +95,8 @@ const SectionTwo = () => {
           <div className="mb-20">
             <div className="w-[300px] h-[40px] rounded-[10px] mt-40 font-Archivo  flex items-center justify-between px-3 bg-[#223422]">
               <img src={right_arrow} alt="Previous" className="w-8   h-8" />
+            </div>
+          </div>
 
           {/* Pagination and features section remain unchanged */}
           <div className="mb-20 mt-2 flex justify-center lg:justify-end w-full">
