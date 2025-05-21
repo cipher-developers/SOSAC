@@ -1,47 +1,37 @@
 import fst_image from "../../../../assets/p4.svg";
-import snd_image from "../../../../assets/p5.svg";
-import trd_image from "../../../../assets/p6.svg";
-import frth_image from "../../../../assets/p7.svg";
+
 import header_shop_arrow from "../../../../assets/east.svg";
 import banner_img from "../../../../assets/About_img/green-glass-serum-bottles-with-dropper-on-white-ba-2024-12-06-10-44-00-utc (1).png";
 import { Star } from "lucide-react";
 import { Link } from "react-router-dom";
-const cards = [
-  {
-    img: snd_image,
-    title: "Essential Oil",
-    desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-    price: "$125.00",
-    rating: 4.5,
-    ratingCount: 4,
-  },
-  {
-    img: frth_image,
-    title: "Essential Oil",
-    desc: "Harvested by hand. Distilled with tradition.",
-    price: "$125.00",
-    rating: 4.5,
-    ratingCount: 4,
-  },
-  {
-    img: trd_image,
-    title: "Essential Oil",
-    desc: "Soothing, spiritual and sustainably sourced.",
-    price: "$125.00",
-    rating: 4.5,
-    ratingCount: 4,
-  },
-  {
-    img: fst_image,
-    title: "Essential Oil",
-    desc: "Harvested Frankincense from Somalia’s Boswellia Trees.",
-    price: "$125.00",
-    rating: 4.5,
-    ratingCount: 4,
-  },
-];
+import { useEffect, useState } from "react";
+import { Product, ProductService } from "@generated/index";
+import { toast } from "react-toastify";
 
 const Sub_section = () => {
+  const [products, setProducts] = useState<Product[]>([]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    ProductService.getProducts(
+      undefined, // sort
+      true, // paginationWithCount
+      undefined, // paginationPage
+      undefined, // paginationPageSizes
+      undefined, // paginationStart
+      4 // paginationLimit
+    )
+      .then((el) => {
+        if (el.data?.length) {
+          setProducts(el.data);
+        }
+      })
+      .catch(() => toast.error("Faild to fetch API"));
+
+    return () => {};
+  }, []);
+  console.log(products);
+
   return (
     <>
       <div className="bg-[#292E25] w-full h-auto">
@@ -59,7 +49,7 @@ const Sub_section = () => {
           </div>
           {/* Product Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-[90%]">
-            {cards.map((card, idx) => (
+            {products.map((card, idx) => (
               <Link
                 to="/product-detail"
                 key={idx}
@@ -67,45 +57,29 @@ const Sub_section = () => {
               >
                 <img
                   className="w-full max-w-[400px] h-[350px] object-cover rounded-2xl"
-                  src={card.img}
+                  src={fst_image}
                   alt=""
                 />
                 <div className="w-[92%] h-[40%] absolute left-[4%] bottom-[-30%] bg-white rounded-4xl shadow-md flex flex-col items-center">
                   <div className="flex items-center justify-center mt-2 gap-1">
-                    <Star
-                      size={18}
-                      fill="#FFC94A"
-                      color="#FFC94A"
-                      strokeWidth={0}
-                    />
-                    <Star
-                      size={18}
-                      fill="#FFC94A"
-                      color="#FFC94A"
-                      strokeWidth={0}
-                    />
-                    <Star
-                      size={18}
-                      fill="#FFC94A"
-                      color="#FFC94A"
-                      strokeWidth={0}
-                    />
-                    <Star
-                      size={18}
-                      fill="#FFC94A"
-                      color="#FFC94A"
-                      strokeWidth={0}
-                    />
-                    <Star size={18} color="#6B7280" /> {/* gray-500 */}
-                    <span className="text-[#B0B0B0] text-[15px] font-medium ml-1">
-                      ({card.ratingCount})
-                    </span>
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        size={18}
+                        fill={
+                          card.Rating && i < card.Rating ? "#FFC94A" : "none"
+                        }
+                        color="#FFC94A"
+                        strokeWidth={1}
+                      />
+                    ))}
+                    <p>{card.Rating}</p>
                   </div>
                   <div className="flex flex-col items-center justify-center space-y-2 text-center">
-                    <p className="text-[20px] font-semibold">{card.title}</p>
-                    <p className="text-[10px] px-[2px]">{card.desc}</p>
+                    <p className="text-[20px] font-semibold">{card.Title}</p>
+                    <p className="text-[10px] px-[2px]">{card.Description}</p>
                     <p className="text-[#794316] text-[16px] font-medium">
-                      {card.price}
+                      {card.Price}
                     </p>
                   </div>
                 </div>
