@@ -175,7 +175,7 @@ const SectionTwo = () => {
                 <Link key={el.id} className="hover:cursor-pointer block" to="">
                   <div className="w-full max-w-[380px] flex flex-col items-center mx-auto">
                     <img
-                      className="w-full max-w-[309px] h-[280px] md:h-[300px] lg:h-[400px] rounded-lg lg:rounded-none object-cover"
+                      className="w-full max-w-[309px] h-[280px] md:h-[300px] lg:h-[400px] rounded-2xl  object-cover"
                       src={fst_image}
                       alt={el.Title}
                     />
