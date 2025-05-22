@@ -35,7 +35,7 @@ const SectionOne = () => {
                 Culture, Nature, Sustainability
               </p>
 
-              <p className="text-[28px] md:text-[32px] font-['Averia'] font-[700] leading-tight">
+              <p className="text-[24px] md:text-[32px] font-['Averia'] font-[700] leading-tight">
                 <span
                   className="bg-clip-text text-transparent"
                   style={{
