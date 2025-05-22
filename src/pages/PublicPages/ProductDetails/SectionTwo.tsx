@@ -166,59 +166,53 @@ const SectionTwo = () => {
             </div>
 
             <div className=" pt-12 ">
-              <p className="text-[36px] text-center  text-[#CBAF7C]">
-                Related{" "}
-                {
-                  <span className="text-[#CE9B33] font-Averia Serif Libre">
-                    {" "}
-                    Products
-                  </span>
-                }
+              <p className="text-[36px] text-center font-['Averia'] text-[#CBAF7C]">
+                Related {<span className="text-[#CE9B33] "> Products</span>}
               </p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[20px] w-[95%] pb-20 mx-auto">
               {products.map((el) => (
-              <Link key={el.id} className="hover:cursor-pointer block" to="">
-                <div className="w-full max-w-[380px] flex flex-col items-center mx-auto">
-                <img
-                  className="w-full max-w-[309px] h-[280px] md:h-[300px] lg:h-[400px] rounded-lg lg:rounded-none object-cover"
-                  src={fst_image}
-                  alt={el.Title}
-                />
-
-                <div className="w-full max-w-[260px] h-[155px] bg-white rounded-4xl mt-[-50px] shadow-lg flex flex-col items-center justify-center">
-                  <div className="flex items-center justify-center pt-[10px] space-x-0">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                    key={i}
-                    size={18}
-                    fill={
-                      el.Rating && i < el.Rating ? "#FFC94A" : "none"
-                    }
-                    color="#FFC94A"
-                    strokeWidth={1}
+                <Link key={el.id} className="hover:cursor-pointer block" to="">
+                  <div className="w-full max-w-[380px] flex flex-col items-center mx-auto">
+                    <img
+                      className="w-full max-w-[309px] h-[280px] md:h-[300px] lg:h-[400px] rounded-lg lg:rounded-none object-cover"
+                      src={fst_image}
+                      alt={el.Title}
                     />
-                  ))}
-                  <p className="text-[#A0A0A0]">
-                    {"("}
-                    {el.Rating}
-                    {")"}
-                  </p>
+
+                    <div className="w-full max-w-[260px] h-[155px] bg-white rounded-4xl mt-[-50px] shadow-lg flex flex-col items-center justify-center">
+                      <div className="flex items-center justify-center pt-[10px] space-x-0">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            size={18}
+                            fill={
+                              el.Rating && i < el.Rating ? "#FFC94A" : "none"
+                            }
+                            color="#FFC94A"
+                            strokeWidth={1}
+                          />
+                        ))}
+                        <p className="text-[#A0A0A0]">
+                          {"("}
+                          {el.Rating}
+                          {")"}
+                        </p>
+                      </div>
+                      <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px] px-4">
+                        <p className="text-[20px] font-['Averia'] font-semibold">
+                          {el.Title}
+                        </p>
+                        <p className="text-[14px] font-['Figtree']">
+                          {el.Description}
+                        </p>
+                        <p className="text-[#794316] text-[16px]font-['Figtree'] font-[900]">
+                          ${el.Price}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px] px-4">
-                  <p className="text-[20px] font-['Averia'] font-semibold">
-                    {el.Title}
-                  </p>
-                  <p className="text-[14px] font-['Figtree']">
-                    {el.Description}
-                  </p>
-                  <p className="text-[#794316] text-[16px]font-['Figtree'] font-[900]">
-                    ${el.Price}
-                  </p>
-                  </div>
-                </div>
-                </div>
-              </Link>
+                </Link>
               ))}
             </div>
           </div>
