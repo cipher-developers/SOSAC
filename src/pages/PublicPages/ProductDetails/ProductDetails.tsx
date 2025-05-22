@@ -1,8 +1,10 @@
 import Navbar from "../../../components/Navbar/Navbar";
-import Footer from "../Home/components/Footer";
+// import Footer from "../Home/components/Footer";
 import SectionOne from "./SectionOne";
+
 import SectionTwo from "./SectionTwo";
-import Testimonial from "../Home/components/Testimonial";
+import Testimonial from "@/pages/PublicPages/Home/components/Testimonial";
+import Footer from "@/pages/PublicPages/Home/components/Footer";
 
 const ProductDetails = () => {
   return (

@@ -36,7 +36,7 @@ const Banner = () => {
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400"> Wholesale</span>
           </p>
           <p className="w-[90vw] max-w-[747px] h-auto text-[13px] font-['Figtree'] md:text-base">
-            Home /<span className="text-[#CE9B33]"> Wholesale </span>
+            Home /<span className="text-[#CE9B33] font-semibold"> Wholesale </span>
           </p>
         </div>
       </div>

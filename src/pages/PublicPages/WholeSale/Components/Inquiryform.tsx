@@ -12,7 +12,7 @@ const Inquiryform = () => {
   return (
     <div className="w-full bg-[#292E25] pb-24 py-8 px-2 flex flex-col items-center">
       <form className="w-full max-w-6xl mx-auto">
-        <h2 className="text-[28px] md:text-[34px] font-bold font-['Averia'] text-[#CBAF7C] text-center mb-2 pb-1">
+        <h2 className="text-[28px] md:text-[34px] font-bold font-['Averia'] text-white hover:text-[#CBAF7C] text-center mb-2 pb-1">
           Wholesale Inquiry <span className="text-[#CE9B33]"> Form </span>
         </h2>
         <p className="text-white  text-center mb-6 font-['Figtree'] mt-2 text-[20px]">
@@ -24,7 +24,7 @@ const Inquiryform = () => {
               Business Name
             </label>
             <input
-              className="w-full bg-transparent border border-white rounded-xl px-5 py-4 text-white outline-none"
+              className="w-full bg-transparent border border-white hover:border-[#CBAF7C] rounded-xl px-5 py-4 text-white hover:text-[#CBAF7C] outline-none"
               placeholder="Input Your Business Name..."
             />
           </div>
@@ -33,7 +33,7 @@ const Inquiryform = () => {
               Contact Person
             </label>
             <input
-              className="w-full bg-transparent border border-white rounded-xl px-5 py-4 text-white outline-none"
+              className="w-full bg-transparent border border-white hover:border-[#CBAF7C] rounded-xl px-5 py-4 text-white hover:text-[£CBAF7C]  outline-none"
               placeholder="Input Your Name..."
             />
           </div>
@@ -42,7 +42,7 @@ const Inquiryform = () => {
               Email address
             </label>
             <input
-              className="w-full bg-transparent border border-white rounded-xl px-5 py-4 text-white outline-none"
+              className="w-full bg-transparent border border-white hover:border-[#CBAF7C] rounded-xl px-5 py-4 text-white hover:text-[#CBAF7C] outline-none"
               placeholder="Input Your Email here..."
             />
           </div>
@@ -78,7 +78,7 @@ const Inquiryform = () => {
                   border: "1px solid white",
                   borderRight: "none",
                   paddingRight: "1rem",
-                  paddingBottom: "1.3rem",
+
                   borderRadius: "0.75rem 0 0 0.75rem",
                   height: "56px",
                   minWidth: "84px", // wider for bigger flag
@@ -103,13 +103,16 @@ const Inquiryform = () => {
                 .phone-flag-btn .arrow {
                   filter: invert(1);
                 }
+                  .selected-flag  {
+                  margin-bottom: 15px !important;
+                }
               `}
               </style>
             </div>
           </div>
           <div>
             <label className="block text-white mb-2 text-[18px]">Country</label>
-            <select className="w-full bg-transparent border border-white rounded-xl px-5 py-4 text-white outline-none">
+            <select className="w-full bg-transparent border border-white hover:border-[#CBAF7C] rounded-xl px-5 py-4 text-white hover:text-[#CBAF7C] outline-none">
               <option className="bg-[#292E25]">Select Country</option>
               <option className="bg-[#292E25]">USA</option>
               <option className="bg-[#292E25]">UK</option>
@@ -121,7 +124,7 @@ const Inquiryform = () => {
             <label className="block text-white mb-2 text-[18px]">
               Desired Product
             </label>
-            <select className="w-full bg-transparent border border-white rounded-xl px-5 py-4 text-white outline-none">
+            <select className="w-full bg-transparent border border-white hover:border-[#CBAF7C] rounded-xl px-5 py-4 text-white hover:text-[#CBAF7C] outline-none">
               <option className="bg-[#292E25]">Select Product</option>
               <option className="bg-[#292E25]">Frankincense Oil</option>
               <option className="bg-[#292E25]">Myrrh Oil</option>
@@ -139,10 +142,10 @@ const Inquiryform = () => {
                 type="button"
                 key={qty}
                 onClick={() => setSelectedQty(qty)}
-                className={`md:px-6 px-3 py-1 md:w-[210px] rounded-full border border-[#794316] text-[#CBAF7C] text-[15px] font-['Figtree'] transition ${
+                className={`md:px-6 px-3 py-1 md:w-[210px] rounded-full border border-[#794316] text-white hover:text-[#CBAF7C] text-[15px] font-['Figtree'] transition ${
                   selectedQty === qty
                     ? "bg-[#794316] border-[#794316] text-[#292E25]"
-                    : "bg-transparent border-[#CBAF7C] text-[#CBAF7C]"
+                    : "bg-transparent border-[#CBAF7C] text-white hover:text-[#CBAF7C]"
                 }`}
               >
                 {qty}
@@ -155,7 +158,7 @@ const Inquiryform = () => {
             Description
           </label>
           <textarea
-            className="w-full lg:h-[163px] bg-transparent border border-white rounded-xl px-5 py-4 text-white outline-none min-h-[90px]"
+            className="w-full lg:h-[163px] bg-transparent border border-white hover:border-[#CBAF7C] rounded-xl px-5 py-4 text-white hover:text-[#CBAF7C] outline-none min-h-[90px]"
             placeholder="Input Your Description..."
           />
         </div>
@@ -163,11 +166,13 @@ const Inquiryform = () => {
           <label className="block text-white mb-2 text-[18px]">
             Attachments
           </label>
-          <div className="w-full border border-dashed border-white rounded-xl min-h-[70px] flex flex-col items-center justify-center py-4 text-white text-[13px] cursor-pointer">
+          <div className="w-full border border-dashed border-white hover:border-[#CBAF7C] rounded-xl min-h-[70px] flex flex-col items-center justify-center py-4 text-white text-[13px] cursor-pointer">
             <div>
               <span className="flex items-center gap-2">
                 <img src={icon} alt="" />
-                <span className="text-[#CBAF7C] underline">Click</span>
+                <span className="text-white hover:text-[#CBAF7C] underline">
+                  Click
+                </span>
                 <span className="text-[#CBAF7C66] font-['Outfit']">
                   or drag to upload file.
                 </span>
