@@ -2,13 +2,11 @@ import icon_search from "../../../assets/ProductDetails/Icon (1).png";
 import sortBy_icon from "../../../assets/ProductDetails/chevron-down.png";
 import profile_icon from "../../../assets/ProductDetails/profile.png";
 import raiting_star from "../../../assets/ProductDetails/rating.png";
-// import review from "../../../assets/ProductDetails/review.png";
 import fst_image from "../../../assets/p4.svg";
 import img1 from "@/assets/ProductDetails/A woman meditating peacefully on a yoga mat in a sunlit room filled with lush green plants and softly glowing candles..png";
 import img2 from "@/assets/ProductDetails/A person sitting cross-legged on a yoga mat in a softly lit room, surrounded by candles and a diffuser emitting mist..png";
 import img3 from "@/assets/ProductDetails/A woman with a warm smile and long dark hair sitting in a cozy living room with soft lighting..png";
 import scd_image from "@/assets/ProductDetails/A person sitting cross-legged on a yoga mat in a softly lit room, surrounded by candles and a diffuser emitting mist..png";
-// import profile1 from "@/assets/ProductDetails/profile (1).png";
 import product1 from "@/assets/ProductDetails/A bottle of premium Frankincense Essential Oil placed on a wooden table surrounded by green leaves and smooth stones..png";
 import product2 from "@/assets/ProductDetails/A bottle of premium Frankincense Essential Oil placed on a wooden table surrounded by green leaves and smooth stones. (1).png";
 import img4 from "@/assets/ProductDetails/A woman meditating peacefully on a yoga mat in a sunlit room filled with lush green plants and softly glowing candles..png";
@@ -42,8 +40,6 @@ const SectionTwo = () => {
     return () => {};
   }, []);
 
-  console.log(products);
-
   return (
     <>
       <div className="bg-[#292E25] w-full">
@@ -53,8 +49,8 @@ const SectionTwo = () => {
               Customer Reviews
             </p>
 
-            <div className="flex items-center justify-between h-[36px] px-4 lg:px-0 rounded-xl">
-              <div className="flex items-center gap-3 w-1/2 bg-[#CBAF7C12] rounded-xl px-4 h-full">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-3 h-auto md:h-[36px] px-4 lg:px-0 rounded-xl">
+              <div className="flex items-center gap-3 w-full md:w-1/2 bg-[#CBAF7C12] rounded-xl px-4 h-[36px]">
                 <img
                   src={icon_search}
                   alt="search"
@@ -66,7 +62,7 @@ const SectionTwo = () => {
                   className="h-[36px] w-full bg-transparent text-[15px] text-[#CBAF7C] outline-none"
                 />
               </div>
-              <div className="flex gap-2">
+              <div className="flex gap-2 mt-2 md:mt-0">
                 <p className="text-[15px] text-[#CBAF7C]">Sort By </p>
                 <img src={sortBy_icon} alt="" />
               </div>
@@ -74,19 +70,20 @@ const SectionTwo = () => {
             <div className="py-6">
               <Rating />
             </div>
+            {/* Review 1 */}
             <div className="flex flex-col border-b border-b-[#CBAF7C14] pb-6 px-4 gap-4">
               <div className="flex gap-4 items-center ">
                 <img src={profile_icon} className="w-[36px] h-[36px]" alt="" />
                 <div>
-                  <p className="text-[#D7E4DD] tet-[13px]">Aisha, Dubai</p>
-                  <p className="text-[#D7E4DD]/60 tet-[13px]">Verified Buyer</p>
+                  <p className="text-[#D7E4DD] text-[13px]">Aisha, Dubai</p>
+                  <p className="text-[#D7E4DD]/60 text-[13px]">Verified Buyer</p>
                 </div>
               </div>
               <img src={raiting_star} alt="" className="w-[152px] h-[24px]" />
               <p className="text-[#D7E4DD] text-[15px]">
                 This oil is spiritual magic!
               </p>
-              <div className="flex gap-4">
+              <div className="flex gap-4 flex-wrap">
                 <img
                   src={img1}
                   className="w-[96px] h-[96px] rounded-lg"
@@ -104,33 +101,34 @@ const SectionTwo = () => {
                 />
               </div>
             </div>
+            {/* Review 2 */}
             <div className="flex flex-col border-b border-b-[#CBAF7C14] pb-6 px-4 gap-4">
               <div className="flex gap-4 items-center ">
                 <img src={scd_image} className="w-[36px] h-[36px]" alt="" />
                 <div>
-                  <p className="text-[#D7E4DD] tet-[13px]">Aisha, Dubai</p>
-                  <p className="text-[#D7E4DD]/60 tet-[13px]">Verified Buyer</p>
+                  <p className="text-[#D7E4DD] text-[13px]">Yusuf, Nairobi</p>
+                  <p className="text-[#D7E4DD]/60 text-[13px]">Essential Oil Enthusiast</p>
                 </div>
               </div>
               <img src={raiting_star} alt="" className="w-[152px] h-[24px]" />
               <p className="text-[#D7E4DD] text-[15px]">
-                This oil is spiritual magic!
+                The scent is divine and calming.
               </p>
             </div>
+            {/* Review 3 */}
             <div className="flex flex-col border-b border-b-[#CBAF7C14] pb-6 px-4 gap-4">
               <div className="flex gap-4 items-center ">
                 <img src={profile_icon} className="w-[36px] h-[36px]" alt="" />
                 <div>
-                  <p className="text-[#D7E4DD] tet-[13px]">Aisha, Dubai</p>
-                  <p className="text-[#D7E4DD]/60 tet-[13px]">Verified Buyer</p>
+                  <p className="text-[#D7E4DD] text-[13px]">Fatima, Puntland</p>
+                  <p className="text-[#D7E4DD]/60 text-[13px]">Yoga Instructor</p>
                 </div>
               </div>
-
               <img src={raiting_star} alt="" className="w-[152px] h-[24px]" />
               <p className="text-[#D7E4DD] text-[15px]">
-                This oil is spiritual magic!
+                Perfect for meditation sessions.
               </p>
-              <div className="flex gap-4">
+              <div className="flex gap-4 flex-wrap">
                 <img
                   src={img4}
                   className="w-[96px] h-[96px] rounded-lg"
@@ -138,20 +136,20 @@ const SectionTwo = () => {
                 />
               </div>
             </div>
+            {/* Review 4 */}
             <div className="flex flex-col px-4 pb-6 gap-4">
               <div className="flex gap-4 items-center ">
                 <img src={profile_icon} className="w-[36px] h-[36px]" alt="" />
                 <div>
-                  <p className="text-[#D7E4DD] tet-[13px]">Aisha, Dubai</p>
-                  <p className="text-[#D7E4DD]/60 tet-[13px]">Verified Buyer</p>
+                  <p className="text-[#D7E4DD] text-[13px]">Omar, Mogadishu</p>
+                  <p className="text-[#D7E4DD]/60 text-[13px]">Natural Product Advocate</p>
                 </div>
               </div>
-
               <img src={raiting_star} alt="" className="w-[152px] h-[24px]" />
               <p className="text-[#D7E4DD] text-[15px]">
-                This oil is spiritual magic!
+                A little goes a long way.
               </p>
-              <div className="flex gap-4">
+              <div className="flex gap-4 flex-wrap">
                 <img
                   src={product1}
                   className="w-[96px] h-[96px] rounded-lg"
@@ -165,9 +163,9 @@ const SectionTwo = () => {
               </div>
             </div>
 
-            <div className=" pt-12 ">
+            <div className="pt-12">
               <p className="text-[36px] text-center font-['Averia'] text-[#CBAF7C]">
-                Related {<span className="text-[#CE9B33] "> Products</span>}
+                Related <span className="text-[#CE9B33]"> Products</span>
               </p>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-[20px] w-[95%] pb-20 mx-auto">
@@ -175,11 +173,10 @@ const SectionTwo = () => {
                 <Link key={el.id} className="hover:cursor-pointer block" to="">
                   <div className="w-full max-w-[380px] flex flex-col items-center mx-auto">
                     <img
-                      className="w-full max-w-[309px] h-[280px] md:h-[300px] lg:h-[400px] rounded-2xl  object-cover"
+                      className="w-full max-w-[309px] h-[280px] md:h-[300px] lg:h-[400px] rounded-2xl object-cover"
                       src={fst_image}
                       alt={el.Title}
                     />
-
                     <div className="w-full max-w-[260px] h-[155px] bg-white rounded-4xl mt-[-50px] shadow-lg flex flex-col items-center justify-center">
                       <div className="flex items-center justify-center pt-[10px] space-x-0">
                         {[...Array(5)].map((_, i) => (
@@ -206,7 +203,7 @@ const SectionTwo = () => {
                         <p className="text-[14px] font-['Figtree']">
                           {el.Description}
                         </p>
-                        <p className="text-[#794316] text-[16px]font-['Figtree'] font-[900]">
+                        <p className="text-[#794316] text-[16px] font-['Figtree'] font-[900]">
                           ${el.Price}
                         </p>
                       </div>
