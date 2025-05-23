@@ -24,7 +24,7 @@
   },
   "servers": [
     {
-      "url": "http://localhost:1337/api",
+      "url": "https://jolly-light-c059785613.strapiapp.com/api",
       "description": "Development server"
     }
   ],
