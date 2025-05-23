@@ -19,9 +19,11 @@ const Navbar = () => {
       <div className="w-full absolute z-10 flex justify-center pt-4 ">
         <div className="bg-[#223422] w-[94%] min-h-[63px] rounded-4xl flex items-center justify-between px-3 lg:px-8">
           {/* Logo */}
-          <div className="flex-shrink-0 py-2">
-            <img src={image} alt="" className="h-8 sm:h-10 w-auto" />
-          </div>
+          <Link to="/">
+            <div className="flex-shrink-0 py-2">
+              <img src={image} alt="" className="h-8 sm:h-10 w-auto" />
+            </div>
+          </Link>
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-[35px] text-[#fff] font-Figtree">
             {navLinks.map((link) => (
@@ -39,9 +41,11 @@ const Navbar = () => {
             <div>
               <img src={Group} alt="" className="h-6 sm:h-8 w-auto" />
             </div>
-            <button className="w-[120px] h-[40px] rounded-[10px] border border-solid border-white text-[#fff] font-Archivo">
-              Contact Us
-            </button>
+            <Link to="/contactus" className="">
+              <button className="w-[120px] h-[40px] rounded-[10px] hover:cursor-pointer border border-solid border-white text-[#fff] font-Archivo">
+                Contact Us
+              </button>
+            </Link>
             <button className="w-[120px] h-[40px] rounded-[10px] border border-solid bg-[#CBAF7C] text-[#223422] font-Archivo">
               SignUp
             </button>
@@ -95,11 +99,10 @@ const Navbar = () => {
           </nav>
           <div className="flex flex-col gap-4 items-center mt-10">
             <img src={Group} alt="" className="h-8 w-auto" />{" "}
-            <Link
-              to="/contactus"
-              className="hover:cursor-pointer  w-[120px] h-[40px] rounded-[10px] border border-solid border-white text-[#fff] font-Archivo"
-            >
-              Contact Us
+            <Link to="/contactus">
+              <button className="hover:cursor-pointer  w-[120px] h-[40px] rounded-[10px] border border-solid border-white text-[#fff] font-Archivo">
+                Contact Us
+              </button>
             </Link>
             <button className="w-[120px] h-[40px] rounded-[10px] border border-solid bg-[#CBAF7C] text-[#223422] font-Archivo">
               SignUp
