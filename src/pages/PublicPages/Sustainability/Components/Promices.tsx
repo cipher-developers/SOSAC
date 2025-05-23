@@ -40,7 +40,7 @@ const Promices = () => {
         {promises.map((item, idx) => (
           <div
             key={idx}
-            className="flex flex-col gap-5 md:gap-7 items-start bg-[#BADFB81F] rounded-[20px] border-t-[1.5px] border-white p-6 md:p-9"
+            className="flex flex-col gap-5 md:gap-7 items-start bg-[#BADFB81F] rounded-[20px]  p-6 md:p-9"
             style={{
               width: "100%",
               maxWidth: 408,
