@@ -18,7 +18,7 @@ const ProductSpecification = () => (
       {specsRow1.map((item, idx) => (
         <div
           key={idx}
-          className="text-center border border-[##CBAF7C] text-[#CBAF7C] py-1.5 px-3 md:px-2 lg:px-3 rounded-full font-['Outfit'] text-[15px] lg:text-[15px] md:text-[10px]"
+          className="text-center border border-[#CBAF7C] hover:bg-[#CE9B33] hover:text-white text-[#CBAF7C] py-1.5 px-3 md:px-2 lg:px-3 rounded-full font-['Outfit'] text-[15px] lg:text-[15px] md:text-[10px]"
         >
           {item}
         </div>
@@ -29,7 +29,7 @@ const ProductSpecification = () => (
       {specsRow2.map((item, idx) => (
         <div
           key={idx}
-          className="text-center border border-[#CBAF7C] text-[#CBAF7C] py-1.5 px-3 rounded-full font-['Outfit'] text-[15px] lg:text-[15px] md:text-[10px]"
+          className="text-center border border-[#CBAF7C] hover:bg-[#CE9B33] hover:text-white text-[#CBAF7C] py-1.5 px-3 rounded-full font-['Outfit'] text-[15px] lg:text-[15px] md:text-[10px]"
         >
           {item}
         </div>
