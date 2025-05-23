@@ -16,6 +16,7 @@ const SectionSeven = () => {
           </p>
           <Link
             to="/product"
+
             className="w-[321px] h-[45px] bg-[#CBAF7C] text-[#223422] rounded-[10px]  font-['Figtree'] font-[400] flex items-center justify-evenly gap-2"
           >
             Shop Frankincense Oil{" "}

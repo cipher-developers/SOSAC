@@ -69,7 +69,7 @@ const Inquiryform = () => {
                   width: "100%",
                   height: "56px",
                   fontSize: "20px",
-                  paddingLeft: "90px", // more space for bigger flag
+                  paddingLeft: "65px", // more space for bigger flag
                   paddingRight: "1.25rem",
                   outline: "none",
                 }}
@@ -82,10 +82,10 @@ const Inquiryform = () => {
                   borderRadius: "0.75rem 0 0 0.75rem",
                   height: "56px",
                   minWidth: "84px", // wider for bigger flag
-                  padding: "0 0",
+                  padding: "5px 0px 20px 20px",
+
                   display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
+                  justifyContent: "start",
                   transition: "background 0.2s",
                 }}
                 dropdownStyle={{
@@ -95,18 +95,24 @@ const Inquiryform = () => {
               />
               <style>
                 {`
-                .phone-flag-btn .flag {
-                  width: 28px !important;
-                  height: 28px !important;
-                  border-radius: 1rem;
-                }
-                .phone-flag-btn .arrow {
-                  filter: invert(1);
-                }
+                  .phone-flag-btn .flag {
+                    width: 28px !important;
+                    height: 28px !important;
+                    border-radius: 1rem;
+                  }
+                  .phone-flag-btn:hover,
+                  .phone-flag-btn:focus ,
+                  .phone-flag-btn:active {
+                    background: none !important;
+                    box-shadow: none !important;
+                  }
+                  .phone-flag-btn .arrow {
+                    filter: invert(1);
+                  }
                   .selected-flag  {
-                  margin-bottom: 15px !important;
-                }
-              `}
+                    margin-bottom: 15px !important;
+                  }
+                `}
               </style>
             </div>
           </div>
