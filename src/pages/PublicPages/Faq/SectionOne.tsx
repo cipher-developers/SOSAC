@@ -37,7 +37,7 @@ const SectionOne = () => {
             Frequently Asked <span className="text-[#CE9B33]">Questions</span>
           </p>
           <p className="w-[90vw] max-w-[747px] h-auto text-[13px] md:text-[18px]">
-            Home /<span className="text-[#CE9B33]"> Sustainability </span>
+            Home /<span className="text-[#CE9B33]"> FAQ's </span>
           </p>
         </div>
       </div>

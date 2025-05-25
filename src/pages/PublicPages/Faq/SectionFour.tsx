@@ -35,7 +35,7 @@ function SectionFour() {
     <div className=" flex items-center justify-center bg-[#292E25] p-4 pt-12 md:pt-0">
       <div className="w-full max-w-6xl flex flex-row gap-8 items-start">
         <div className="w-2/3">
-          <h1 className="lg:text-[24px] md:text-[16px] text-[10px] font-['Figtree'] text-[#CE9B33] md:mb-6">
+          <h1 className="lg:text-[24px] md:text-[16px] text-[16px] font-[400] md:font-normal font-['Figtree'] text-[#CE9B33] md:mb-6">
             Frankincense Oil
           </h1>
 
