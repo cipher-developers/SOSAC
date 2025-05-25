@@ -10,7 +10,7 @@ const ContactUs = () => {
       <div className="bg-[#292E25]">
         <ContactForm />
       </div>
-      <div className="relative mt-[530px]  lg:mt-[530px] md:mt-[390px] bottom-0 w-full">
+      <div className="relative mt-[530px]  lg:mt-[530px] md:mt-[390px]  bottom-0 w-full">
         <Footer />
       </div>
     </>

@@ -8,7 +8,7 @@ import location from "@/assets/Contactus/location.svg";
 const ContactForm = () => {
   return (
     <div className="flex relative  items-center justify-center bg-[#292E25] pt-4 mb-8">
-      <form className="lg:w-full w-[80%] absolute top-[-180px] z-20 max-w-7xl bg-[#223422] pt-6 rounded-3xl overflow-hidden">
+      <form className="lg:w-full w-[80%] absolute top-[-180px] z-20 max-w-7xl bg-[#223422] md:pt-6 sm:mt-8 mt-16 pt-4 rounded-3xl overflow-hidden">
         {/* Two column layout for name fields */}
         <div className="flex flex-col md:flex-row gap-4  px-6  mb-4">
           <div className="flex-1">
@@ -150,7 +150,7 @@ const ContactForm = () => {
           CONTACT US
         </h1>
       </div>
-      <div className="w-full z-0 lg:top-137 top-137 md:top-100 md:pt-12 flex flex-col md:flex-row gap-8 md:gap-12 lg:gap-24 bg-[#292E25] justify-center items-center pt-16 lg:pt-32 pb-12 md:pb-20 lg:pb-24 relative">
+      <div className="w-full z-0 lg:top-137 top-137 md:top-100 md:pt-12 flex flex-col md:flex-row gap-8 md:gap-12 sm:mt-10 mt-24 md:mt-0 lg:gap-24 bg-[#292E25] justify-center items-center pt-16 lg:pt-32 pb-12 md:pb-20 lg:pb-24 relative">
         {/* Phone Card */}
         <div
           className="flex flex-col justify-center gap-5 items-center bg-[#20281C] rounded-3xl px-6 py-8 shadow-lg w-full max-w-xs"
