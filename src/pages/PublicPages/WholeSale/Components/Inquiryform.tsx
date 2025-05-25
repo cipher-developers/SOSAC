@@ -2,6 +2,7 @@ import { useState } from "react";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
 import icon from "@/assets/wholesale/icon.png";
+import { ChevronDown } from "lucide-react";
 
 const quantities = ["10ml", "25ml", "30ml", "50ml", "Bulk"];
 
@@ -112,30 +113,38 @@ const Inquiryform = () => {
                   .selected-flag  {
                     margin-bottom: 15px !important;
                   }
+                    .selected-flag:hover {
+                    background: none !important;}
                 `}
               </style>
             </div>
           </div>
-          <div>
+          <div className="relative w-full">
             <label className="block text-white mb-2 text-[18px]">Country</label>
-            <select className="w-full bg-transparent border border-white hover:border-[#CBAF7C] rounded-xl px-5 py-4 text-white hover:text-[#CBAF7C] outline-none">
+            <select className="appearance-none w-full bg-[#292E25] border border-white hover:border-[#CBAF7C] rounded-xl px-5 py-4 text-white hover:text-[#CBAF7C] outline-none pr-10 text-[14px]">
               <option className="bg-[#292E25]">Select Country</option>
               <option className="bg-[#292E25]">USA</option>
               <option className="bg-[#292E25]">UK</option>
               <option className="bg-[#292E25]">Somalia</option>
-              {/* Add more countries as needed */}
             </select>
+            <ChevronDown
+              size={16}
+              className="absolute right-4 top-[70%] -translate-y-1/2 text-white pointer-events-none"
+            />
           </div>
-          <div>
+          <div className="relative w-full">
             <label className="block text-white mb-2 text-[18px]">
               Desired Product
             </label>
-            <select className="w-full bg-transparent border border-white hover:border-[#CBAF7C] rounded-xl px-5 py-4 text-white hover:text-[#CBAF7C] outline-none">
+            <select className="appearance-none w-full bg-[#292E25] border border-white hover:border-[#CBAF7C] rounded-xl px-5 py-4 text-white hover:text-[#CBAF7C] outline-none pr-10 text-[14px]">
               <option className="bg-[#292E25]">Select Product</option>
               <option className="bg-[#292E25]">Frankincense Oil</option>
               <option className="bg-[#292E25]">Myrrh Oil</option>
-              {/* Add more products as needed */}
             </select>
+            <ChevronDown
+              size={16}
+              className="absolute right-4 top-[70%] -translate-y-1/2 text-white pointer-events-none"
+            />
           </div>
         </div>
         <div className="mb-4">
