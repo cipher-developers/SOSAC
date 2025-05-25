@@ -31,6 +31,10 @@
   font-weight: normal;
   font-style: normal;
 }
+.radius {
+  border-top-left-radius: "24px";
+   border-top-right-radius: "24px"
+}
 
 html {
   font-family: "Poppins", sans-serif;

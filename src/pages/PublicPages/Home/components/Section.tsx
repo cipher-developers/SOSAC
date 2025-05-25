@@ -39,22 +39,23 @@ const Section = () => {
                   alt={product.name}
                   className="w-full h-auto !overflow-hidden  rounded-2xl object-cover"
                 />
-                <p className="font-['Averia'] font-bold text-[4.5vw] md:text-[2vw] lg:text-[1.4vw] text-center mt-4 md:mt-6">
+                <p className="font-['Figtree']  text-[4.5vw] md:text-[2vw] lg:text-[24px] font-[700] text-center mt-4 md:mt-6">
                   {product.name}
                 </p>
               </Link>
             ))}
           </div>
           <div className="mt-8 md:mt-12 w-full flex justify-center lg:justify-start">
-            <p className="font-['Averia'] font-lg text-[3vw] md:text-[2.2vw] lg:text-[2.7vw] leading-snug text-[#292E25] text-center lg:text-start ">
+            <p className="font-['Figtree'] font-lg text-[3vw] md:text-[2.2vw] lg:text-[2.7vw] leading-snug text-[#292E25] text-center lg:text-start ">
               For generations,{" "}
               <span className="text-[#223422] font-semibold">
                 our community
               </span>{" "}
-              has{" "}
-              <span className="text-[#794316] font-semibold">harvested</span>{" "}
-              <br /> frankincense with reverence. Discover the <br /> story
-              behind{" "}
+              <span className="font-semibold">has</span>{" "}
+              <span className="text-[#794316] font-semibold">
+                harvested <br /> frankincense
+              </span>{" "}
+              with reverence. Discover the <br /> story behind{" "}
               <span className="text-[#794316] font-semibold">Lubaan Roots</span>
               .
             </p>
@@ -62,7 +63,7 @@ const Section = () => {
           <div className="flex justify-center lg:justify-start mt-8 md:mt-10">
             <Link
               to={"/product"}
-              className="w-[60%] md:w-[30%] lg:w-[14%] min-w-[120px] h-[40px] bg-[#794316] text-[#CBAF7C] rounded-[10px] border border-solid font-Archivo flex items-center justify-center gap-2 text-[4vw] md:text-[1.1vw] hover:cursor-pointer"
+              className="w-[60%] md:w-[30%] lg:w-[14%] min-w-[120px] h-[56px] bg-[#794316] text-[#CBAF7C] rounded-[10px] border border-solid font-['Figtree'] flex items-center justify-center gap-2 text-[4vw] md:text-[24px] hover:cursor-pointer"
             >
               Explore More
               <img src={header_shop_arrow} alt="" className="w-5 h-5" />

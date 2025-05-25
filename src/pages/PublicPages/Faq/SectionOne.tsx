@@ -36,6 +36,7 @@ const SectionOne = () => {
           <p className="text-[28px] sm:text-[36px] md:text-[48px] lg:text-[64px] w-[90vw] max-w-[944px] font-['Averia'] ">
             Frequently Asked <span className="text-[#CE9B33]">Questions</span>
           </p>
+
           <p className="w-[90vw] max-w-[747px] h-auto text-[13px] font-[400]  md:text-[18px]">
             Home /<span className="text-[#CE9B33] font-semibold"> FAQ's </span>
           </p>

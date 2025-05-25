@@ -4,11 +4,11 @@
 import phone from "@/assets/Contactus/phone.svg";
 import email from "@/assets/Contactus/mail.svg";
 import location from "@/assets/Contactus/location.svg";
-
+import icon from "@/assets/wholesale/icon.png";
 const ContactForm = () => {
   return (
     <div className="flex relative  items-center justify-center bg-[#292E25] pt-4 mb-8">
-      <form className="lg:w-full w-[80%] absolute top-[-180px] z-20 max-w-7xl bg-[#223422] pt-6 rounded-3xl overflow-hidden">
+      <form className="lg:w-full w-[80%] absolute top-[-180px] z-20 max-w-7xl bg-[#223422] md:pt-6 sm:mt-8 mt-16 pt-4 rounded-3xl overflow-hidden">
         {/* Two column layout for name fields */}
         <div className="flex flex-col md:flex-row gap-4  px-6  mb-4">
           <div className="flex-1">
@@ -114,25 +114,18 @@ const ContactForm = () => {
         {/* File upload area */}
         <div className="mb-6  px-6 ">
           <label className="block text-white text-sm mb-2">Attachments</label>
-          <div className="border border-dashed border-[#5a6b5d] rounded-lg p-8 text-center cursor-pointer">
-            <input type="file" id="fileInput" multiple className="hidden" />
-            <p className="text-[#8a9b8d] text-sm flex justify-center items-center gap-1">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                />
-              </svg>
-              Click or drop to upload files
-            </p>
+          <div className="border border-dashed border-[#5a6b5d] flex justify-center rounded-lg p-8 text-center cursor-pointer">
+            <div>
+              <span className="flex items-center gap-2">
+                <img src={icon} alt="" />
+                <span className="text-white hover:text-[#CBAF7C] underline">
+                  Click
+                </span>
+                <span className="text-[#CBAF7C66] font-['Outfit']">
+                  or drag to upload file.
+                </span>
+              </span>
+            </div>
           </div>
         </div>
 
@@ -150,7 +143,7 @@ const ContactForm = () => {
           CONTACT US
         </h1>
       </div>
-      <div className="w-full z-0 lg:top-137 top-137 md:top-100 md:pt-12 flex flex-col md:flex-row gap-8 md:gap-12 lg:gap-24 bg-[#292E25] justify-center items-center pt-16 lg:pt-32 pb-12 md:pb-20 lg:pb-24 relative">
+      <div className="w-full z-0 lg:top-137 top-137 md:top-100 md:pt-12 flex flex-col md:flex-row gap-8 md:gap-12 sm:mt-10 mt-24 md:mt-0 lg:gap-24 bg-[#292E25] justify-center items-center pt-16 lg:pt-32 pb-12 md:pb-20 lg:pb-24 relative">
         {/* Phone Card */}
         <div
           className="flex flex-col justify-center gap-5 items-center bg-[#20281C] rounded-3xl px-6 py-8 shadow-lg w-full max-w-xs"
