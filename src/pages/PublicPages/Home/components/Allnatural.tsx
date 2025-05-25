@@ -11,14 +11,14 @@ const Allnatural = () => {
     <>
       <div>
         <div className="bg-[#292E25] border-none md:border-none sm:border-none pb-4 w-full flex flex-col items-center justify-center px-4 text-center">
-          <p className="text-sm lg:text-[20px] font-medium pb-2 text-[#CBAF7C]">
+          <p className="text-sm lg:text-[20px] font-[400] font-['Figtree'] pb-2 text-[#CBAF7C]">
             ALL NATURAL
           </p>
-          <p className="w-full max-w-[700px] text-[5vw] md:text-[46px] leading-tight mb-2">
+          <p className="w-full max-w-2xl text-[5vw] md:text-[46px] font-['Averia'] font-[700] leading-tight mb-2">
             <span className="text-[#CE9B33]">Harvested with Respect for </span>
             <span className="text-[#CBAF7C]">Earth & Community</span>
           </p>
-          <p className="lg:text-[18px] text-sm text-white">
+          <p className="lg:text-[24px] font-['Figtree'] font-[400] text-sm text-white">
             From Somali soil to your home – ethically, responsibly
           </p>
         </div>
@@ -36,10 +36,10 @@ const Allnatural = () => {
                 />
               </div>
               <div className="mt-4">
-                <p className="text-lg md:text-xs lg:text-lg  text-white p-5 md:p-2 lg:p-5">
+                <p className="text-lg md:text-xs lg:text-[24px] font-['Averia'] font-[400]  text-white p-5 md:p-2 lg:p-5">
                   <span className="bg-[#C38900]"> Wild Harv</span>esting
                 </p>
-                <p className="text-sm md:text-[10px] lg:text-sm text-[#BEBEBE]">
+                <p className="text-sm md:text-[10px] lg:text-[16px] font-[400] font-['Figtree'] text-[#BEBEBE]">
                   Protecting Boswellia trees through sustainable resin
                   collection
                 </p>
@@ -56,10 +56,10 @@ const Allnatural = () => {
                 />
               </div>
               <div className="mt-4">
-                <p className="text-lg md:text-xs lg:text-lg  text-white  p-5 md:p-2 lg:p-5">
+                <p className="text-lg md:text-xs lg:text-[24px] font-['Averia'] font-[400]  text-white  p-5 md:p-2 lg:p-5">
                   <span className="bg-[#41682C]"> Fair Trade</span>
                 </p>
-                <p className="text-sm md:text-[10px] lg:text-sm text-[#BEBEBE]">
+                <p className="text-sm md:text-[10px] lg:text-[16px] font-[400] font-['Figtree'] text-[#BEBEBE]">
                   Direct partnerships with Somali harvesters, ensuring fair
                   wages
                 </p>
@@ -76,10 +76,10 @@ const Allnatural = () => {
                 />
               </div>
               <div className="mt-4">
-                <p className="text-lg md:text-xs lg:text-lg  text-white  p-5 md:p-2 lg:p-5">
+                <p className="text-lg md:text-xs lg:text-[24px] font-['Averia'] font-[400]  text-white  p-5 md:p-2 lg:p-5">
                   <span className="bg-[#68472C]">Zero Wast</span>e
                 </p>
-                <p className="text-lg md:text-xs lg:text-lg text-[#BEBEBE]">
+                <p className="text-lg md:text-xs lg:text-[16px] font-[400] font-['Figtree'] text-[#BEBEBE]">
                   Every drop of resin is used – nothing goes to waste
                 </p>
               </div>
@@ -95,10 +95,10 @@ const Allnatural = () => {
                 />
               </div>
               <div className="mt-4">
-                <p className="text-lg md:text-xs lg:text-lg  text-white  p-5 md:p-2 lg:p-5">
+                <p className="text-lg md:text-xs lg:text-[24px] font-['Averia'] font-[400]  text-white  p-5 md:p-2 lg:p-5">
                   <span className="bg-[#682C67]">Cultural P</span>reservation
                 </p>
-                <p className="text-sm md:text-[10px] lg:text-sm text-[#BEBEBE]">
+                <p className="text-sm md:text-[10px] lg:text-[16px] font-[400] font-['Figtree'] text-[#BEBEBE]">
                   Sustaining ancient Somali harvesting traditions
                 </p>
               </div>

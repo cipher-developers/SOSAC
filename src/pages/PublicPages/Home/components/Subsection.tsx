@@ -102,7 +102,7 @@ const Sub_section = () => {
               className="w-[217px] h-[56px] bg-[#CBAF7C] text-[#223422] text-[20px] font-[400] px-4 rounded-[10px] md:mt-16 mt-12 font-['Figtree'] top-[16px] flex items-center justify-around hover:cursor-pointer"
             >
               Explore More
-              <img src={arrow} alt="" />
+              <img src={arrow} alt="" className="object-cover" />
             </Link>
           </div>
           {/* Responsive image/text section */}
@@ -126,6 +126,7 @@ const Sub_section = () => {
                     md:rounded-l-4xl
                     md:rounded-t-none
                     object-cover
+                    
                   "
                 />
               </div>
