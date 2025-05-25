@@ -4,7 +4,7 @@
 import phone from "@/assets/Contactus/phone.svg";
 import email from "@/assets/Contactus/mail.svg";
 import location from "@/assets/Contactus/location.svg";
-
+import icon from "@/assets/wholesale/icon.png";
 const ContactForm = () => {
   return (
     <div className="flex relative  items-center justify-center bg-[#292E25] pt-4 mb-8">
@@ -114,25 +114,18 @@ const ContactForm = () => {
         {/* File upload area */}
         <div className="mb-6  px-6 ">
           <label className="block text-white text-sm mb-2">Attachments</label>
-          <div className="border border-dashed border-[#5a6b5d] rounded-lg p-8 text-center cursor-pointer">
-            <input type="file" id="fileInput" multiple className="hidden" />
-            <p className="text-[#8a9b8d] text-sm flex justify-center items-center gap-1">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                />
-              </svg>
-              Click or drop to upload files
-            </p>
+          <div className="border border-dashed border-[#5a6b5d] flex justify-center rounded-lg p-8 text-center cursor-pointer">
+            <div>
+              <span className="flex items-center gap-2">
+                <img src={icon} alt="" />
+                <span className="text-white hover:text-[#CBAF7C] underline">
+                  Click
+                </span>
+                <span className="text-[#CBAF7C66] font-['Outfit']">
+                  or drag to upload file.
+                </span>
+              </span>
+            </div>
           </div>
         </div>
 
