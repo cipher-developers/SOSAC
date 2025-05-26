@@ -23,7 +23,7 @@ const ContactForm = () => {
               id="firstName"
               name="firstName"
               placeholder="Enter your first name..."
-              className="w-full bg-[#223422] text-white border border-[#F5F5F7] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
+              className="w-full bg-[#223422] text-white    border hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C]  border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
             />
           </div>
           <div className="flex-1">
@@ -35,7 +35,7 @@ const ContactForm = () => {
               id="lastName"
               name="lastName"
               placeholder="Enter Your Password"
-              className="w-full bg-[#223422] text-white border border-[#F5F5F7] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
+              className="w-full bg-[#223422] text-white  hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C]  border  border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
             />
           </div>
         </div>
@@ -54,7 +54,7 @@ const ContactForm = () => {
               id="email"
               name="email"
               placeholder="Input Your Email here..."
-              className="w-full bg-[#223422] text-white border border-[#F5F5F7] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
+              className="w-full bg-[#223422] text-white  hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C] border  border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
             />
           </div>
           <div className="flex-1">
@@ -65,7 +65,7 @@ const ContactForm = () => {
               Phone Number
             </label>
             <div className="flex">
-              <div className="flex items-center bg-[#223422] border border-[#F5F5F7] border-r-0 rounded-l-lg px-2 h-12">
+              <div className="flex items-center bg-[#223422] border  border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] border-r-0 rounded-l-lg px-2 h-12">
                 <span className="flex items-center gap-1">
                   <span className="inline-block w-5 h-3 bg-blue-700 relative overflow-hidden">
                     <span className="absolute inset-0 flex items-center justify-start">
@@ -88,7 +88,7 @@ const ContactForm = () => {
                 id="phone"
                 name="phone"
                 placeholder="Input Your Phone here..."
-                className="flex-1 bg-[#223422] text-white border border-[#F5F5F7] rounded-r-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
+                className="flex-1 bg-[#223422] text-white  hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C] border  border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-r-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
               />
             </div>
           </div>
@@ -107,14 +107,14 @@ const ContactForm = () => {
             name="description"
             placeholder="Input Your Description..."
             rows={5}
-            className="w-full bg-[#223422] text-white border border-[#F5F5F7] rounded-lg p-3 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
+            className="w-full bg-[#223422] text-white  hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C] border  border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
           ></textarea>
         </div>
 
         {/* File upload area */}
         <div className="mb-6  px-6 ">
           <label className="block text-white text-sm mb-2">Attachments</label>
-          <div className="border border-dashed border-[#5a6b5d] flex justify-center rounded-lg p-8 text-center cursor-pointer">
+          <div className="border border-dashed   hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] border-[#5a6b5d] flex justify-center rounded-lg p-8 text-center cursor-pointer">
             <div>
               <span className="flex items-center gap-2">
                 <img src={icon} alt="" />
