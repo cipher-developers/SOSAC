@@ -1,7 +1,7 @@
 import { useState } from "react";
 import image from "../../assets/Frame 1321314702.svg";
 import Group from "../../assets/Group.svg";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { AlignJustify, X } from "lucide-react"; // Import icons
 
 const navLinks = [
@@ -15,6 +15,7 @@ const navLinks = [
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
 
   return (
     <>
@@ -32,7 +33,11 @@ const Navbar = () => {
               <Link
                 key={link.name}
                 to={link.href}
-                className={link.highlight ? "text-[#CBAF7C]" : ""}
+                className={
+                  location.pathname === link.href
+                    ? "text-[#CBAF7C]"
+                    : "text-white"
+                }
               >
                 {link.name}
               </Link>
@@ -81,7 +86,11 @@ const Navbar = () => {
               <a
                 key={link.name}
                 href={link.href}
-                className={link.highlight ? "text-[#CBAF7C]" : ""}
+                className={
+                  location.pathname === link.href
+                    ? "text-[#CBAF7C]"
+                    : "text-white"
+                }
                 onClick={() => setOpen(false)}
               >
                 {link.name}

@@ -112,10 +112,12 @@ const ThirdSubsection = () => {
         </div>
 
         {/* Button */}
-        <button className="w-[240px] h-[56px] bg-[#794316] text-[#CBAF7C] rounded-[10px] font-Archivo flex items-center justify-center gap-2  text-[20px] font-['Figtree'] hover:cursor-pointer">
-          Explore More
-          <img src={header_shop_arrow} alt="" />
-        </button>
+        <Link to={"/blog"}>
+          <button className="w-[240px] h-[56px] bg-[#794316] text-[#CBAF7C] rounded-[10px] font-Archivo flex items-center justify-center gap-2  text-[20px] font-['Figtree'] hover:cursor-pointer">
+            Explore More
+            <img src={header_shop_arrow} alt="" />
+          </button>
+        </Link>
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import header_shop_arrow from "@/assets/About_img/east (2).svg";
 import bg_leaf from "../../../../assets/bg_leaf.svg";
 
 import Testimonal from "./Testimonial";
+import { Link } from "react-router-dom";
 
 const SecondSubsection = () => {
   return (
@@ -56,10 +57,16 @@ const SecondSubsection = () => {
                 Preserving 1,000-year-old traditions.
               </p>
             </div>
-            <button className="w-full md:w-[80%] py-5 h-[40px] lg:h-[56px] bg-[#CBAF7C] text-[#223422] rounded-[10px] lg:mt-8 sm:mt-20 md:mt-0  flex items-center mx-auto lg:mx-auto justify-center lg:justify-center gap-5 text-[4vw] sm:text-[20px] font-[400] font-['Figtree'] lg:px-5">
-              Meet Our Harversters
-              <img src={header_shop_arrow} alt="" className="w-[20px] h-[14px] md:ml-6" />
-            </button>
+            <Link to="/about">
+              <button className="w-full md:w-[80%] py-5 h-[40px] lg:h-[56px] bg-[#CBAF7C] text-[#223422] rounded-[10px] lg:mt-8 sm:mt-20 md:mt-0  flex items-center mx-auto lg:mx-auto justify-center lg:justify-center gap-5 text-[4vw] sm:text-[20px] font-[400] font-['Figtree'] lg:px-5">
+                Meet Our Harversters
+                <img
+                  src={header_shop_arrow}
+                  alt=""
+                  className="w-[20px] h-[14px] md:ml-6"
+                />
+              </button>
+            </Link>
           </div>
         </div>
 

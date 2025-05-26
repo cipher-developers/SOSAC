@@ -35,6 +35,14 @@ const testimonials = [
     textColor: "#223422",
     subTextColor: "#223422",
   },
+  {
+    img: Group14_img,
+    name: "Michael",
+    text: "Frankincense is woven into our rituals, medicine, and daily life.",
+    bg: "#CBAF7C",
+    textColor: "#223422",
+    subTextColor: "#223422",
+  },
 ];
 
 const Testimonal = () => {
@@ -42,7 +50,8 @@ const Testimonal = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   // Helper to get Swiper instance robustly
-  const getSwiper = () => swiperRef.current?.swiper || swiperRef.current || null;
+  const getSwiper = () =>
+    swiperRef.current?.swiper || swiperRef.current || null;
 
   // Custom pagination dots (matches image 1)
   const CustomPagination = () => (
@@ -84,7 +93,7 @@ const Testimonal = () => {
         </p>
       </div>
 
-      <div className="w-full flex flex-col items-center justify-center relative">
+      <div className="w-full flex flex-col items-center  justify-center relative">
         <Swiper
           modules={[Pagination]}
           spaceBetween={-16}
@@ -94,20 +103,17 @@ const Testimonal = () => {
             768: { slidesPerView: 2 },
             1024: { slidesPerView: 3 },
           }}
-          onSwiper={swiper => (swiperRef.current = swiper)}
-          onSlideChange={swiper => {
+          onSwiper={(swiper) => (swiperRef.current = swiper)}
+          onSlideChange={(swiper) => {
             // Swiper's realIndex supports looping
             setActiveIndex(swiper.realIndex);
           }}
-          className="w-full lg:w-[77%] flex items-center justify-center"
+          className="w-full lg:w-[77%] flex  items-center justify-center"
           centeredSlides={false}
           loop={true}
         >
           {testimonials.map((item, idx) => (
-            <SwiperSlide
-              key={idx}
-              className="flex items-center justify-center"
-            >
+            <SwiperSlide key={idx} className="flex items-center justify-center">
               <div
                 className={`
                   rounded-[40px] pt-[30px] pr-[35px] pb-[30px] pl-[55px] gap-[10px] 
@@ -157,7 +163,9 @@ const Testimonal = () => {
           {/* Left arrow on right */}
           <div
             className="cursor-pointer"
-            onClick={() => getSwiper()?.slidePrev()}
+            onClick={() => {
+              getSwiper()?.slidePrev();
+            }}
           >
             <img
               src={left_arrow}
