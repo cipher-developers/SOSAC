@@ -1,16 +1,19 @@
-// import vector4 from "@/assets/Contactus/Vector 4.png";
-// import vector5 from "@/assets/Contactus/Vector 5.png";
-// import CONTACT from "@/assets/Contactus/CONTACT US.png";
-import phone from "@/assets/Contactus/phone.svg";
 import email from "@/assets/Contactus/mail.svg";
 import location from "@/assets/Contactus/location.svg";
 import icon from "@/assets/wholesale/icon.png";
+import { useState } from "react";
+import PhoneInput from "react-phone-input-2";
+import "react-phone-input-2/lib/style.css";
+
 const ContactForm = () => {
+  const [phone, setPhone] = useState("");
+ 
+
   return (
-    <div className="flex relative  items-center justify-center bg-[#292E25] pt-4 mb-8">
+    <div className="flex relative items-center justify-center bg-[#292E25] pt-4 mb-8">
       <form className="lg:w-full w-[80%] absolute top-[-180px] z-20 max-w-7xl bg-[#223422] md:pt-6 sm:mt-8 mt-16 pt-4 rounded-3xl overflow-hidden">
         {/* Two column layout for name fields */}
-        <div className="flex flex-col md:flex-row gap-4  px-6  mb-4">
+        <div className="flex flex-col md:flex-row gap-4 px-6 mb-4">
           <div className="flex-1">
             <label
               htmlFor="firstName"
@@ -23,7 +26,7 @@ const ContactForm = () => {
               id="firstName"
               name="firstName"
               placeholder="Enter your first name..."
-              className="w-full bg-[#223422] text-white    border hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C]  border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
+              className="w-full bg-[#223422] text-white border hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C] border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
             />
           </div>
           <div className="flex-1">
@@ -34,14 +37,14 @@ const ContactForm = () => {
               type="text"
               id="lastName"
               name="lastName"
-              placeholder="Enter Your Password"
-              className="w-full bg-[#223422] text-white  hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C]  border  border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
+              placeholder="Enter your last name..."
+              className="w-full bg-[#223422] text-white hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C] border border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
             />
           </div>
         </div>
 
         {/* Two column layout for email and phone */}
-        <div className="flex flex-col md:flex-row gap-4  px-6  mb-4">
+        <div className="flex flex-col md:flex-row gap-4 px-6 mb-4">
           <div className="flex-1">
             <label
               htmlFor="email"
@@ -54,48 +57,99 @@ const ContactForm = () => {
               id="email"
               name="email"
               placeholder="Input Your Email here..."
-              className="w-full bg-[#223422] text-white  hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C] border  border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
+              className="w-full bg-[#223422] text-white hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C] border border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
             />
           </div>
           <div className="flex-1">
             <label
-              htmlFor="phone"
+              htmlFor="email"
               className="block font-['Figtree'] text-white text-sm mb-2"
             >
               Phone Number
             </label>
-            <div className="flex">
-              <div className="flex items-center bg-[#223422] border  border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] border-r-0 rounded-l-lg px-2 h-12">
-                <span className="flex items-center gap-1">
-                  <span className="inline-block w-5 h-3 bg-blue-700 relative overflow-hidden">
-                    <span className="absolute inset-0 flex items-center justify-start">
-                      <span className="h-full w-1/3 bg-red-600"></span>
-                    </span>
-                    <span className="absolute inset-0 flex items-center justify-center">
-                      <span className="h-full w-1/3 bg-white"></span>
-                    </span>
-                    <span className="absolute inset-0 flex items-center justify-end">
-                      <span className="h-full w-1/3 bg-red-600"></span>
-                    </span>
-                  </span>
-                  <span className="text-white text-[14px] font-['Figtree']">
-                    +1
-                  </span>
-                </span>
-              </div>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
+            <div className="relative group">
+              <PhoneInput
+                country={"us"}
+                value={phone}
+                onChange={setPhone}
+                containerClass="w-full"
+                inputClass=""
+                buttonClass="phone-flag-btn"
+                dropdownClass="!bg-white !text-black"
                 placeholder="Input Your Phone here..."
-                className="flex-1 bg-[#223422] text-white  hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C] border  border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-r-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
+                enableSearch
+                inputStyle={{
+                  background: "transparent",
+                  color: "white",
+                  border: "1px solid white",
+                  borderRadius: "0.75rem",
+                  width: "100%",
+                  height: "50px",
+                  fontSize: "20px",
+                  paddingLeft: "65px",
+                  paddingRight: "1.25rem",
+                  outline: "none",
+                  transition: "border 0.2s, color 0.2s",
+                }}
+                buttonStyle={{
+                  background: "transparent",
+                  border: "1px solid white",
+                  borderRight: "none",
+                  paddingRight: "1rem",
+                  borderRadius: "0.75rem 0 0 0.75rem",
+                  height: "50px",
+                  minWidth: "84px",
+                  padding: "5px 0px 20px 20px",
+                  display: "flex",
+                  justifyContent: "start",
+                  transition: "border 0.2s",
+                }}
+                dropdownStyle={{
+                  background: "#292E25",
+                  color: "#292E25",
+                }}
               />
+              <style>
+                {`
+                  .phone-flag-btn .flag {
+                    width: 28px !important;
+                    height: 28px !important;
+                    border-radius: 1rem;
+                  }
+                  .phone-flag-btn:hover,
+                  .phone-flag-btn:active {
+                    background: none !important;
+                    box-shadow: none !important;
+                  }
+                  .phone-flag-btn .arrow {
+                    filter: invert(1);
+                  }
+                  .selected-flag {
+                    margin-bottom: 15px !important;
+                    background: none !important;
+                    border-right: none !important;
+                  }
+                  .selected-flag:hover {
+                    background: none !important;
+                  }
+                  /* Remove border between flag and input always */
+                  .react-tel-input .form-control {
+                    border-left: none !important;
+                  }
+                  .react-tel-input .selected-flag {
+                    border-right: none !important;
+                  }
+                  .phone-flag-btn {
+                    border-right: none !important;
+                  }
+                `}
+              </style>
             </div>
           </div>
         </div>
 
         {/* Description textarea */}
-        <div className="mb-4  px-6 ">
+        <div className="mb-4 px-6">
           <label
             htmlFor="description"
             className="block text-white text-sm mb-2 font-['Figtree']"
@@ -107,14 +161,14 @@ const ContactForm = () => {
             name="description"
             placeholder="Input Your Description..."
             rows={5}
-            className="w-full bg-[#223422] text-white  hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C] border  border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
+            className="w-full bg-[#223422] text-white hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C] border border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
           ></textarea>
         </div>
 
         {/* File upload area */}
-        <div className="mb-6  px-6 ">
+        <div className="mb-6 px-6">
           <label className="block text-white text-sm mb-2">Attachments</label>
-          <div className="border border-dashed   hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] border-[#5a6b5d] flex justify-center rounded-lg p-8 text-center cursor-pointer">
+          <div className="border border-dashed hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] border-[#5a6b5d] flex justify-center rounded-lg p-8 text-center cursor-pointer">
             <div>
               <span className="flex items-center gap-2">
                 <img src={icon} alt="" />
@@ -138,11 +192,13 @@ const ContactForm = () => {
         </button>
       </form>
 
-      <div className="w-full hidden  bg-[#292E25] absolute left-1/2 z-10 top-87 mb-8 overflow-hidden -translate-x-1/2 lg:flex justify-center pointer-events-none select-none">
-        <h1 className="text-[min(18vw,300px)]  w-auto whitespace-nowrap leading-[110%] tracking-normal font-['Figtree'] font-semibold text-[#313A2A]">
+      {/* Decorative background text */}
+      <div className="w-full hidden bg-[#292E25] absolute left-1/2 z-10 top-87 mb-8 overflow-hidden -translate-x-1/2 lg:flex justify-center pointer-events-none select-none">
+        <h1 className="text-[min(18vw,300px)] w-auto whitespace-nowrap leading-[110%] tracking-normal font-['Figtree'] font-semibold text-[#313A2A]">
           CONTACT US
         </h1>
       </div>
+      {/* Contact cards */}
       <div className="w-full z-0 lg:top-137 top-137 md:top-100 md:pt-12 flex flex-col md:flex-row gap-8 md:gap-12 sm:mt-10 mt-24 md:mt-0 lg:gap-24 bg-[#292E25] justify-center items-center pt-16 lg:pt-32 pb-12 md:pb-20 lg:pb-24 relative">
         {/* Phone Card */}
         <div
@@ -150,7 +206,10 @@ const ContactForm = () => {
           style={{ minWidth: 0, height: 290 }}
         >
           <div className="mb-4 flex items-center justify-center w-12 h-12 rounded-xl bg-[#2C341C]">
-            <img src={phone} alt="" />
+            {/* <img src={phone} alt="" /> */}
+            <svg width="24" height="24" fill="#CBAF7C">
+              <circle cx="12" cy="12" r="12" />
+            </svg>
           </div>
           <div className="text-[#CBAF7C] text-lg font-medium mb-1 text-center">
             +1 786 753 8442
