@@ -69,7 +69,9 @@ const SectionTwo = () => {
                         strokeWidth={1}
                       />
                     ))}
-                   
+                    <span className="text-[12px] text-[#A0A0A0] font-[500] font-[Figtree]">
+                      {"(" + item.Rating + ")"}
+                    </span>
                   </div>
                   <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
                     <p className="md:text-[20px] text-[16px] font-['Averia'] font-semibold">
