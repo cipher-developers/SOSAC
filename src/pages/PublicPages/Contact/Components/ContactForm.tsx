@@ -60,92 +60,109 @@ const ContactForm = () => {
               className="w-full bg-[#223422] text-white hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C] border border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
             />
           </div>
-          <div className="flex-1">
+            <div className="flex-1">
             <label
-              htmlFor="email"
+              htmlFor="phone"
               className="block font-['Figtree'] text-white text-sm mb-2"
             >
               Phone Number
             </label>
             <div className="relative group">
               <PhoneInput
-                country={"us"}
-                value={phone}
-                onChange={setPhone}
-                containerClass="w-full"
-                inputClass=""
-                buttonClass="phone-flag-btn"
-                dropdownClass="!bg-white !text-black"
-                placeholder="Input Your Phone here..."
-                enableSearch
-                inputStyle={{
-                  background: "transparent",
-                  color: "white",
-                  border: "1px solid white",
-                  borderRadius: "0.75rem",
-                  width: "100%",
-                  height: "50px",
-                  fontSize: "20px",
-                  paddingLeft: "65px",
-                  paddingRight: "1.25rem",
-                  outline: "none",
-                  transition: "border 0.2s, color 0.2s",
-                }}
-                buttonStyle={{
-                  background: "transparent",
-                  border: "1px solid white",
-                  borderRight: "none",
-                  paddingRight: "1rem",
-                  borderRadius: "0.75rem 0 0 0.75rem",
-                  height: "50px",
-                  minWidth: "84px",
-                  padding: "5px 0px 20px 20px",
-                  display: "flex",
-                  justifyContent: "start",
-                  transition: "border 0.2s",
-                }}
-                dropdownStyle={{
-                  background: "#292E25",
-                  color: "#292E25",
-                }}
+              country={"us"}
+              value={phone}
+              onChange={setPhone}
+              containerClass="w-full"
+              inputClass="custom-phone-input"
+              buttonClass="phone-flag-btn"
+              dropdownClass="!bg-white !text-black"
+              placeholder="Input Your Phone here..."
+              enableSearch
+              inputStyle={{
+                background: "transparent",
+                color: "white",
+                border: "1px solid white",
+                borderRadius: "0.75rem",
+                width: "100%",
+                height: "50px",
+                fontSize: "20px",
+                paddingLeft: "65px",
+                paddingRight: "1.25rem",
+                outline: "none",
+                transition: "border 0.2s, color 0.2s",
+              }}
+              buttonStyle={{
+                background: "transparent",
+                border: "1px solid white",
+                borderRight: "none",
+                paddingRight: "1rem",
+                borderRadius: "0.75rem 0 0 0.75rem",
+                height: "50px",
+                minWidth: "84px",
+                padding: "5px 0px 20px 20px",
+                display: "flex",
+                justifyContent: "start",
+                transition: "border 0.2s",
+              }}
+              dropdownStyle={{
+                background: "#292E25",
+                color: "#292E25",
+              }}
+              inputProps={{
+                id: "phone",
+                name: "phone",
+              }}
               />
               <style>
-                {`
-                  .phone-flag-btn .flag {
-                    width: 28px !important;
-                    height: 28px !important;
-                    border-radius: 1rem;
-                  }
-                  .phone-flag-btn:hover,
-                  .phone-flag-btn:active {
-                    background: none !important;
-                    box-shadow: none !important;
-                  }
-                  .phone-flag-btn .arrow {
-                    filter: invert(1);
-                  }
-                  .selected-flag {
-                    margin-bottom: 15px !important;
-                    background: none !important;
-                    border-right: none !important;
-                  }
-                  .selected-flag:hover {
-                    background: none !important;
-                  }
-                  /* Remove border between flag and input always */
-                  .react-tel-input .form-control {
-                    border-left: none !important;
-                  }
-                  .react-tel-input .selected-flag {
-                    border-right: none !important;
-                  }
-                  .phone-flag-btn {
-                    border-right: none !important;
-                  }
-                `}
+              {`
+                .phone-flag-btn .flag {
+                width: 28px !important;
+                height: 28px !important;
+                border-radius: 1rem;
+                }
+                .phone-flag-btn:hover,
+                .phone-flag-btn:active {
+                background: none !important;
+                box-shadow: none !important;
+                }
+                .phone-flag-btn .arrow {
+                filter: invert(1);
+                }
+                .selected-flag {
+                margin-bottom: 15px !important;
+                background: none !important;
+                border-right: none !important;
+                }
+                .selected-flag:hover {
+                background: none !important;
+                }
+                /* Remove border between flag and input always */
+                .react-tel-input .form-control {
+                border-left: none !important;
+                }
+                .react-tel-input .selected-flag {
+                border-right: none !important;
+                }
+                .phone-flag-btn {
+                border-right: none !important;
+                }
+                /* Custom focus, hover, active for input */
+                .custom-phone-input:focus,
+                .custom-phone-input:hover,
+                .custom-phone-input:active {
+                color: #CBAF7C !important;
+                border-color: #CBAF7C !important;
+                }
+                /* Custom focus, hover, active for flag button */
+                .phone-flag-btn:focus,
+                .phone-flag-btn:hover,
+                .phone-flag-btn:active {
+                border-color: #CBAF7C !important;
+                }
+              `}
               </style>
             </div>
-          </div>
+            </div>
         </div>
 
         {/* Description textarea */}
