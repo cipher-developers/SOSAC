@@ -69,7 +69,9 @@ const SectionTwo = () => {
                         strokeWidth={1}
                       />
                     ))}
-                   
+                    <span className="text-[12px] text-[#A0A0A0] font-[500] font-[Figtree]">
+                      {"(" + item.Rating + ")"}
+                    </span>
                   </div>
                   <div className="flex flex-col items-center justify-center space-y-2 text-center pt-[10px]">
                     <p className="md:text-[20px] text-[16px] font-['Averia'] font-semibold">
@@ -78,10 +80,7 @@ const SectionTwo = () => {
                     <p className="md:text-[14px] text-[10px] font-['Figtree'] px-1 md:px-4">
                       {item.Description}
                     </p>
-                    <p
-                      className="text-[#794316] font-['Figtree']  md:text-[16px] text-[10px] pb-4 md:pb-0 "
-                      style={{ fontWeight: "900" }}
-                    >
+                    <p className="text-[#794316] font-['Figtree']  md:text-[16px] text-[10px] pb-4 md:pb-0 font-[900] ">
                       {"$"}
                       {item.Price}
                     </p>

@@ -99,7 +99,7 @@ const Sub_section = () => {
           <div>
             <Link
               to={"/product"}
-              className="w-[217px] h-[56px] bg-[#CBAF7C] text-[#223422] text-[20px] font-[400] px-4 rounded-[10px] md:mt-16 mt-12 font-['Figtree'] top-[16px] flex items-center justify-around hover:cursor-pointer"
+              className="w-[217px] h-[56px] bg-[#CBAF7C] text-[#223422] text-[20px] font-[400] px-4 rounded-[10px] md:mt-10 mt-[8px] mb-[24px] lg:mb-0 font-['Figtree'] top-[16px] flex items-center justify-around hover:cursor-pointer"
             >
               Explore More
               <img src={arrow} alt="" className="object-cover" />
