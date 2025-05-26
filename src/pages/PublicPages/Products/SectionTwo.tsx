@@ -80,10 +80,7 @@ const SectionTwo = () => {
                     <p className="md:text-[14px] text-[10px] font-['Figtree'] px-1 md:px-4">
                       {item.Description}
                     </p>
-                    <p
-                      className="text-[#794316] font-['Figtree']  md:text-[16px] text-[10px] pb-4 md:pb-0 "
-                      style={{ fontWeight: "900" }}
-                    >
+                    <p className="text-[#794316] font-['Figtree']  md:text-[16px] text-[10px] pb-4 md:pb-0 font-[900] ">
                       {"$"}
                       {item.Price}
                     </p>
