@@ -1,7 +1,7 @@
 const SectionTwo = () => {
   return (
     <>
-      <div className="w-full  bg-[#292E25] md:pt-40 mt-20 px-4">
+      <div className="w-full  bg-[#292E25] md:pt-40 mt-6 px-4">
         <div className="max-w-[1400px] mx-auto flex flex-col gap-10 min-h-[500px]">
           <div className="w-full max-w-[580px] mx-auto text-center flex flex-col items-center justify-center  p-5">
             <p className="text-[#CBAF7C] text-[48px] md:text-[48px] font-['Averia'] ">

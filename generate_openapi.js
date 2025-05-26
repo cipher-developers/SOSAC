@@ -5,7 +5,9 @@ dotenv.config();
 
 const startGenerator = async () => {
   const response = await axios.get(
-    `https://jolly-light-c059785613.strapiapp.com/hello`
+
+    `https://jolly-light-c059785613.strapiapp.com/api/hello`
+
   ); // or wherever your Swagger/OpenAPI spec is
 
   const fullSpec = response.data;
