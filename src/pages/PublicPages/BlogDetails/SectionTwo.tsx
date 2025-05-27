@@ -2,31 +2,8 @@ import fb_img from "../../../assets/Blog-details_img/link.png";
 import twitter_img from "../../../assets/Blog-details_img/link (1).png";
 import insta_img from "../../../assets/Blog-details_img/link (2).png";
 import youtube_img from "../../../assets/Blog-details_img/link (3).png";
-import { useParams } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { Blog, BlogService } from "@generated/index";
-import { toast } from "react-toastify";
 
-const SectionTwo = () => {
-  const { id } = useParams();
-  const newid = id + "?populate=*";
-  const [blogs, getBlogsDetails] = useState<Blog | undefined>(undefined);
-
-  useEffect(() => {
-    if (id) {
-      // @ts-ignore
-      BlogService.getBlogsId(newid)
-        .then((el) => {
-          if (el) {
-            getBlogsDetails(el.data);
-          }
-        })
-        .catch(() => toast.error("Blogs Details colud not fetch"));
-    } else toast.error("Could not find blog id");
-
-    return () => {};
-  }, []);
-
+const SectionTwo = ({ blogs }) => {
   console.log(blogs);
 
   return (
@@ -55,32 +32,53 @@ const SectionTwo = () => {
               tear-shaped droplet of resin carries the terroir of Somalia’s soil
               and the stories of those who gather it.
             </p>
-            <p className="text-[#CBAF7C] text-[37px] w-[70vh]">
-              {blogs?.Body.map((el: any, index) => (
+            {/* <p className="text-[#CBAF7C] text-[37px] w-[70vh]">
+              {blogs?.Body.map((el: any, index: number) => (
                 <div key={index}>
                   <p>{el.QuoteBody}</p>
-                  <div key={index}>
-                    <div className="flex gap-10">
-                      {/* <img
-                        src={el.__component}
-                        alt=""
-                        className="w-[650px] h-[441px] rounded-4xl"
-                      /> */}
-                      <div className="flex flex-col gap-5">
-                        <p className="text-[28px] text-[#CBAF7C]">
-                          {el.ParagraphTitle}
-                        </p>
-                        <p className="text-[14px] text-white">
-                          {el.ParagraphBody}
-                        </p>
-                      </div>
+                  <div className="flex gap-10">
+                    <div className="flex gap-4">
+                      <img
+                        key={index}
+                        // src={"http://localhost:1337" + el.blogdetail1.url}
+                        className="w-40 h-auto object-cover border rounded"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-5">
+                      <p className="text-[28px] text-[#CBAF7C]">
+                        {el.ParagraphTitle}
+                      </p>
+                      <p className="text-[14px] text-white">
+                        {el.ParagraphBody}
+                      </p>
                     </div>
                   </div>
                 </div>
               ))}
-            </p>
+            </p> */}
+
+            {/* {blogs?.Body.map((el: any, index: number) => (
+              <div key={index} className="w-[90%] mx-auto my-10">
+                <div className="flex flex-col md:flex-row items-center gap-6 bg-[#292E25] p-6 rounded-lg">
+                  <div className="flex-1">
+                    <img
+                      src={"http://localhost:1337" + blogs.blogdetail1?.url}
+                      className="w-[300px] h-[300px] max-w-sm object-cover rounded-lg border"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-5 flex-1">
+                    <p className="text-[28px] text-[#CBAF7C]">
+                      {el.ParagraphTitle}
+                    </p>
+                    <p className="text-[14px] text-white">{el.ParagraphBody}</p>
+                  </div>
+                </div>
+              </div>
+            ))} */}
           </div>
         </div>
+
         <div className=" bg-[#794316] w-[1280px] rounded-2xl  h-[64px] m-auto flex justify-between p-5">
           <div className="flex gap-3 justify-center items-center ">
             <button className="bg-[#CBAF7C] text-[#794316] text-[14px] w-[105px] h-[32px] rounded-1xl">

@@ -10,19 +10,25 @@ const SectionTwo = () => {
   const [blog, setBlog] = useState<Blog[]>([]);
 
   useEffect(() => {
-    BlogService.getBlogs()
+    BlogService.getBlogs(
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      "*"
+    )
       .then((res) => {
         if (res.data?.length) {
           setBlog(res.data);
         }
       })
       .catch(() => toast.error("Failed to fetch blogs"));
-
-    return () => {};
   }, []);
 
   console.log(blog);
-
   return (
     <>
       <div className="bg-[#223422] w-full pt-30">
@@ -49,10 +55,11 @@ const SectionTwo = () => {
                   className="w-full h-[333px]  flex flex-col gap-5 no-underline hover:cursor-pointer"
                 >
                   <img
-                    src={blog_1}
+                    src={"http://localhost:1337" + item?.blogimg?.url}
                     alt=""
                     className="w-full h-[180px] object-cover rounded-2xl"
                   />
+
                   <div className="flex flex-col gap-2 px-2">
                     <p className="text-[17px] text-white">
                       {item?.Description || "Item Discription"}

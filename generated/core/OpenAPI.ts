@@ -20,7 +20,7 @@ export type OpenAPIConfig = {
 };
 
 export const OpenAPI: OpenAPIConfig = {
-    BASE: 'https://jolly-light-c059785613.strapiapp.com/api',
+    BASE: import.meta.env.VITE_APP_API_BASE_URL,
     VERSION: '1.0.0',
     WITH_CREDENTIALS: false,
     CREDENTIALS: 'include',

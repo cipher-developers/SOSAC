@@ -106,6 +106,8 @@ const SectionTwo = () => {
     return () => {};
   }, []);
 
+  console.log(products);
+
   return (
     <>
       <div className="bg-[#292E25] w-full pt-30">
