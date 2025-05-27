@@ -3,8 +3,8 @@ import twitter_img from "../../../assets/Blog-details_img/link (1).png";
 import insta_img from "../../../assets/Blog-details_img/link (2).png";
 import youtube_img from "../../../assets/Blog-details_img/link (3).png";
 
-const SectionTwo = ({ blogs }) => {
-  console.log(blogs);
+const SectionTwo = () => {
+  // console.log(blogs);
 
   return (
     <>

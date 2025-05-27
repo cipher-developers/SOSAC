@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import blog_1 from "../../../assets/Blog_img/blog_1.png";
+// import blog_1 from "../../../assets/Blog_img/blog_1.png";
 import left_arrow from "../../../assets/Group 18.svg";
 import right_arrow from "../../../assets/Group 19.svg";
 import { Link } from "react-router-dom";
@@ -55,7 +55,7 @@ const SectionTwo = () => {
                   className="w-full h-[333px]  flex flex-col gap-5 no-underline hover:cursor-pointer"
                 >
                   <img
-                    src={"http://localhost:1337" + item?.blogimg?.url}
+                    // src={"http://localhost:1337" + item?.blogimg?.url}
                     alt=""
                     className="w-full h-[180px] object-cover rounded-2xl"
                   />
