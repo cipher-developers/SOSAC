@@ -55,7 +55,7 @@ const Testimonal = () => {
 
   // Custom pagination dots (matches image 1)
   const CustomPagination = () => (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-2 flex-row-reverse">
       {testimonials.map((_, i) => (
         <span
           key={i}
@@ -67,7 +67,8 @@ const Testimonal = () => {
             background: i === activeIndex ? "#CE9B33" : "#CBAF7C",
             opacity: i === activeIndex ? 1 : 0.5,
             display: "inline-block",
-            marginRight: i !== testimonials.length - 1 ? 12 : 0,
+            marginLeft: i !== 0 ? 12 : 0, // Use marginLeft for reverse
+            marginRight: 0,
           }}
         ></span>
       ))}
