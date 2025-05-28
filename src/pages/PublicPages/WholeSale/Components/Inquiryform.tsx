@@ -109,7 +109,7 @@ const Inquiryform: React.FC = () => {
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                className="flex-1 bg-transparent border-none outline-none text-white text-[16px] placeholder-white group-hover:placeholder-[#CBAF7C] group-active:placeholder-[#CBAF7C] group-focus:placeholder-[#CBAF7C]  px-2 h-full"
+                className="flex-1 bg-transparent border-none outline-none text-white text-[16px] group-hover:placeholder-[#CBAF7C] group-active:placeholder-[#CBAF7C] group-focus:placeholder-[#CBAF7C]  px-2 h-full"
                 placeholder="Input Your Phone here..."
               />
             </div>

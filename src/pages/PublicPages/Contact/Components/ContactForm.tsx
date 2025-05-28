@@ -66,7 +66,10 @@ const ContactForm = () => {
             />
           </div>
           <div className="flex-1 flex flex-col justify-end">
-            <label className="block text-white  text-[14px]">
+            <label
+              htmlFor="phone number"
+              className="block font-['Figtree'] text-white text-sm mb-2"
+            >
               Phone Number
             </label>
             <div className="flex items-center w-full bg-transparent border border-white hover:border-[#CBAF7C] focus-within:border-[#CBAF7C] rounded-lg h-[49px] group">
@@ -122,12 +125,13 @@ const ContactForm = () => {
               <div className="h-8 w-px bg-white mx-2 transition-colors group-hover:bg-[#CBAF7C] group-focus-within:bg-[#CBAF7C]" />
               {/* Input field */}
               <input
+                id="phone number"
+                name="phone number"
                 type="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                className="flex-1 bg-transparent border-none outline-none text-white text-[16px] placeholder-white group-hover:placeholder-[#CBAF7C] group-active:placeholder-[#CBAF7C] group-focus:placeholder-[#CBAF7C] px-2 h-full"
+                className="w-full bg-[#223422] border-none outline-none text-white group-hover:placeholder-[#CBAF7C] group-active:placeholder-[#CBAF7C] group-focus:placeholder-[#CBAF7C] px-2 h-full"
                 placeholder="Input Your Phone here..."
-                style={{ fontSize: "15px" }}
               />
             </div>
           </div>
