@@ -1,4 +1,4 @@
-import MidBanner from "../../../assets/About_img/MidBanner.svg";
+import MidBanner from "@/assets/About_img/Midbanner.png";
 const SectionTwo = () => {
   return (
     <>

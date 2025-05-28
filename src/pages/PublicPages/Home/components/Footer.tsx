@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import header_shop_arrow from "../../../../assets/east.svg";
-import image from "../../../../assets/Frame 1321314702.svg";
+import Logo from "@/assets/navbar/Logomark.png";
 import copywrite from "../../../../assets/copywrite.svg";
 import fb_img from "../../../../assets/icon-b.svg";
 import twitter_img from "../../../../assets/twitter.svg";
@@ -55,103 +55,110 @@ const Footer = () => {
           <div className="w-full flex flex-row md:flex-row">
             {/* Logo & Contact - 30% desktop, full width mobile */}
             <div className="w-full md:w-[35%] flex flex-col items-start p-0 md:pr-8 mb-8 md:mb-0">
-              <img
-                src={image}
-                alt="Lubaan Roots"
-                className="mb-2 w-[160px] sm:w-[180px]"
-              />
-              <p className="text-white/80 text-[16px] font-[400] font-['Figtree'] mt-4">info@lubaan.com</p>
-              <p className="text-white/80 text-[16px] font-[400] font-['Figtree'] mt-2">(+1) 2 8921 1100</p>
-              <p className="text-white/80 text-[16px] font-[400] font-['Figtree'] mt-2">Jakarta 456, Africa</p>
+              <div className="flex items-center gap-2 md:gap-3 flex-row">
+                <img src={Logo} alt="Lubaan Roots" className="mb-2 md:h-auto h-8" />
+                <span className="text-white text-[18px] md:text-[26px] font-[400] font-['Averia']">
+                  Lobaan Roots
+                </span>
+              </div>
+              <p className="text-white/80 text-[16px] font-[400] font-['Figtree'] mt-4">
+                info@lubaan.com
+              </p>
+              <p className="text-white/80 text-[16px] font-[400] font-['Figtree'] mt-2">
+                (+1) 2 8921 1100
+              </p>
+              <p className="text-white/80 text-[16px] font-[400] font-['Figtree'] mt-2">
+                Jakarta 456, Africa
+              </p>
             </div>
 
             {/* Resources, Events, About Us - 70% desktop, full width mobile */}
             <div className="w-full md:w-[65%] flex flex-col md:flex-row justify-between text-white/80">
               {/* Resources */}
               <div className="min-w-[120px] flex-1 p-2">
-              <p
-                className="text-white font-[400] font-['Figtree'] mb-2 md:mb-2 cursor-pointer md:cursor-default"
-                onClick={() => toggleSection("resources")}
-              >
-                Resources
-              </p>
-              <div
-                className={`${
-                openSection === "resources" ? "block" : "hidden"
-                } md:block`}
-              >
-                <Link
-                to="/blog"
-                className="mb-1 hover:cursor-pointer block text-white/70 font-[400] font-['Figtree']"
+                <p
+                  className="text-white font-[400] font-['Figtree'] mb-2 md:mb-2 cursor-pointer md:cursor-default"
+                  onClick={() => toggleSection("resources")}
                 >
-                Blog Articles
-                </Link>
-                <Link
-                to="/product"
-                className="mb-1 hover:cursor-pointer block text-white/70 font-[400] font-['Figtree']"
+                  Resources
+                </p>
+                <div
+                  className={`${
+                    openSection === "resources" ? "block" : "hidden"
+                  } md:block`}
                 >
-                Featured Products
-                </Link>
-                <Link
-                to="/faq"
-                className="mb-1 hover:cursor-pointer block text-white/70 font-[400] font-['Figtree']"
-                >
-                FAQ’s
-                </Link>
-              </div>
+                  <Link
+                    to="/blog"
+                    className="mb-1 hover:cursor-pointer block text-white/70 font-[400] font-['Figtree']"
+                  >
+                    Blog Articles
+                  </Link>
+                  <Link
+                    to="/product"
+                    className="mb-1 hover:cursor-pointer block text-white/70 font-[400] font-['Figtree']"
+                  >
+                    Featured Products
+                  </Link>
+                  <Link
+                    to="/faq"
+                    className="mb-1 hover:cursor-pointer block text-white/70 font-[400] font-['Figtree']"
+                  >
+                    FAQ’s
+                  </Link>
+                </div>
               </div>
 
               {/* Events */}
               <div className="min-w-[120px] flex-1 p-2">
-              <p
-                className="text-white font-[400] font-['Figtree'] mb-2 md:mb-2 cursor-pointer md:cursor-default"
-                onClick={() => toggleSection("events")}
-              >
-                Events
-              </p>
-              <div
-                className={`${
-                openSection === "events" ? "block" : "hidden"
-                } md:block`}
-              >
-                <p className="mb-1 cursor-pointer text-white/70 font-[400] font-['Figtree']">
-                Calendar
-                </p>
-                <Link
-                to="/product"
-                className="mb-1 hover:cursor-pointer block text-white/70 font-[400] font-['Figtree']"
+                <p
+                  className="text-white font-[400] font-['Figtree'] mb-2 md:mb-2 cursor-pointer md:cursor-default"
+                  onClick={() => toggleSection("events")}
                 >
-                Products
-                </Link>
-                <p className="mb-1 cursor-pointer text-white/70 font-[400] font-['Figtree']">
-                Challenges
+                  Events
                 </p>
-              </div>
+                <div
+                  className={`${
+                    openSection === "events" ? "block" : "hidden"
+                  } md:block`}
+                >
+                  <p className="mb-1 cursor-pointer text-white/70 font-[400] font-['Figtree']">
+                    Calendar
+                  </p>
+                  <Link
+                    to="/product"
+                    className="mb-1 hover:cursor-pointer block text-white/70 font-[400] font-['Figtree']"
+                  >
+                    Products
+                  </Link>
+                  <p className="mb-1 cursor-pointer text-white/70 font-[400] font-['Figtree']">
+                    Challenges
+                  </p>
+                </div>
               </div>
 
               {/* About Us */}
               <div className="min-w-[120px] flex-1 p-2">
-              <p
-                className="text-white font-[400] font-['Figtree'] mb-2 md:mb-2 cursor-pointer md:cursor-default"
-                onClick={() => toggleSection("about")}
-              >
-                About Us
-              </p>
-              <div
-                className={`${
-                openSection === "about" ? "block" : "hidden"
-                } md:block`}
-              >
-                <p className="mb-1 cursor-pointer text-white/70 font-[400] font-['Figtree']">
-                Our Mission
+                <p
+                  className="text-white font-[400] font-['Figtree'] mb-2 md:mb-2 cursor-pointer md:cursor-default"
+                  onClick={() => toggleSection("about")}
+                >
+                  About Us
                 </p>
-                <p className="mb-1 cursor-pointer text-white/70 font-[400] font-['Figtree']">
-                Vision
-                </p>
-                <p className="mb-1 cursor-pointer text-white/70 font-[400] font-['Figtree']">
-                Community
-                </p>
-              </div>
+                <div
+                  className={`${
+                    openSection === "about" ? "block" : "hidden"
+                  } md:block`}
+                >
+                  <p className="mb-1 cursor-pointer text-white/70 font-[400] font-['Figtree']">
+                    Our Mission
+                  </p>
+                  <p className="mb-1 cursor-pointer text-white/70 font-[400] font-['Figtree']">
+                    Vision
+                  </p>
+                  <p className="mb-1 cursor-pointer text-white/70 font-[400] font-['Figtree']">
+                    Community
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -164,16 +171,32 @@ const Footer = () => {
             <span>Copyright All Rights Reserved 2025 © Lubaan Roots</span>
           </div>
           <div className="flex gap-5 mt-2 md:mt-0">
-            <a href="#" aria-label="Facebook" className="text-white/70 font-[400] font-['Figtree']">
+            <a
+              href="#"
+              aria-label="Facebook"
+              className="text-white/70 font-[400] font-['Figtree']"
+            >
               <img src={fb_img} alt="Facebook" className="w-7 h-7" />
             </a>
-            <a href="#" aria-label="Twitter" className="text-white/70 font-[400] font-['Figtree']">
+            <a
+              href="#"
+              aria-label="Twitter"
+              className="text-white/70 font-[400] font-['Figtree']"
+            >
               <img src={twitter_img} alt="Twitter" className="w-7 h-7" />
             </a>
-            <a href="#" aria-label="Instagram" className="text-white/70 font-[400] font-['Figtree']">
+            <a
+              href="#"
+              aria-label="Instagram"
+              className="text-white/70 font-[400] font-['Figtree']"
+            >
               <img src={insta_img} alt="Instagram" className="w-7 h-7" />
             </a>
-            <a href="#" aria-label="LinkedIn" className="text-white/70 font-[400] font-['Figtree']">
+            <a
+              href="#"
+              aria-label="LinkedIn"
+              className="text-white/70 font-[400] font-['Figtree']"
+            >
               <img src={linkdin_img} alt="LinkedIn" className="w-7 h-7" />
             </a>
           </div>

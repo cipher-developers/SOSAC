@@ -1,40 +1,56 @@
 // routesConfig.js
 import { ReactNode } from "react";
+import { lazy, Suspense } from "react";
 import { Navigate } from "react-router-dom";
 
 import Home from "./pages/PublicPages/Home/Home";
-import About from "./pages/PublicPages/About/About";
-import Product from "./pages/PublicPages/Products/Product";
-import Blog from "./pages/PublicPages/Blog/Blog";
-import BlogDetails from "./pages/PublicPages/BlogDetails/BlogDetails";
-import ProductDetails from "./pages/PublicPages/ProductDetails/ProductDetails";
-import Faq from "./pages/PublicPages/Faq/Faq";
+const About = lazy(() => import("./pages/PublicPages/About/About"));
+const Product = lazy(() => import("./pages/PublicPages/Products/Product"));
+const Blog = lazy(() => import("./pages/PublicPages/Blog/Blog"));
+const BlogDetails = lazy(
+  () => import("./pages/PublicPages/BlogDetails/BlogDetails")
+);
+const ProductDetails = lazy(
+  () => import("./pages/PublicPages/ProductDetails/ProductDetails")
+);
+const Faq = lazy(() => import("./pages/PublicPages/Faq/Faq"));
 
-import ContactUs from "./pages/PublicPages/Contact/ContactUs";
-import Sustainability from "./pages/PublicPages/Sustainability/Sustainability";
-import WholeSale from "./pages/PublicPages/WholeSale/Wholesale";
+const ContactUs = lazy(() => import("./pages/PublicPages/Contact/ContactUs"));
+const Sustainability = lazy(
+  () => import("./pages/PublicPages/Sustainability/Sustainability")
+);
+const WholeSale = lazy(() => import("./pages/PublicPages/WholeSale/Wholesale"));
 export interface RouteConfig {
   path: string;
   element: ReactNode;
   children?: RouteConfig[];
 }
 
+//Helper Funtion
+const withSuspense = (Component: ReactNode) => (
+  <Suspense
+    fallback={
+      <div className="flex h-screen justify-center items-center text-2xl">
+        Loading...
+      </div>
+    }
+  >
+    {Component}
+  </Suspense>
+);
+
 const routes = (): RouteConfig[] => [
   { path: "*", element: <Navigate to="/auth" /> },
   { path: "/", element: <Home /> },
-  { path: "about", element: <About /> },
-  { path: "product", element: <Product /> },
-  { path: "blog", element: <Blog /> },
-  { path: "blog-detail/:id", element: <BlogDetails /> },
-  { path: "product-detail/:id", element: <ProductDetails /> },
-  { path: "faq", element: <Faq /> },
-
-  { path: "contactus", element: <ContactUs /> },
-  { path: "sustainability", element: <Sustainability /> },
-  { path: "wholesale", element: <WholeSale /> },
-
-  // Additional Public Routes
-  // { path: "/", element: <div /> },
+  { path: "about", element: withSuspense(<About />) },
+  { path: "product", element: withSuspense(<Product />) },
+  { path: "blog", element: withSuspense(<Blog />) },
+  { path: "blog-detail/:id", element: withSuspense(<BlogDetails />) },
+  { path: "product-detail/:id", element: withSuspense(<ProductDetails />) },
+  { path: "faq", element: withSuspense(<Faq />) },
+  { path: "contactus", element: withSuspense(<ContactUs />) },
+  { path: "sustainability", element: withSuspense(<Sustainability />) },
+  { path: "wholesale", element: withSuspense(<WholeSale />) },
 ];
 
 export default routes;

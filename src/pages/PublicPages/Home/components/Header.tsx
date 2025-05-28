@@ -1,17 +1,26 @@
-import header_background from "../../../../assets/original-77d6c660206671b2e363fe89af087225.svg";
-import header_top_img from "../../../../assets/Ellipse 1.svg";
-import header_end_img from "../../../../assets/vegan.svg";
-import header_shop_arrow from "../../../../assets/About_img/east copy.svg";
+import header_background from "@/assets/LandingPage/posterPerson.png";
+import header_top_img from "@/assets/LandingPage/Ellipse.png";
+import header_end_img from "@/assets/LandingPage/vegan.png";
+import header_shop_arrow from "@/assets/LandingPage/east2.png";
 import { Link } from "react-router-dom";
 const Header = () => {
   return (
     <>
       <div className="w-full relative bg-[#1f2c1d]  overflow-hidden">
-        <img
-          src={header_background}
-          className="w-[50%] h-[70%] min-w-[250px] min-h-[300px]"
-          alt=""
-        />
+        <div className="relative w-[50%] h-[70%] min-w-[250px] min-h-[300px]">
+          <img
+            src={header_background}
+            className="w-full h-full object-cover"
+            alt=""
+          />
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(314.29deg, rgba(0, 0, 0, 0.63) 16.43%, rgba(0, 0, 0, 0) 61.66%, rgba(0, 0, 0, 0) 100.02%)",
+            }}
+          />
+        </div>
         <div className="w-[57%] absolute top-[35%] left-[38%] min-w-[250px] min-h-[200px]">
           <div>
             <p className="font-['Averia'] text-[4.5vw] leading-[1] text-white min-text-[24px]">
@@ -48,14 +57,14 @@ const Header = () => {
           <div>
             <img
               src={header_top_img}
-              className="h-[24%]  absolute top-[-7%] right-0 min-h-[80px]"
+              className=" lg:w-auto lg:h-auto md:w-[40%] w-[50%] absolute top-[-1%] right-0 "
               alt=""
             />
           </div>
           <div>
             <img
               src={header_end_img}
-              className="w-[28%] h-[28%] absolute bottom-0 right-[-12px] lg:right-[-80px] min-w-[100px] min-h-[100px]"
+              className="lg:w-auto lg:h-auto w-[30%] absolute bottom-0 right-[-12px] lg:right-[-10px] min-w-[100px] min-h-[100px]"
               alt=""
             />
           </div>

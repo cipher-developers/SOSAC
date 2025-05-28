@@ -1,4 +1,4 @@
-import image from "@/assets/wholesale/A close-up of amber frankincense tears scattered on a textured parchment background..png";
+import image from "@/assets/wholesale/banner-p-1.png";
 import arrow from "@/assets/wholesale/east.png";
 const Ethicaloil = () => {
   return (
@@ -17,7 +17,7 @@ const Ethicaloil = () => {
           <img src={arrow} alt="" />
         </span>
       </button>
-      <img src={image} alt="" className="mt-5 lg:mt-12 mb-4" />
+      <img src={image} alt="" className="mt-5 w-[90%] h-[250px] md:h-auto md:w-[80%] lg:mt-12 mb-4" />
     </div>
   );
 };

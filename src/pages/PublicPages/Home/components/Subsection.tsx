@@ -1,4 +1,4 @@
-import fst_image from "../../../../assets/p4.svg";
+import fst_image from "@/assets/LandingPage/product-4.png";
 
 import header_shop_arrow from "../../../../assets/east.svg";
 import arrow from "@/assets/About_img/east (2).svg";
