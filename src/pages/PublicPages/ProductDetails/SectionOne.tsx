@@ -13,13 +13,15 @@ const quantities = ["10ml", "30ml", "Bulk"];
 const SectionOne = () => {
   const [selectedQty, setSelectedQty] = useState("10ml");
   const { id } = useParams();
+  const newID = id + "?populate=*";
+  console.log(newID);
   const [product, setProduct] = useState<Product | undefined>(undefined);
 
   useEffect(() => {
     window.scrollTo(0, 0);
     if (id) {
       // @ts-ignore
-      ProductService.getProductsId(id)
+      ProductService.getProductsId(newID)
         .then((el) => {
           if (el) {
             setProduct(el.data);
@@ -31,6 +33,8 @@ const SectionOne = () => {
     }
     return () => {};
   }, [id]);
+
+  // console.log(product);
 
   return (
     <>
@@ -70,7 +74,11 @@ const SectionOne = () => {
           <div className="flex flex-col lg:flex-row gap-8 w-full max-w-[1300px] m-auto px-2">
             <div className="w-full lg:w-auto flex-shrink-0">
               <img
-                src={fst_image}
+                // @ts-ignore
+                src={
+                  import.meta.env.VITE_APP_API_BASE_URL +
+                  product?.productimage.url
+                }
                 alt=""
                 className="w-full max-w-[1280px] h-auto md:h-auto lg:h-[725px] rounded-3xl object-cover"
               />

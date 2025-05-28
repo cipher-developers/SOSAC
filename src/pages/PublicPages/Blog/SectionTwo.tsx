@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import blog_1 from "../../../assets/Blog_img/blog_1.png";
+// import blog_1 from "../../../assets/Blog_img/blog_1.png";
 import left_arrow from "../../../assets/Group 18.svg";
 import right_arrow from "../../../assets/Group 19.svg";
 import { Link } from "react-router-dom";
@@ -10,19 +10,25 @@ const SectionTwo = () => {
   const [blog, setBlog] = useState<Blog[]>([]);
 
   useEffect(() => {
-    BlogService.getBlogs()
+    BlogService.getBlogs(
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      "*"
+    )
       .then((res) => {
         if (res.data?.length) {
           setBlog(res.data);
         }
       })
       .catch(() => toast.error("Failed to fetch blogs"));
-
-    return () => {};
   }, []);
 
   console.log(blog);
-
   return (
     <>
       <div className="bg-[#292E25] w-full pt-30">
@@ -60,10 +66,14 @@ const SectionTwo = () => {
                   className="w-full h-[333px]  flex flex-col gap-5 no-underline hover:cursor-pointer"
                 >
                   <img
-                    src={blog_1}
+                    src={
+                      // @ts-ignore
+                      import.meta.env.VITE_APP_API_BASE_URL + item?.blogimg.url
+                    }
                     alt=""
                     className="w-[296px] h-[225px] object-cover rounded-2xl"
                   />
+
                   <div className="flex flex-col gap-2 px-2">
                     <p className="text-[17px] text-white font-['Averia']">
                       {item?.Description || "Item Discription"}

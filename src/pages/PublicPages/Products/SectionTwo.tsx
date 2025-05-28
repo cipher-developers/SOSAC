@@ -1,3 +1,4 @@
+
 import fst_image from "@/assets/LandingPage/product-4.png";
 // import snd_image from "../../../assets/p5.svg";
 // import trd_image from "../../../assets/p6.svg";
@@ -14,12 +15,24 @@ import { useEffect, useState } from "react";
 import { Product, ProductService } from "@generated/index";
 import { toast } from "react-toastify";
 
+// is ma aa rahi ha product
+// http://localhost:1337/api/products?populate=*?
+
 const SectionTwo = () => {
   const [products, setProducts] = useState<Product[]>([]);
   console.log(products);
   useEffect(() => {
     window.scrollTo(0, 0);
-    ProductService.getProducts()
+    ProductService.getProducts(
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      "*"
+    )
       .then((el) => {
         if (el.data?.length) {
           setProducts(el.data);
@@ -29,6 +42,8 @@ const SectionTwo = () => {
 
     return () => {};
   }, []);
+
+  console.log(products);
 
   return (
     <>
@@ -55,7 +70,14 @@ const SectionTwo = () => {
                 className="relative hover:cursor-pointer mb-30"
               >
                 {/* Use API image if available, otherwise fallback */}
-                <img className="" src={fst_image} alt={item.Title || ""} />
+                <img
+                  className=""
+                  src={
+                    // @ts-ignore
+                    import.meta.env.VITE_APP_API_BASE_URL +
+                    item?.productimage.url
+                  }
+                />
                 <div className="md:w-[280px] md:h-[155px] absolute bottom-[-120px] lg:left-[15px] md:left-[10px] left-[2px] bg-white rounded-4xl">
                   <div className="flex items-center justify-center pt-[10px]">
                     {[...Array(5)].map((_, i) => (

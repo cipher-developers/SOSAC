@@ -28,7 +28,9 @@ const SectionTwo = () => {
       undefined, // paginationPage
       undefined, // paginationPageSizes
       undefined, // paginationStart
-      4 // paginationLimit
+      4, // paginationLimit
+      undefined,
+      "*"
     )
       .then((el) => {
         if (el.data?.length) {
@@ -182,8 +184,11 @@ const SectionTwo = () => {
                   <div className="w-full max-w-[380px] flex flex-col items-center mx-auto">
                     <img
                       className="w-full max-w-[309px] h-[280px] md:h-[300px] lg:h-[400px] rounded-2xl object-cover"
-                      src={fst_image}
-                      alt={el.Title}
+                      src={
+                        // @ts-ignore
+                        import.meta.env.VITE_APP_API_BASE_URL +
+                        el?.productimage?.url
+                      }
                     />
                     <div className="w-full max-w-[260px] h-[155px] bg-white rounded-4xl mt-[-50px] shadow-lg flex flex-col items-center justify-center">
                       <div className="flex items-center justify-center pt-[10px] space-x-0">

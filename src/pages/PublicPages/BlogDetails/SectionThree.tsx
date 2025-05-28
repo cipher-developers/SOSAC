@@ -1,32 +1,32 @@
-import blog_1 from "../../../assets/Blog_img/blog_1.png";
+import { toast } from "react-toastify";
+// import blog_1 from "../../../assets/Blog_img/blog_1.png";
+import { Blog, BlogService } from "@generated/index";
+import { useEffect, useState } from "react";
 
 const SectionThree = () => {
-  const relatedProduct = [
-    {
-      img: blog_1,
-      title: "5 Science-Backed Benefits of Frankincense Essential Oil",
-      aritcal: "Wellness",
-      data: "October 10, 2023",
-    },
-    {
-      img: blog_1,
-      title: "5 Science-Backed Benefits of Frankincense Essential Oil",
-      aritcal: "Wellness",
-      data: "October 10, 2023",
-    },
-    {
-      img: blog_1,
-      title: "5 Science-Backed Benefits of Frankincense Essential Oil",
-      aritcal: "Wellness",
-      data: "October 10, 2023",
-    },
-    {
-      img: blog_1,
-      title: "5 Science-Backed Benefits of Frankincense Essential Oil",
-      aritcal: "Wellness",
-      data: "October 10, 2023",
-    },
-  ];
+  const [blogs, setBlogs] = useState<Blog[]>([]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    BlogService.getBlogs(
+      undefined, // sort
+      true, // paginationWithCount
+      undefined, // paginationPage
+      undefined, // paginationPageSizes
+      undefined, // paginationStart
+      4, // paginationLimit
+      undefined,
+      "*"
+    )
+      .then((el) => {
+        if (el.data?.length) {
+          setBlogs(el.data);
+        }
+      })
+      .catch(() => toast.error("Failed to fetch products"));
+
+    return () => {};
+  }, []);
   return (
     <>
       <div className="bg-[#292E25] w-full pb-10">
@@ -35,7 +35,7 @@ const SectionThree = () => {
             <div className="text-center max-w-[867px]">
               <p className="text-[48px] md:text-[36px] text-[#CBAF7C] font-['Averia'] font-[400]">
                 Related
-                <span className="text-[#CE9B33] "> Topics</span>
+                <span className="text-[#CE9B33] "> Topics blog</span>
               </p>
             </div>
           </div>
@@ -50,26 +50,30 @@ const SectionThree = () => {
                 mx-auto
               "
             >
-              {relatedProduct.map((data, index) => {
+              {blogs.map((data, index) => {
                 return (
                   <div
                     key={index}
                     className="w-full h-[333px] flex flex-col gap-5"
                   >
                     <img
-                      src={data.img}
+                      src={
+                        // @ts-ignore
+                        import.meta.env.VITE_APP_API_BASE_URL +
+                        data?.blogimg.url
+                      }
                       alt=""
                       className="w-[296px] h-[225px] object-cover rounded-2xl"
                     />
                     <div className="flex flex-col gap-2">
                       <p className="text-[17px] text-white font-['Averia'] font-[400]">
-                        {data.title}
+                        {data.Description}
                       </p>
                       <p className="text-[#CE9B33] font-['Figtree'] font-[500] text-[13px]">
-                        {data.aritcal}
+                        {data.Title}
                       </p>
                       <p className="text-white/60 font-['Figtree'] font-[400] text-[13px]">
-                        {data.data}
+                        {data.publishedAt}
                       </p>
                     </div>
                   </div>
