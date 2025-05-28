@@ -2,7 +2,7 @@
 import header_top_img from "../../../assets/Ellipse 1.svg";
 
 import arrow_icon from "../../../assets/Blog-details_img/Group 19.png";
-import fst_image from "../../../assets/p4.svg";
+// import fst_image from "../../../assets/p4.svg";
 import bottom_top_img from "../../../assets/ProductDetails/Ellipse 2.svg";
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -12,13 +12,14 @@ import { Star } from "lucide-react";
 
 const SectionOne = () => {
   const { id } = useParams();
-  console.log(id);
+  const newID = id + "?populate=*";
+  console.log(newID);
   const [product, setProduct] = useState<Product | undefined>(undefined);
   useEffect(() => {
     window.scrollTo(0, 0);
     if (id) {
       // @ts-ignore
-      ProductService.getProductsId(id)
+      ProductService.getProductsId(newID)
         .then((el) => {
           if (el) {
             // setProducts(el.data);
@@ -31,6 +32,8 @@ const SectionOne = () => {
     }
     return () => {};
   }, []);
+
+  // console.log(product);
 
   return (
     <>
@@ -66,7 +69,8 @@ const SectionOne = () => {
           <div className="flex relative gap-8  w-[1300px] m-auto">
             <div>
               <img
-                src={fst_image}
+                // @ts-ignore
+                src={"http://localhost:1337" + product?.productimage.url}
                 alt=""
                 className="w-full max-w-[1280px] h-[725px] rounded-3xl "
               />

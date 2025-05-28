@@ -1,9 +1,8 @@
 // import React from 'react'
 import header_top_img from "../../../assets/Ellipse 1.svg";
-import favIcon from "../../../assets/Blog-details_img/favIcon.png";
 import arrow_icon from "../../../assets/Blog-details_img/Group 19.png";
 
-const SectionOne = () => {
+const SectionOne = ({ blogdata }: any) => {
   // console.log(blogdata);
   return (
     <>
@@ -25,7 +24,7 @@ const SectionOne = () => {
 
           <div className="flex flex-col items-center justify-center">
             <img
-              // src={"http://localhost:1337" + blogdata.CoverImage.url}
+              src={"http://localhost:1337" + blogdata.CoverImage.url}
               alt=""
               className="w-full max-w-[1280px] h-[440px] object-cover rounded-3xl mb-6"
             />
@@ -36,7 +35,7 @@ const SectionOne = () => {
               </p>
 
               <p className="text-[28px] md:text-[32px] font-semibold leading-tight">
-                {/* {blogdata.Description} */}
+                {blogdata.Description}
               </p>
 
               <p className="text-[16px] text-white/80">
@@ -46,14 +45,18 @@ const SectionOne = () => {
 
               <div className="flex flex-col mt-6 gap-4">
                 <div className="text-left flex gap-4">
-                  <img src={favIcon} alt="" className="w-10 h-10" />
+                  <img
+                    src={"http://localhost:1337" + blogdata.AuthorImage.url}
+                    alt=""
+                    className="w-10 h-10"
+                  />
                   <div>
-                    {/* <p className="font-semibold">{blogdata.Author}</p> */}
+                    <p className="font-semibold">{blogdata.Author}</p>
                     <p className="text-sm text-white/70">Contributors</p>
                   </div>
                 </div>
 
-                {/* <p className="text-sm text-white">{blogdata.publishedAt}</p> */}
+                <p className="text-sm text-white">{blogdata.publishedAt}</p>
               </div>
             </div>
           </div>

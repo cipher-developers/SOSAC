@@ -1,4 +1,4 @@
-import fst_image from "../../../assets/p4.svg";
+// import fst_image from "../../../assets/p4.svg";
 // import snd_image from "../../../assets/p5.svg";
 // import trd_image from "../../../assets/p6.svg";
 // import frth_image from "../../../assets/p7.svg";
@@ -90,12 +90,24 @@ import { toast } from "react-toastify";
 //   },
 // ];
 
+// is ma aa rahi ha product
+// http://localhost:1337/api/products?populate=*?
+
 const SectionTwo = () => {
   const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    ProductService.getProducts()
+    ProductService.getProducts(
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      "*"
+    )
       .then((el) => {
         if (el.data?.length) {
           setProducts(el.data);
@@ -106,7 +118,7 @@ const SectionTwo = () => {
     return () => {};
   }, []);
 
-  console.log(products);
+  // console.log(products);
 
   return (
     <>
@@ -135,8 +147,8 @@ const SectionTwo = () => {
                 <div className=" py-10  max-w-[380px] flex flex-col justify-center items-center">
                   <img
                     className="w-[309px] h-[400px] "
-                    src={fst_image}
-                    alt={el.Title}
+                    // @ts-ignore
+                    src={"http://localhost:1337" + el?.productimage.url}
                   />
 
                   <div className="max-w-[280px] top-90 h-[155px] z-1 absolute bg-white rounded-4xl mt-4 ">

@@ -55,8 +55,8 @@ const SectionTwo = () => {
                   className="w-full h-[333px]  flex flex-col gap-5 no-underline hover:cursor-pointer"
                 >
                   <img
-                    // src={"http://localhost:1337" + item?.blogimg?.url}
-                    alt=""
+                    // @ts-ignore
+                    src={"http://localhost:1337" + item?.blogimg.url}
                     className="w-full h-[180px] object-cover rounded-2xl"
                   />
 

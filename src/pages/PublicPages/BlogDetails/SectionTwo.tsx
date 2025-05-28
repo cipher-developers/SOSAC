@@ -3,8 +3,13 @@ import twitter_img from "../../../assets/Blog-details_img/link (1).png";
 import insta_img from "../../../assets/Blog-details_img/link (2).png";
 import youtube_img from "../../../assets/Blog-details_img/link (3).png";
 
-const SectionTwo = () => {
-  // console.log(blogs);
+const SectionTwo = ({ blogs }: any) => {
+  {
+    // console.log(blogs);
+    if (blogs?.body?.[0]?.__component === "blog-body.quote") {
+      console.log("QuoteBody:", blogs.body[0].QuoteBody);
+    }
+  }
 
   return (
     <>
@@ -32,50 +37,27 @@ const SectionTwo = () => {
               tear-shaped droplet of resin carries the terroir of Somalia’s soil
               and the stories of those who gather it.
             </p>
-            {/* <p className="text-[#CBAF7C] text-[37px] w-[70vh]">
-              {blogs?.Body.map((el: any, index: number) => (
-                <div key={index}>
-                  <p>{el.QuoteBody}</p>
-                  <div className="flex gap-10">
-                    <div className="flex gap-4">
-                      <img
-                        key={index}
-                        // src={"http://localhost:1337" + el.blogdetail1.url}
-                        className="w-40 h-auto object-cover border rounded"
-                      />
-                    </div>
-                    <div className="flex flex-col gap-5">
-                      <p className="text-[28px] text-[#CBAF7C]">
-                        {el.ParagraphTitle}
-                      </p>
-                      <p className="text-[14px] text-white">
-                        {el.ParagraphBody}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </p> */}
-
-            {/* {blogs?.Body.map((el: any, index: number) => (
-              <div key={index} className="w-[90%] mx-auto my-10">
-                <div className="flex flex-col md:flex-row items-center gap-6 bg-[#292E25] p-6 rounded-lg">
-                  <div className="flex-1">
+            <p className="text-[#CBAF7C] text-[37px] w-full border">
+              <div>
+                <p className="w-[70vh]">{blogs.Quote}</p>
+                <div className="flex flex-col gap-10">
+                  <div className="flex flex-col gap-4">
                     <img
-                      src={"http://localhost:1337" + blogs.blogdetail1?.url}
-                      className="w-[300px] h-[300px] max-w-sm object-cover rounded-lg border"
+                      src={"http://localhost:1337" + blogs.blogdetail1.url}
+                      className="w-full  h-[440px] object-cover rounded-3xl mb-6"
                     />
+                    {blogs.RichText}
                   </div>
-
-                  <div className="flex flex-col gap-5 flex-1">
-                    <p className="text-[28px] text-[#CBAF7C]">
-                      {el.ParagraphTitle}
-                    </p>
-                    <p className="text-[14px] text-white">{el.ParagraphBody}</p>
+                  <div className="flex flex-col gap-4">
+                    <img
+                      src={"http://localhost:1337" + blogs.blogdetail1.url}
+                      className="w-full  h-[440px] object-cover rounded-3xl mb-6"
+                    />
+                    {blogs.RichText}
                   </div>
                 </div>
               </div>
-            ))} */}
+            </p>
           </div>
         </div>
 

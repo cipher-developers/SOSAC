@@ -3,7 +3,7 @@ import sortBy_icon from "../../../assets/ProductDetails/chevron-down.png";
 import profile_icon from "../../../assets/ProductDetails/profile.png";
 import raiting_star from "../../../assets/ProductDetails/rating.png";
 import review from "../../../assets/ProductDetails/review.png";
-import fst_image from "../../../assets/p4.svg";
+// import fst_image from "../../../assets/p4.svg";
 import { useEffect, useState } from "react";
 import { Product, ProductService } from "@generated/index";
 import { toast } from "react-toastify";
@@ -21,7 +21,9 @@ const SectionTwo = () => {
       undefined, // paginationPage
       undefined, // paginationPageSizes
       undefined, // paginationStart
-      4 // paginationLimit
+      4, // paginationLimit
+      undefined,
+      "*"
     )
       .then((el) => {
         if (el.data?.length) {
@@ -143,7 +145,8 @@ const SectionTwo = () => {
                   <div className=" py-10  max-w-[380px] flex flex-col justify-center items-center">
                     <img
                       className="w-[309px] h-[400px] "
-                      src={fst_image}
+                      // @ts-ignore
+                      src={"http://localhost:1337" + el?.productimage?.url}
                       alt={el.Title}
                     />
 

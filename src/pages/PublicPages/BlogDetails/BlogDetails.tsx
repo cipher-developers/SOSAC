@@ -33,10 +33,10 @@ const BlogDetails = () => {
   return (
     <>
       <Navbar />
-      {/* {blogs && <SectionOne blogdata={blogs} />}
-      {blogs && <SectionTwo blogs={blogs} />} */}
-      <SectionOne />
-      <SectionTwo />
+      {blogs && <SectionOne blogdata={blogs} />}
+      {blogs && <SectionTwo blogs={blogs} />}
+      {/* <SectionOne />
+      <SectionTwo /> */}
       <SectionThree />
       <Footer />
     </>
