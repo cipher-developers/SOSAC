@@ -30,7 +30,7 @@ const ContactForm = () => {
               type="text"
               id="firstName"
               name="firstName"
-              placeholder="Enter your first name..."
+              placeholder="Input your first name..."
               className="w-full bg-[#223422] text-white border hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C] border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
             />
           </div>
@@ -42,7 +42,7 @@ const ContactForm = () => {
               type="text"
               id="lastName"
               name="lastName"
-              placeholder="Enter your last name..."
+              placeholder="Input your last name..."
               className="w-full bg-[#223422] text-white hover:text-[#CBAF7C] active:text-[#CBAF7C] focus:text-[#CBAF7C] border border-white hover:border-[#CBAF7C] active:border-[#CBAF7C] focus:border-[#CBAF7C] rounded-lg p-3 h-12 focus:outline-none focus:ring-1 focus:ring-[#5a6b5d]"
             />
           </div>
@@ -72,66 +72,80 @@ const ContactForm = () => {
             >
               Phone Number
             </label>
-            <div className="flex items-center w-full bg-transparent border border-white hover:border-[#CBAF7C] focus-within:border-[#CBAF7C] rounded-lg h-[49px] group">
+            <div className="flex items-center w-full bg-transparent border border-white hover:border-[#CBAF7C] focus-within:border-[#CBAF7C] rounded-lg h-[49px] group"
+               style={{
+                 fontSize: "16px",
+                 // Mobile font size
+                 // This will be overridden by the media query below
+               }}>
+              <style>
+              {`
+                @media (max-width: 640px) {
+                .contact-phone-input-mobile-font {
+                  font-size: 14px !important;
+                }
+                }
+              `}
+              </style>
               {/* Flag and country code */}
-              <div className="flex items-center pl-4 pr-2 gap-2 min-w-[100px]">
-                <PhoneInput
-                  country={countryData.countryCode}
-                  value={phone}
-                  onChange={(
-                    value,
-                    data: { dialCode: string; countryCode: string }
-                  ) => {
-                    // Remove country code from input value
-                    const pureNumber = value.replace(data.dialCode, "");
-                    setPhone(pureNumber);
-                    setCountryData({
-                      dialCode: `+${data.dialCode}`,
-                      countryCode: data.countryCode,
-                      flag: data.countryCode,
-                    });
-                  }}
-                  enableSearch
-                  disableDropdown={false}
-                  inputClass="!hidden"
-                  buttonClass="!border-none !bg-transparent !shadow-none !p-0"
-                  dropdownClass="!bg-white !text-black"
-                  buttonStyle={{
-                    background: "transparent",
-                    border: "none",
-                    boxShadow: "none",
-                    padding: 0,
-                    margin: 0,
-                    minWidth: "unset",
-                    height: "0px",
-                    display: "flex",
-                    alignItems: "center",
-                  }}
-                  inputStyle={{ display: "none" }}
-                  containerClass="!flex !items-center"
-                />
-                <span
-                  className="text-white text-base font-['Figtree'] cursor-pointer transition-colors
-    group-hover:text-[#CBAF7C] group-active:text-[#CBAF7C] group-focus:text-[#CBAF7C]"
-                  tabIndex={0}
-                >
-                  {countryData.dialCode}
-                </span>
-                <span className="cursor-pointer">
-                  <img src={dropdownsvg} alt="Dropdown" className="w-6 h-6" />
-                </span>
+              <div className="flex items-center pl-4 pr-2 gap-2 min-w-[100px] contact-phone-input-mobile-font">
+              <PhoneInput
+                country={countryData.countryCode}
+                value={phone}
+                onChange={(
+                value,
+                data: { dialCode: string; countryCode: string }
+                ) => {
+                // Remove country code from input value
+                const pureNumber = value.replace(data.dialCode, "");
+                setPhone(pureNumber);
+                setCountryData({
+                  dialCode: `+${data.dialCode}`,
+                  countryCode: data.countryCode,
+                  flag: data.countryCode,
+                });
+                }}
+                enableSearch
+                disableDropdown={false}
+                inputClass="!hidden"
+                buttonClass="!border-none !bg-transparent !shadow-none !p-0"
+                dropdownClass="!bg-white !text-black"
+                buttonStyle={{
+                background: "transparent",
+                border: "none",
+                boxShadow: "none",
+                padding: 0,
+                margin: 0,
+                minWidth: "unset",
+                height: "0px",
+                display: "flex",
+                alignItems: "center",
+                }}
+                inputStyle={{ display: "none" }}
+                containerClass="!flex !items-center"
+              />
+              <span
+                className="text-white text-base font-['Figtree'] cursor-pointer transition-colors
+        group-hover:text-[#CBAF7C] group-active:text-[#CBAF7C] group-focus:text-[#CBAF7C] contact-phone-input-mobile-font"
+                tabIndex={0}
+              >
+                {countryData.dialCode}
+              </span>
+              <span className="cursor-pointer contact-phone-input-mobile-font">
+                <img src={dropdownsvg} alt="Dropdown" className="w-6 h-6" />
+              </span>
               </div>
               {/* Divider */}
               <div className="h-8 w-px bg-white mx-2 transition-colors group-hover:bg-[#CBAF7C] group-focus-within:bg-[#CBAF7C]" />
               {/* Input field */}
               <input
-                id="phone number"
-                name="phone number"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                className="w-full bg-[#223422] border-none outline-none text-white group-hover:placeholder-[#CBAF7C] group-active:placeholder-[#CBAF7C] group-focus:placeholder-[#CBAF7C] px-2 h-full"
-                placeholder="Input Your Phone here..."
+              id="phone number"
+              name="phone number"
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
+              className="w-full rounded-lg bg-[#223422] border-none outline-none text-white group-hover:placeholder-[#CBAF7C] group-active:placeholder-[#CBAF7C] group-focus:placeholder-[#CBAF7C] px-2 h-full contact-phone-input-mobile-font"
+              placeholder="Input Your Phone here..."
               />
             </div>
           </div>
