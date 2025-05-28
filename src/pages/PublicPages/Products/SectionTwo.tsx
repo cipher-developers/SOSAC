@@ -14,82 +14,6 @@ import { useEffect, useState } from "react";
 import { Product, ProductService } from "@generated/index";
 import { toast } from "react-toastify";
 
-// Product array
-// const productCards = [
-//   {
-//     img: fst_image,
-//     title: "Essential Oil",
-//     desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-//     price: "$125.00",
-//     rating,
-//     ratingno,
-//     link: "/product-detail",
-//   },
-//   {
-//     img: snd_image,
-//     title: "Essential Oil",
-//     desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-//     price: "$125.00",
-//     rating,
-//     ratingno,
-//     link: "/product-detail",
-//   },
-//   {
-//     img: trd_image,
-//     title: "Essential Oil",
-//     desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-//     price: "$125.00",
-//     rating,
-//     ratingno,
-//     link: "/product-detail",
-//   },
-//   {
-//     img: frth_image,
-//     title: "Essential Oil",
-//     desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-//     price: "$125.00",
-//     rating,
-//     ratingno,
-//     link: "/product-detail",
-//   },
-//   {
-//     img: fst_image,
-//     title: "Essential Oil",
-//     desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-//     price: "$125.00",
-//     rating,
-//     ratingno,
-//     link: "/product-detail",
-//   },
-//   {
-//     img: snd_image,
-//     title: "Essential Oil",
-//     desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-//     price: "$125.00",
-//     rating,
-//     ratingno,
-//     link: "/product-detail",
-//   },
-//   {
-//     img: trd_image,
-//     title: "Essential Oil",
-//     desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-//     price: "$125.00",
-//     rating,
-//     ratingno,
-//     link: "/product-detail",
-//   },
-//   {
-//     img: frth_image,
-//     title: "Essential Oil",
-//     desc: "100% Wild-Harvested Frankincense from Somalia’s Boswellia Forests.",
-//     price: "$125.00",
-//     rating,
-//     ratingno,
-//     link: "/product-detail",
-//   },
-// ];
-
 // is ma aa rahi ha product
 // http://localhost:1337/api/products?populate=*?
 
@@ -118,7 +42,7 @@ const SectionTwo = () => {
     return () => {};
   }, []);
 
-  // console.log(products);
+  console.log(products);
 
   return (
     <>
@@ -149,9 +73,9 @@ const SectionTwo = () => {
                   className=""
                   src={
                     // @ts-ignore
-                    import.meta.env.VITE_APP_API_BASE_URL + el?.productimage.url
+                    import.meta.env.VITE_APP_API_BASE_URL +
+                    item?.productimage.url
                   }
-                  alt={item.Title || ""}
                 />
                 <div className="md:w-[280px] md:h-[155px] absolute bottom-[-120px] lg:left-[15px] md:left-[10px] left-[2px] bg-white rounded-4xl">
                   <div className="flex items-center justify-center pt-[10px]">

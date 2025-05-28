@@ -35,30 +35,7 @@ const SectionOne = ({ blogdata }: any) => {
               </p>
               {/* DKH LENA ISESOK */}
               <p className="text-[24px] md:text-[32px] font-['Averia'] font-[700] leading-tight">
-                <span
-                  className="bg-clip-text text-transparent"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(89.3deg, #FFFFFF 15.61%, #323232 131.28%)",
-                  }}
-                >
-                  The Art of Resin Harvesting: A
-                </span>{" "}
-                <br />
-                <span
-                  className="bg-clip-text text-transparent "
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(89.3deg, #FFFFFF 15.61%, #323232 131.28%)",
-                  }}
-                >
-                  {" "}
-                  Day with Puntland’s Boswellia
-                </span>{" "}
-                <span className="font-normal">
-                  <br />
-                  Guardians
-                </span>
+                {blogdata.Description}
               </p>
 
               <p className="text-[20px] font-['Figtree'] font-[400] leading-8">
@@ -78,7 +55,7 @@ const SectionOne = ({ blogdata }: any) => {
                   />
                   <div>
                     <p className="font-[400] text-white text-[13px] font-['Outfit']">
-                      Lubaan Roots Team
+                      {blogdata.Author}
                     </p>
                     <p className="text-[#D1EBDD9E] text-[13px] font-[400] font-['Outfit']">
                       Contributors
@@ -87,7 +64,7 @@ const SectionOne = ({ blogdata }: any) => {
                 </div>
 
                 <p className="text-[15px] font-['Figtree'] text-[#D1EBDD9E]">
-                  October 15, 2023
+                  {blogdata.publishedAt}
                 </p>
               </div>
             </div>

@@ -2,35 +2,11 @@ import fb_img from "../../../assets/Blog-details_img/link.png";
 import twitter_img from "../../../assets/Blog-details_img/link (1).png";
 import insta_img from "../../../assets/Blog-details_img/link (2).png";
 import youtube_img from "../../../assets/Blog-details_img/link (3).png";
-// import { useParams } from "react-router-dom";
-// import { useEffect, useState } from "react";
-// import { Blog, BlogService } from "@generated/index";
-// import { toast } from "react-toastify";
-import Personimg from "@/assets/Blog-details_img/A harvester carefully collecting resin from a Boswellia tree in a sunlit forest, surrounded by vibrant green foliage..png";
-import machine_image from "@/assets/Blog-details_img/A panoramic view of Boswellia trees bathed in golden sunlight with a harvester collecting resin in the foreground..png";
+// import Personimg from "@/assets/Blog-details_img/A harvester carefully collecting resin from a Boswellia tree in a sunlit forest, surrounded by vibrant green foliage..png";
+// import machine_image from "@/assets/Blog-details_img/A panoramic view of Boswellia trees bathed in golden sunlight with a harvester collecting resin in the foreground..png";
 
 const SectionTwo = ({ blogs }: any) => {
-  // const { id } = useParams();
-  // const newid = id + "?populate=*";
-  // const [blogs, getBlogsDetails] = useState<Blog | undefined>(undefined);
-  // console.log(blogs)
-  // useEffect(() => {
-  //   if (id) {
-  //     // @ts-ignore
-  //     BlogService.getBlogsId(newid)
-  //       .then((el) => {
-  //         if (el) {
-  //           getBlogsDetails(el.data);
-  //         }
-  //       })
-  //       .catch(() => toast.error("Blogs Details colud not fetch"));
-  //   } else toast.error("Could not find blog id");
-
-  //   return () => {};
-  // }, []);
-
-  // console.log(blogs);
-
+  console.log(blogs);
   return (
     <>
       <div className="w-full  bg-[#292E25] ">
@@ -60,14 +36,16 @@ const SectionTwo = ({ blogs }: any) => {
             <div className="w-full flex flex-col gap-10">
               {/* Top Section: Quote and Image/Info */}
               <p className="text-[#CBAF7C] text-[24px] md:text-[32px] lg:text-[37px] font-['Averia'] font-[700] leading-tight">
-                ‘This resin feeds my family, but we must{" "}
-                <br className="hidden lg:block" /> protect the trees.’
+                {blogs.Quote}
               </p>
               <div className="flex flex-col px-6 lg:flex-row gap-8">
                 {/* Left: Quote and Main Image */}
                 <div className="flex-1 flex flex-col gap-4">
                   <img
-                    src={Personimg}
+                    src={
+                      import.meta.env.VITE_APP_API_BASE_URL +
+                      blogs.blogdetail1.url
+                    }
                     alt="Harvester"
                     className="rounded-2xl w-screen h-[220px] md:h-[650px] lg:h-[340px] object-cover"
                   />
@@ -140,7 +118,10 @@ const SectionTwo = ({ blogs }: any) => {
                 </div>
                 <div className="flex-1 flex flex-col gap-4">
                   <img
-                    src={machine_image}
+                    src={
+                      import.meta.env.VITE_APP_API_BASE_URL +
+                      blogs.blogdetail2.url
+                    }
                     alt="Boswellia trees"
                     className="rounded-2xl w-screen h-[180px] md:h-auto lg:w-[628px] lg:h-[380px] object-cover"
                   />
