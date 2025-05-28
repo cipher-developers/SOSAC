@@ -2,7 +2,7 @@ import icon_search from "../../../assets/ProductDetails/Icon (1).png";
 import sortBy_icon from "../../../assets/ProductDetails/chevron-down.png";
 import profile_icon from "../../../assets/ProductDetails/profile.png";
 import raiting_star from "../../../assets/ProductDetails/rating.png";
-import fst_image from "../../../assets/p4.svg";
+import fst_image from "@/assets/LandingPage/product-4.png";
 import img1 from "@/assets/ProductDetails/A woman meditating peacefully on a yoga mat in a sunlit room filled with lush green plants and softly glowing candles..png";
 import img2 from "@/assets/ProductDetails/A person sitting cross-legged on a yoga mat in a softly lit room, surrounded by candles and a diffuser emitting mist..png";
 import img3 from "@/assets/ProductDetails/A woman with a warm smile and long dark hair sitting in a cozy living room with soft lighting..png";
@@ -76,7 +76,9 @@ const SectionTwo = () => {
                 <img src={profile_icon} className="w-[36px] h-[36px]" alt="" />
                 <div>
                   <p className="text-[#D7E4DD] text-[13px]">Aisha, Dubai</p>
-                  <p className="text-[#D7E4DD]/60 text-[13px]">Verified Buyer</p>
+                  <p className="text-[#D7E4DD]/60 text-[13px]">
+                    Verified Buyer
+                  </p>
                 </div>
               </div>
               <img src={raiting_star} alt="" className="w-[152px] h-[24px]" />
@@ -107,7 +109,9 @@ const SectionTwo = () => {
                 <img src={scd_image} className="w-[36px] h-[36px]" alt="" />
                 <div>
                   <p className="text-[#D7E4DD] text-[13px]">Yusuf, Nairobi</p>
-                  <p className="text-[#D7E4DD]/60 text-[13px]">Essential Oil Enthusiast</p>
+                  <p className="text-[#D7E4DD]/60 text-[13px]">
+                    Essential Oil Enthusiast
+                  </p>
                 </div>
               </div>
               <img src={raiting_star} alt="" className="w-[152px] h-[24px]" />
@@ -121,7 +125,9 @@ const SectionTwo = () => {
                 <img src={profile_icon} className="w-[36px] h-[36px]" alt="" />
                 <div>
                   <p className="text-[#D7E4DD] text-[13px]">Fatima, Puntland</p>
-                  <p className="text-[#D7E4DD]/60 text-[13px]">Yoga Instructor</p>
+                  <p className="text-[#D7E4DD]/60 text-[13px]">
+                    Yoga Instructor
+                  </p>
                 </div>
               </div>
               <img src={raiting_star} alt="" className="w-[152px] h-[24px]" />
@@ -142,7 +148,9 @@ const SectionTwo = () => {
                 <img src={profile_icon} className="w-[36px] h-[36px]" alt="" />
                 <div>
                   <p className="text-[#D7E4DD] text-[13px]">Omar, Mogadishu</p>
-                  <p className="text-[#D7E4DD]/60 text-[13px]">Natural Product Advocate</p>
+                  <p className="text-[#D7E4DD]/60 text-[13px]">
+                    Natural Product Advocate
+                  </p>
                 </div>
               </div>
               <img src={raiting_star} alt="" className="w-[152px] h-[24px]" />

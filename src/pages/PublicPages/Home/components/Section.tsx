@@ -1,8 +1,8 @@
-import product_1 from "../../../../assets/p1.svg";
+import product_1 from "@/assets/LandingPage/product1.png";
 import product_2 from "../../../../assets/About_img/liquid-product.png";
-import product_3 from "../../../../assets/About_img/Mask group.png";
+import product_3 from "@/assets/LandingPage/product-3.png";
 import header_shop_arrow from "../../../../assets/About_img/east.svg";
-import corner_img from "../../../../assets/Asterisk 2.svg";
+import corner_img from "@/assets/LandingPage/Asterisk.png";
 import { Link } from "react-router-dom";
 const products = [
   {
@@ -24,7 +24,7 @@ const Section = () => {
     <div className="bg-[#292E25] w-full h-auto">
       <div className="w-full bg-[#CBAF7C] rounded-tl-[6vw] rounded-tr-[6vw] overflow-hidden relative">
         <div className="w-[92%]  mx-auto flex flex-col justify-center py-[5vw] relative z-10">
-          <p className="font-['Averia'] font-bold flex justify-center text-[5.7vw] md:text-[2.2vw] lg:text-[2.7vw]  mt-2 mb-6 md:mb-10  text-center">
+          <p className="font-['Averia'] text-[#292E25] font-bold flex justify-center text-[5.7vw] md:text-[2.2vw] lg:text-[2.7vw]  mt-2 mb-6 md:mb-10  text-center">
             Featured Products
           </p>
           <div className="flex flex-col md:flex-row gap-6 md:gap-5 lg:gap-8 items-center justify-center">
@@ -74,7 +74,7 @@ const Section = () => {
           <img
             src={corner_img}
             alt=""
-            className="w-full  absolute bottom-0 right-[-40%] h-full object-contain lg:w-full lg:h-[356px]"
+            className="w-full  absolute bottom-0 right-[-35%] h-full object-contain lg:w-full lg:h-[356px]"
           />
         </div>
       </div>

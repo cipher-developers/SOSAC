@@ -1,4 +1,4 @@
-import image from "@/assets/Sustainability/men-picture.png";
+import image from "@/assets/Sustainability/men-picture1.png";
 
 const Gardians = () => {
   return (
@@ -8,7 +8,7 @@ const Gardians = () => {
         <span className="text-[#CE9B33]"> Boswellia – Ethics </span> <br />{" "}
         Woven into Every Drop
       </p>
-      <img src={image} alt="" className="mt-5 md:mt-12 mb-4" />
+      <img src={image} alt="" className="mt-5 md:w-[80%] md:mt-12 mb-4" />
     </div>
   );
 };

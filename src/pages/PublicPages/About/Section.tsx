@@ -1,5 +1,5 @@
-import Topbanner from "../../../assets/About_img/TopBanner.svg";
-import header_top_img from "../../../assets/Ellipse 1.svg";
+import Topbanner from "@/assets/About_img/Aboutus-Banner.png";
+import header_top_img from "@/assets/LandingPage/Ellipse.png";
 
 const Section = () => {
   return (

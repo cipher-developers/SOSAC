@@ -1,4 +1,4 @@
-import BannerImg from "../../../assets/About_img/BannerFive.png";
+import BannerImg from "@/assets/About_img/BannerFive1.png";
 
 const SectionFive = () => {
   return (
