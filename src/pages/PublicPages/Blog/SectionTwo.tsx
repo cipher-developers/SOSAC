@@ -31,23 +31,34 @@ const SectionTwo = () => {
   console.log(blog);
   return (
     <>
-      <div className="bg-[#223422] w-full pt-30">
+      <div className="bg-[#292E25] w-full pt-30">
         <div className="w-[80%] h-full flex flex-col items-center justify-center mx-auto pt-[40px] ">
           <div className="w-full flex justify-center px-4 py-12">
-            <div className="text-center max-w-[867px]">
-              <p className="text-[32px] md:text-[36px] text-[#CBAF7C] font-averia">
-                Insights, Trends, and
-                <span className="text-[#CE9B33] "> Tips</span>
-                <p className="text-white mt-2">Stay Informed</p>
+            <div className="text-center max-w-3xl">
+              <p
+                className="text-[32px] md:text-[48px] text-[#CBAF7C] font-['Averia']"
+                style={{ lineHeight: "56px" }}
+              >
+                Insights, Trends,{" "}
+                <span className="text-white">
+                  {" "}
+                  and
+                  <br />
+                </span>
+                <span className="text-white mt-2 block">
+                  {" "}
+                  <span className="text-[#CE9B33]"> Tips </span> - Stay Informed
+                </span>
               </p>
-              <p className="max-w-[570px] mx-auto text-[16px] md:text-[18px] mt-4 text-white ">
+
+              <p className="max-w-lg mx-auto text-[16px] md:text-[16px] font-['Figtree'] mt-4 text-white ">
                 Explore our blog for the latest industry trends, expert advice,
                 and valuable insights to help your business thrive.
               </p>
             </div>
           </div>
           <div className="w-full px-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 max-w-[1350px] mx-auto">
+            <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 max-w-[1350px] mx-auto">
               {blog.map((item, index) => (
                 <Link
                   key={index}
@@ -55,19 +66,22 @@ const SectionTwo = () => {
                   className="w-full h-[333px]  flex flex-col gap-5 no-underline hover:cursor-pointer"
                 >
                   <img
-                    // @ts-ignore
-                    src={"http://localhost:1337" + item?.blogimg.url}
-                    className="w-full h-[180px] object-cover rounded-2xl"
+                    src={
+                      // @ts-ignore
+                      import.meta.env.VITE_APP_API_BASE_URL + item?.blogimg.url
+                    }
+                    alt=""
+                    className="w-[296px] h-[225px] object-cover rounded-2xl"
                   />
 
                   <div className="flex flex-col gap-2 px-2">
-                    <p className="text-[17px] text-white">
+                    <p className="text-[17px] text-white font-['Averia']">
                       {item?.Description || "Item Discription"}
                     </p>
-                    <p className="text-[#CE9B33] text-[13px]">
+                    <p className="text-[#CE9B33] text-[13px] font-['Figtree']">
                       {item?.Title || "Title"}
                     </p>
-                    <p className="text-white/60 text-[13px]">
+                    <p className="text-white/60 text-[13px] font-['Figtree']">
                       {item?.publishedAt || "02-02-2025"}
                     </p>
                   </div>
@@ -76,17 +90,17 @@ const SectionTwo = () => {
             </div>
           </div>
 
-          <div className="mb-20 flex justify-end ">
-            <div className="w-[300px] h-[40px] rounded-[10px] mt-20 font-Archivo flex items-end justify-between px-3 bg-[#223422]">
-              <img src={right_arrow} alt="Previous" className="w-8 h-8" />
+          <div className="mb-20 mt-2 flex justify-center lg:justify-end w-full">
+            <div className="w-[300px] h-[40px] rounded-[10px]  font-Archivo  flex items-center justify-between px-3 bg-[#292E25]">
+              <img src={right_arrow} alt="Previous" className="w-8   h-8" />
               <div className="flex gap-6">
-                <p className="w-8 h-8 flex items-center justify-center bg-[#CBAF7C] text-white rounded-full text-sm">
+                <p className="w-8 h-8 flex items-center justify-center bg-[#794316] text-white rounded-full text-sm">
                   1
                 </p>
-                <p className="w-8 h-8 flex items-center justify-center border border-[#CBAF7C] text-white rounded-full text-sm">
+                <p className="w-8 h-8 flex items-center justify-center bg-[#223422] border border-[#CBAF7C] text-white rounded-full text-sm">
                   2
                 </p>
-                <p className="w-8 h-8 flex items-center justify-center border border-[#CBAF7C] text-white rounded-full text-sm">
+                <p className="w-8 h-8 flex items-center justify-center bg-[#223422] border border-[#CBAF7C] text-white rounded-full text-sm">
                   3
                 </p>
               </div>

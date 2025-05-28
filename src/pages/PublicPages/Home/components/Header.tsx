@@ -17,10 +17,10 @@ const Header = () => {
             <p className="font-['Averia'] text-[4.5vw] leading-[1] text-white min-text-[24px]">
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">
                 {" "}
-                Ancient Purity, Modern{" "}
+                Ancient Purity, Modern <br />{" "}
               </span>{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">
-                Wellness – Frankincense
+                Wellness – Frankincense <br />
               </span>
             </p>
             <p className="font-['Averia'] text-[4.3vw] leading-[1] text-[#fff] min-text-[24px]">
@@ -30,7 +30,7 @@ const Header = () => {
                 <span className="text-[#CBAF7C] inline-block">Somalia</span>
               </span>
             </p>
-            <p className="font-light text-xs lg:text-lg  leading-[1] text-[#fff] mt-3 ">
+            <p className="font-light text-[10px] lg:text-lg  leading-[1] text-[#fff] mt-3 ">
               Ethically Harvested. Sustainably Crafted.
             </p>
           </div>

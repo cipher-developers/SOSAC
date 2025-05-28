@@ -3,7 +3,8 @@ import Navbar from "../../../components/Navbar/Navbar";
 import SectionTwo from "./SectionTwo";
 import SectionThree from "./SectionThree";
 import SectionFour from "./SectionFour";
-
+import Testimonial from "@/pages/PublicPages/Home/components/Testimonial";
+import Footer from "../Home/components/Footer";
 const Faq = () => {
   return (
     <>
@@ -12,7 +13,10 @@ const Faq = () => {
       <SectionTwo />
       <SectionFour />
       <SectionThree />
-      {/* isme ab kam krlo */}
+      <div className="bg-[#292E25] pt-24">
+        <Testimonial />
+      </div>
+      <Footer />
     </>
   );
 };

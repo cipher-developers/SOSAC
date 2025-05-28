@@ -13,10 +13,10 @@ const SectionFive = () => {
           }}
         >
           <div className="w-[90%] max-w-[900px] ml-4  md:ml-6 mb-4 lg:mb-8 md:mb-10 text-white px-2 md:px-4">
-            <p className="text-lg lg:text-[42px] font-bold">
+            <p className="text-lg lg:text-[42px] font-[700] font-['Averia']">
               The Hands Behind the Oil
             </p>
-            <p className="text-xs lg:text-[24px] mt-2 md:mt-4">
+            <p className="text-xs lg:text-[24px] font-[400] font-['Figtree'] mt-2 md:mt-4">
               Spotlight on harvesters with quotes and stats on fair wages and{" "}
               <span className="hidden md:inline">
                 <br />

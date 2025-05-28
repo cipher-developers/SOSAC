@@ -49,12 +49,16 @@ const blogCards = [
 
 const ThirdSubsection = () => {
   return (
-    <>
-      <div className="bg-[#CBAF7C] w-full py-16 flex flex-col items-center">
+    <div className="bg-[#292E25] ">
+      <div className="bg-[#CBAF7C] w-full py-16 flex flex-col items-center rounded-t-[80px] ">
         {/* Top Text Section */}
         <div className="text-center mb-10">
-          <p className="text-[20px] font-bold text-[#223422]">BLOGS</p>
-          <p className="text-[46px] text-[#794316] font-bold">RELATED TOPICS</p>
+          <p className="text-[20px] font-[400] font-['Figtree'] text-[#223422]">
+            BLOGS
+          </p>
+          <p className="text-[46px] text-[#794316] font-[700] font-['Averia']">
+            RELATED TOPICS
+          </p>
         </div>
 
         {/* Blog Cards Swiper */}
@@ -73,28 +77,28 @@ const ThirdSubsection = () => {
               clickable: true,
               el: ".blog-swiper-pagination",
             }}
-            className="w-full"
+            className="w-full "
           >
             {blogCards.map((card, idx) => (
               <SwiperSlide
                 key={idx}
                 className="flex justify-center px-4 lg:px-0"
               >
-                <Link to={`/blog/`} className="w-full">
-                  <div className="bg-[#CBAF7C] lg:ml-10  rounded-[24px] flex flex-col p-0 shadow-none">
+                <Link to={`/blog/`} className="w-full ">
+                  <div className="bg-[#CBAF7C] lg:ml-10   rounded-[24px] flex flex-col p-0 shadow-none">
                     <img
                       src={card.img}
                       alt={card.title}
-                      className="rounded-[24px] w-full h-[250px] object-cover"
+                      className="rounded-[24px] w-full lg:w-[486px] h-[290px] object-cover"
                     />
-                    <div className=" py-4 flex flex-col gap-2 min-h-[140px] text-left">
-                      <h2 className="text-[18px] md:text-[20px] font-semibold text-[#292E25] mb-1">
+                    <div className=" py-4 flex flex-col gap-2 min-h-[140px] lg:w-[486px] text-left">
+                      <h2 className="text-[18px] md:text-[20px] font-[700] font-['Figtree'] text-[#292E25] mb-1">
                         {card.title}
                       </h2>
-                      <p className="text-[#292E25] text-[15px] mb-1">
+                      <p className="text-[#292E25] text-[18px] font-['Figtree'] font-[500] mb-1">
                         {card.desc}
                       </p>
-                      <p className="text-[#292E25] text-[13px] opacity-70">
+                      <p className="text-[#292E25] text-[16px] font-['Figtree'] font-[400] opacity-70">
                         {card.date}
                       </p>
                     </div>
@@ -108,12 +112,14 @@ const ThirdSubsection = () => {
         </div>
 
         {/* Button */}
-        <button className="w-[180px] h-[40px] bg-[#794316] text-[#CBAF7C] rounded-[10px] font-Archivo flex items-center justify-center gap-2 border border-[#223422] text-[18px] hover:cursor-pointer">
-          Explore More
-          <img src={header_shop_arrow} alt="" />
-        </button>
+        <Link to={"/blog"}>
+          <button className="w-[240px] h-[56px] bg-[#794316] text-[#CBAF7C] rounded-[10px] font-Archivo flex items-center justify-center gap-2  text-[20px] font-['Figtree'] hover:cursor-pointer">
+            Explore More
+            <img src={header_shop_arrow} alt="" />
+          </button>
+        </Link>
       </div>
-    </>
+    </div>
   );
 };
 

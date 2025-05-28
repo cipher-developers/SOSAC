@@ -10,8 +10,8 @@ const SectionThree = () => {
     <>
       <div className="w-full min-h-[60vh] bg-[#292E25] text-white pb-20">
         <div className="flex flex-col items-center justify-center gap-10 max-w-[1280px] mx-auto px-4 sm:px-6">
-          <p className="text-[8vw] sm:text-[38px] md:text-[46px] lg:text-[54px] text-[#CE9B33] font-bold text-center mt-8">
-            Guardians of the Land
+          <p className="text-[8vw] sm:text-[38px] md:text-[46px] lg:text-[46px] text-[#CE9B33] font-[700] font-['Averia'] text-center mt-8">
+            <span className="text-[#CBAF7C]"> Guardians of the</span> Land
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
             {[
@@ -31,7 +31,7 @@ const SectionThree = () => {
                   alt={item.label}
                   className="w-12 h-12 object-contain mx-auto lg:mx-0"
                 />
-                <p className="text-[5vw] sm:text-[18px] md:text-[20px] font-semibold text-[#223422] text-center">
+                <p className="text-[5vw] sm:text-[18px] md:text-[24px] font-[500] font-['Figtree'] text-black text-center">
                   {item.label}
                 </p>
               </div>

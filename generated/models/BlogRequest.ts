@@ -15,6 +15,8 @@ export type BlogRequest = {
         WrittenAt?: string;
         Author: string;
         AuthorImage?: (number | string);
+        test?: any;
+        anothe?: string;
         locale?: string;
         localizations?: Array<(number | string)>;
     };

@@ -4,14 +4,17 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const startGenerator = async () => {
-  const response = await axios.get(`http://localhost:1337/api/hello`); // or wherever your Swagger/OpenAPI spec is
+  const response = await axios.get(
+    `${process.env.VITE_APP_API_BASE_URL}/api/hello`
+
+  ); // or wherever your Swagger/OpenAPI spec is
 
   const fullSpec = response.data;
 
   // Filter out `/upload` paths
   const filteredPaths = Object.fromEntries(
     Object.entries(fullSpec.paths).filter(
-      ([path]) => !path.startsWith('/upload')
+      ([path]) => !path.startsWith("/upload")
     )
   );
 
@@ -21,11 +24,12 @@ const startGenerator = async () => {
     paths: filteredPaths,
   };
 
+  delete cleanedSpec.servers
   // Now pass the file path to the generator
   generate({
-    input: './openapi.cleaned.json', // ✅ Correct
-    output: './generated',
-    httpClient: 'axios',
+    input: cleanedSpec,
+    output: "./generated",
+    httpClient: "axios",
   });
 };
 

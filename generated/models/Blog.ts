@@ -251,6 +251,8 @@ export type Blog = {
             documentId?: string;
         }>;
     };
+    test?: any;
+    anothe?: string;
     createdAt?: string;
     updatedAt?: string;
     publishedAt?: string;
@@ -358,6 +360,8 @@ export type Blog = {
                 documentId?: string;
             }>;
         };
+        test?: any;
+        anothe?: string;
         createdAt?: string;
         updatedAt?: string;
         publishedAt?: string;
