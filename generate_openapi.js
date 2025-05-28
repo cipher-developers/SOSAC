@@ -5,8 +5,7 @@ dotenv.config();
 
 const startGenerator = async () => {
   const response = await axios.get(
-
-    `https://jolly-light-c059785613.strapiapp.com/api/hello`
+    `${process.env.VITE_APP_API_BASE_URL}/hello`
 
   ); // or wherever your Swagger/OpenAPI spec is
 
@@ -25,9 +24,10 @@ const startGenerator = async () => {
     paths: filteredPaths,
   };
 
+  delete cleanedSpec.servers
   // Now pass the file path to the generator
   generate({
-    input: "./openapi.cleaned.json", // ✅ Correct
+    input: cleanedSpec,
     output: "./generated",
     httpClient: "axios",
   });
