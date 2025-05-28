@@ -10,7 +10,6 @@
   font-style: normal;
 }
 
-
 @font-face {
   font-family: "Figtree";
   src: url("./assets/fonts/Figtree-VariableFont_wght.ttf") format("truetype");
@@ -33,7 +32,22 @@
 }
 .radius {
   border-top-left-radius: "24px";
-   border-top-right-radius: "24px"
+  border-top-right-radius: "24px";
+}
+
+/* .flag-dropdown {
+  height: 0px;
+} */
+
+.arrow {
+  display: none;
+}
+.react-tel-input .selected-flag .flag {
+  width: 23px !important;
+  height: 23px !important;
+  border-radius: 8px !important;
+  margin-top: -10px !important;
+  margin-left: -8px !important;
 }
 
 html {
