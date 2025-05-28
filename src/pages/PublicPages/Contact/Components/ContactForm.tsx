@@ -119,7 +119,7 @@ const ContactForm = () => {
                 </span>
               </div>
               {/* Divider */}
-              <div className="h-10 w-px bg-white mx-2 transition-colors group-hover:bg-[#CBAF7C] group-focus-within:bg-[#CBAF7C]" />
+              <div className="h-8 w-px bg-white mx-2 transition-colors group-hover:bg-[#CBAF7C] group-focus-within:bg-[#CBAF7C]" />
               {/* Input field */}
               <input
                 type="tel"
