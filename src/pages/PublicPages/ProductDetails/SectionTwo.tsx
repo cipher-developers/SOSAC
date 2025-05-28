@@ -191,7 +191,6 @@ const SectionTwo = () => {
                         import.meta.env.VITE_APP_API_BASE_URL +
                         el?.productimage?.url
                       }
-                      alt={el.Title}
                     />
                     <div className="w-full max-w-[260px] h-[155px] bg-white rounded-4xl mt-[-50px] shadow-lg flex flex-col items-center justify-center">
                       <div className="flex items-center justify-center pt-[10px] space-x-0">
