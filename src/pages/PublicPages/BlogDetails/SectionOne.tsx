@@ -1,10 +1,9 @@
 // import React from 'react'
 import header_top_img from "../../../assets/Ellipse 1.svg";
-import banner_img from "../../../assets/Blog-details_img/banner.png";
-import favIcon from "../../../assets/Blog-details_img/favIcon.png";
 import arrow_icon from "../../../assets/Blog-details_img/Group 19.png";
 
-const SectionOne = () => {
+const SectionOne = ({ blogdata }: any) => {
+  // console.log(blogdata);
   return (
     <>
       <div className="w-full bg-[#292E25] h-auto relative">
@@ -25,7 +24,7 @@ const SectionOne = () => {
 
           <div className="flex flex-col px-8 items-center justify-center">
             <img
-              src={banner_img}
+              src={"http://localhost:1337" + blogdata.CoverImage.url}
               alt=""
               className="w-full  h-[440px] rounded-3xl mb-6 object-cover"
             />
@@ -34,32 +33,9 @@ const SectionOne = () => {
               <p className="text-[#CE9B33] text-[15px] uppercase font-['Figtree']">
                 Culture, Nature, Sustainability
               </p>
-
+              {/* DKH LENA ISESOK */}
               <p className="text-[24px] md:text-[32px] font-['Averia'] font-[700] leading-tight">
-                <span
-                  className="bg-clip-text text-transparent"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(89.3deg, #FFFFFF 15.61%, #323232 131.28%)",
-                  }}
-                >
-                  The Art of Resin Harvesting: A
-                </span>{" "}
-                <br />
-                <span
-                  className="bg-clip-text text-transparent "
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(89.3deg, #FFFFFF 15.61%, #323232 131.28%)",
-                  }}
-                >
-                  {" "}
-                  Day with Puntland’s Boswellia
-                </span>{" "}
-                <span className="font-normal">
-                  <br />
-                  Guardians
-                </span>
+                {blogdata.Description}
               </p>
 
               <p className="text-[20px] font-['Figtree'] font-[400] leading-8">
@@ -69,10 +45,17 @@ const SectionOne = () => {
 
               <div className="flex flex-col mt-6 gap-4">
                 <div className="text-left flex gap-4">
-                  <img src={favIcon} alt="" className="w-[36px] h-[36px]" />
+                  <img
+                    src={
+                      import.meta.env.VITE_APP_API_BASE_URL +
+                      blogdata.AuthorImage.url
+                    }
+                    alt=""
+                    className="w-[36px] h-[36px]"
+                  />
                   <div>
                     <p className="font-[400] text-white text-[13px] font-['Outfit']">
-                      Lubaan Roots Team
+                      {blogdata.Author}
                     </p>
                     <p className="text-[#D1EBDD9E] text-[13px] font-[400] font-['Outfit']">
                       Contributors
@@ -81,7 +64,7 @@ const SectionOne = () => {
                 </div>
 
                 <p className="text-[15px] font-['Figtree'] text-[#D1EBDD9E]">
-                  October 15, 2023
+                  {blogdata.publishedAt}
                 </p>
               </div>
             </div>
