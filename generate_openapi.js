@@ -5,7 +5,7 @@ dotenv.config();
 
 const startGenerator = async () => {
   const response = await axios.get(
-    `${process.env.VITE_APP_API_BASE_URL}/hello`
+    `${process.env.VITE_APP_API_BASE_URL}/api/hello`
 
   ); // or wherever your Swagger/OpenAPI spec is
 

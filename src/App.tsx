@@ -6,7 +6,7 @@ import "./App.css";
 import routes from "./routes";
 // import Navbar from "./components/Navbar/Navbar";
 
-axios.defaults.baseURL = import.meta.env.VITE_APP_API_BASE_URL;
+axios.defaults.baseURL = import.meta.env.VITE_APP_API_BASE_URL + "/api";
 axios.defaults.headers.common["Authorization"] =
   "Bearer " + import.meta.env.VITE_APP_TOKEN;
 
