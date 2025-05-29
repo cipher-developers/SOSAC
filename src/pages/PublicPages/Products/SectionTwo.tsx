@@ -1,5 +1,4 @@
-
-import fst_image from "@/assets/LandingPage/product-4.png";
+// import fst_image from "@/assets/LandingPage/product-4.png";
 // import snd_image from "../../../assets/p5.svg";
 // import trd_image from "../../../assets/p6.svg";
 // import frth_image from "../../../assets/p7.svg";
@@ -71,14 +70,14 @@ const SectionTwo = () => {
               >
                 {/* Use API image if available, otherwise fallback */}
                 <img
-                  className=""
+                  className="md:w-[300px] w-[200px] h-[300px] md:h-[400px] object-cover rounded-4xl "
                   src={
                     // @ts-ignore
                     import.meta.env.VITE_APP_API_BASE_URL +
                     item?.productimage.url
                   }
                 />
-                <div className="md:w-[280px] md:h-[155px] absolute bottom-[-120px] lg:left-[15px] md:left-[10px] left-[2px] bg-white rounded-4xl">
+                <div className="md:w-[270px] md:h-[155px] h-[150px] w-[150px] absolute bottom-[-120px] lg:left-[10px] md:left-[10px] left-[2px] bg-white rounded-4xl">
                   <div className="flex items-center justify-center pt-[10px]">
                     {[...Array(5)].map((_, i) => (
                       <Star
