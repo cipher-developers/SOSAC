@@ -54,53 +54,63 @@ const Sub_section = () => {
           </div>
           {/* Product Cards */}
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 w-[90%]">
-            {products.map((card, idx) => (
-              <Link
-                to="/product-detail"
-                key={idx}
-                className="relative flex flex-col items-center lg:mt-24 "
-              >
-                <img
-                  className="w-full max-w-[308px] h-[400px] object-cover rounded-2xl"
-                  // src={fst_image}
-                  src={
-                    // @ts-ignore
-                    card?.productimage?.url ? card?.productimage?.url : ""
-                  }
-                  alt="Product image"
-                />
-                <div className="w-[90%] max-w-[280px]  max-h-[155px]  bg-white rounded-3xl shadow-md flex flex-col items-center mt-[-40px] mb-4">
-                  <div className="flex items-center justify-center mt-2 md:mt-4 ">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        size={window.innerWidth < 640 ? 14 : 18} // 14px for mobile (sm), 18px otherwise
-                        fill={
-                          card.Rating && i < card.Rating ? "#FFC94A" : "none"
-                        }
-                        color="#FFC94A"
-                        strokeWidth={1}
-                      />
-                    ))}
-                    <p className="ml-1 text-[12px] text-[#A0A0A0]">
-                      {"(" + card.Rating + ")"}
-                    </p>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 w-[90%] max-h-[600px] overflow-y-auto">
+            {products.length > 0 ? (
+              products.map((card, idx) => (
+                <Link
+                  to="/product-detail"
+                  key={idx}
+                  className="relative flex flex-col items-center lg:mt-24"
+                >
+                  <img
+                    className="w-full min-w-[308px] h-[400px] object-cover rounded-2xl"
+                    src={
+                      // @ts-ignore
+                      import.meta.env.VITE_APP_API_BASE_URL +
+                      card?.productimage.url
+                    }
+                    alt=""
+                  />
+                  <div className="w-[90%] max-w-[280px] max-h-[155px] bg-white rounded-3xl shadow-md flex flex-col items-center mt-[-40px] mb-4">
+                    <div className="flex items-center justify-center mt-2 md:mt-4">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          size={window.innerWidth < 640 ? 14 : 18} // 14px for mobile (sm), 18px otherwise
+                          fill={
+                            card.Rating && i < card.Rating ? "#FFC94A" : "none"
+                          }
+                          color="#FFC94A"
+                          strokeWidth={1}
+                        />
+                      ))}
+                      <p className="ml-1 text-[12px] text-[#A0A0A0]">
+                        {"(" + card.Rating + ")"}
+                      </p>
+                    </div>
+                    <div className="flex flex-col items-center justify-center space-y-2 text-center px-4 py-2">
+                      <p className="md:text-[20px] text-[12px] font-[700] font-['Averia']">
+                        {card.Title}
+                      </p>
+                      <p className="md:text-[14px] text-[10px] px-[2px] font-[400] font-['Figtree'] text-[#333333]">
+                        {card.Description}
+                      </p>
+                      <p className="text-[#794316] text-[16px] font-[900] font-['Figtree']">
+                        {"$" + card.Price + ".00"}
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex flex-col items-center justify-center space-y-2 text-center px-4 py-2">
-                    <p className="md:text-[20px] text-[12px] font-[700] font-['Averia']">
-                      {card.Title}
-                    </p>
-                    <p className="md:text-[14px] text-[10px] px-[2px] font-[400] font-['Figtree'] text-[#333333]">
-                      {card.Description}
-                    </p>
-                    <p className="text-[#794316] text-[16px] font-[900] font-['Figtree']">
-                      {"$" + card.Price + ".00"}
-                    </p>
-                  </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              ))
+            ) : (
+              <div className="col-span-2 lg:col-span-4 flex items-center justify-center min-h-[400px]">
+                <p className="text-center text-[20px] font-[500] font-['Figtree'] text-white">
+                  Products not available at the moment.
+                </p>
+              </div>
+            )}
+
           </div>
           {/* Explore More Button */}
           <div>
