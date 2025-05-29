@@ -2,6 +2,7 @@ import fb_img from "../../../assets/Blog-details_img/link.png";
 import twitter_img from "../../../assets/Blog-details_img/link (1).png";
 import insta_img from "../../../assets/Blog-details_img/link (2).png";
 import youtube_img from "../../../assets/Blog-details_img/link (3).png";
+import Markdown from "react-markdown";
 // import Personimg from "@/assets/Blog-details_img/A harvester carefully collecting resin from a Boswellia tree in a sunlit forest, surrounded by vibrant green foliage..png";
 // import machine_image from "@/assets/Blog-details_img/A panoramic view of Boswellia trees bathed in golden sunlight with a harvester collecting resin in the foreground..png";
 
@@ -33,13 +34,13 @@ const SectionTwo = ({ blogs }: any) => {
               tear-shaped droplet of resin carries the terroir of Somalia’s soil
               and the stories of those who gather it.
             </p>
-            <div className="w-full flex flex-col gap-10">
-              {/* Top Section: Quote and Image/Info */}
+            {/* <div className="w-full flex flex-col gap-10">
+              Top Section: Quote and Image/Info
               <p className="text-[#CBAF7C] text-[24px] md:text-[32px] lg:text-[37px] font-['Averia'] font-[700] leading-tight">
                 {blogs.Quote}
               </p>
               <div className="flex flex-col px-6 lg:flex-row gap-8">
-                {/* Left: Quote and Main Image */}
+                Left: Quote and Main Image
                 <div className="flex-1 flex flex-col gap-4">
                   <img
                     src={
@@ -50,7 +51,6 @@ const SectionTwo = ({ blogs }: any) => {
                     className="rounded-2xl w-screen h-[220px] md:h-[650px] lg:h-[340px] object-cover"
                   />
                 </div>
-                {/* Right: Info Blocks */}
                 <div className="flex-1 flex flex-col gap-8 justify-between">
                   <div>
                     <p className="text-[#CBAF7C] text-[20px] md:text-[28px] font-[400] font-['Averia'] mb-2">
@@ -80,7 +80,6 @@ const SectionTwo = ({ blogs }: any) => {
                   </div>
                 </div>
               </div>
-              {/* Bottom Section: Main Content and Image */}
               <div className="flex flex-col px-6 lg:flex-row gap-8">
                 <div className="flex-1 flex flex-col gap-4">
                   <p className="text-[18px] md:text-[24px] font-[700] text-white font-['Averia']">
@@ -127,6 +126,63 @@ const SectionTwo = ({ blogs }: any) => {
                   />
                 </div>
               </div>
+            </div> */}
+            <div className="w-full flex flex-col gap-5">
+              <Markdown
+                components={{
+                  h1: ({ node, ...props }) => (
+                    <h1
+                      className="text-[#CBAF7C] text-[24px] md:text-[32px] lg:text-[37px] font-['Averia'] font-[700] leading-tight"
+                      {...props}
+                    />
+                  ),
+                  h2: ({ node, ...props }) => (
+                    <h2
+                      className="text-[#CBAF7C] text-[20px] md:text-[28px] font-[400] font-['Averia'] "
+                      {...props}
+                    />
+                  ),
+                  h3: ({ node, ...props }) => (
+                    <h2
+                      className="text-[#CBAF7C] text-[20px] md:text-[28px] font-[400] font-['Averia'] "
+                      {...props}
+                    />
+                  ),
+                  h4: ({ node, ...props }) => (
+                    <h2
+                      className="text-[#CBAF7C] text-[20px] md:text-[28px] font-[400] font-['Averia'] "
+                      {...props}
+                    />
+                  ),
+                  h5: ({ node, ...props }) => (
+                    <h2
+                      className="text-[#CBAF7C] text-[20px] md:text-[28px] font-[400] font-['Averia'] "
+                      {...props}
+                    />
+                  ),
+                  h6: ({ node, ...props }) => (
+                    <h2
+                      className="text-[#CBAF7C] text-[20px] md:text-[28px] font-[400] font-['Averia'] "
+                      {...props}
+                    />
+                  ),
+                  p: ({ node, ...props }) => (
+                    <p
+                      className="text-white text-[14px] font-[400] font-['Figtree']"
+                      {...props}
+                    />
+                  ),
+                  img: ({ node, ...props }) => (
+                    <img
+                      className="rounded-lg shadow-md my-4 w-full max-w-[600px]"
+                      alt=""
+                      {...props}
+                    />
+                  ),
+                }}
+              >
+                {blogs.RichText}
+              </Markdown>
             </div>
           </div>
         </div>
