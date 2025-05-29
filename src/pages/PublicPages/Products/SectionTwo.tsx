@@ -73,7 +73,7 @@ const SectionTwo = () => {
                   className="md:w-[300px] w-[200px] h-[300px] md:h-[400px] object-cover rounded-4xl "
                   src={
                     // @ts-ignore
-                    import.meta.env.VITE_APP_API_BASE_URL +
+
                     item?.productimage.url
                   }
                 />

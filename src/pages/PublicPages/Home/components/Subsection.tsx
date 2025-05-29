@@ -54,6 +54,7 @@ const Sub_section = () => {
           </div>
           {/* Product Cards */}
 
+
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 w-[90%] max-h-[600px] overflow-y-auto">
             {products.length > 0 ? (
               products.map((card, idx) => (
@@ -109,6 +110,7 @@ const Sub_section = () => {
                 </p>
               </div>
             )}
+
           </div>
           {/* Explore More Button */}
           <div>

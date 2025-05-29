@@ -54,8 +54,9 @@ const Section = () => {
                   <img
                     src={
                       // @ts-ignore
-                      import.meta.env.VITE_APP_API_BASE_URL +
-                      product?.productimage.url
+                      product?.productimage?.url
+                        ? product?.productimage?.url
+                        : ""
                     }
                     alt="Product-images"
                     className="w-full h-auto !overflow-hidden rounded-2xl object-cover"
