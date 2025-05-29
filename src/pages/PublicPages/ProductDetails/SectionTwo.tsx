@@ -44,10 +44,10 @@ const SectionTwo = () => {
 
   return (
     <>
-      <div className="bg-[#292E25] w-full">
+      <div className="bg-[#292E25] z-40 w-full">
         <div className="mx-auto lg:w-[75%] ">
           <div className="flex flex-col w-full pt-5 gap-5 ">
-            <p className="text-[20px] font-['Averia'] px-4 lg:px-0 font-semibold text-[#D7E4DD]">
+            <p className="text-[20px] font-['Averia'] px-4 lg:px-0 z-50 font-semibold text-[#D7E4DD]">
               Customer Reviews
             </p>
 
@@ -56,17 +56,17 @@ const SectionTwo = () => {
                 <img
                   src={icon_search}
                   alt="search"
-                  className="h-[24px] w-[24px]"
+                  className="h-[24px] z-50 w-[24px]"
                 />
                 <input
                   type="text"
                   placeholder="Search reviews..."
-                  className="h-[36px] w-full bg-transparent text-[15px] text-[#CBAF7C] outline-none"
+                  className="h-[36px] w-full z-50 bg-transparent text-[15px] text-[#CBAF7C] outline-none"
                 />
               </div>
               <div className="flex gap-2 mt-2 md:mt-0">
-                <p className="text-[15px] text-[#CBAF7C]">Sort By </p>
-                <img src={sortBy_icon} alt="" />
+                <p className="text-[15px] text-[#CBAF7C] z-50">Sort By </p>
+                <img src={sortBy_icon} alt="" className="z-50" />
               </div>
             </div>
             <div className="py-6">
@@ -190,7 +190,7 @@ const SectionTwo = () => {
                         el?.productimage?.url
                       }
                     />
-                    <div className="w-full max-w-[260px] h-[155px] bg-white rounded-4xl mt-[-50px] shadow-lg flex flex-col items-center justify-center">
+                    <div className="w-full max-w-[240px] h-[155px] bg-white rounded-4xl mt-[-50px] shadow-lg flex flex-col items-center justify-center">
                       <div className="flex items-center justify-center pt-[10px] space-x-0">
                         {[...Array(5)].map((_, i) => (
                           <Star
