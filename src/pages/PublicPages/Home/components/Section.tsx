@@ -1,4 +1,3 @@
-
 // import product_1 from "../../../../assets/p1.svg";
 // import product_2 from "../../../../assets/About_img/liquid-product.png";
 // import product_3 from "../../../../assets/About_img/Mask group.png";
@@ -44,6 +43,7 @@ const Section = () => {
           </p>
           <div className="flex flex-col md:flex-row gap-6 md:gap-5 lg:gap-8 items-center justify-center">
             {products
+              // @ts-ignore
               .filter((product) => product?.Rating > 3)
               .slice(0, 3) // Limit to only the first 3
               .map((product) => (
@@ -57,6 +57,7 @@ const Section = () => {
                       import.meta.env.VITE_APP_API_BASE_URL +
                       product?.productimage.url
                     }
+                    alt="Product-images"
                     className="w-full h-auto !overflow-hidden rounded-2xl object-cover"
                   />
                   <p className="font-['Figtree'] text-[4.5vw] md:text-[2vw] lg:text-[24px] font-[700] text-center mt-4 md:mt-6">

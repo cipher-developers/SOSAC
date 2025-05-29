@@ -24,8 +24,11 @@ const SectionOne = ({ blogdata }: any) => {
 
           <div className="flex flex-col px-8 items-center justify-center">
             <img
-              src={"http://localhost:1337" + blogdata.CoverImage.url}
-              alt=""
+              src={
+                import.meta.env.VITE_APP_API_BASE_URL +
+                blogdata?.CoverImage?.url
+              }
+              alt="Cover-image"
               className="w-full  h-[440px] rounded-3xl mb-6 object-cover"
             />
 
@@ -48,9 +51,9 @@ const SectionOne = ({ blogdata }: any) => {
                   <img
                     src={
                       import.meta.env.VITE_APP_API_BASE_URL +
-                      blogdata.AuthorImage.url
+                      blogdata?.AuthorImage?.url
                     }
-                    alt=""
+                    alt="Author-image "
                     className="w-[36px] h-[36px]"
                   />
                   <div>
