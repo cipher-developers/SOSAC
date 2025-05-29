@@ -63,16 +63,16 @@ const SectionOne = () => {
                 <img
                   src={arrow_icon}
                   alt="Go Back"
-                  className="cursor-pointer"
+                  className="cursor-pointer z-50"
                 />
               </Link>
-              <button className="text-[20px] font-['Figtree'] text-white">
+              <button className="text-[20px] z-50 font-['Figtree'] text-white">
                 Product Detail
               </button>
             </div>
           </div>
           <div className="flex flex-col lg:flex-row gap-8 w-full max-w-[1300px] m-auto px-2">
-            <div className="w-full lg:w-auto flex-shrink-0">
+            <div className="w-full lg:w-auto flex-shrink-0 z-100">
               <img
                 // @ts-ignore
                 src={
@@ -80,12 +80,12 @@ const SectionOne = () => {
                   product?.productimage.url
                 }
                 alt=""
-                className="w-full max-w-[1280px] h-auto md:h-auto lg:h-[725px] rounded-3xl object-cover"
+                className="w-full max-w-[1280px] h-auto md:h-auto lg:h-[725px]  lg:w-[609px] rounded-3xl object-cover"
               />
             </div>
             <div className="w-full max-w-full lg:max-w-[620px] flex flex-col gap-4 pt-8 text-white">
               <div className="flex justify-between items-center">
-                <p className="text-[#CE9B33] text-[24px] md:text-[36px] flex uppercase tracking-wide">
+                <p className="text-[#CE9B33] text-[24px] z-50 md:text-[36px] flex uppercase tracking-wide">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
@@ -105,20 +105,20 @@ const SectionOne = () => {
                     {")"}
                   </span>
                 </p>
-                <p className="text-[24px] md:text-[36px] font-[900] font-['Figtree'] text-[#CE9B33]">
+                <p className="text-[24px] md:text-[36px] font-[900] z-50 font-['Figtree'] text-[#CE9B33]">
                   {"$"}
                   {product?.Price || 0}
                   {".00"}
                 </p>
               </div>
-              <p className="text-[20px] md:text-[28px] lg:text-[48px] font-['Averia'] text-[#CBAF7C] font-semibold leading-tight">
+              <p className="text-[20px] md:text-[28px] lg:text-[48px] z-50 font-['Averia'] text-[#CBAF7C] font-semibold leading-tight">
                 {product?.Title || ""}
               </p>
-              <p className="text-[16px] md:text-[20px] lg:text-[24px] w-full md:w-[323px] font-['Figtree'] text-white">
+              <p className="text-[16px] md:text-[20px] lg:text-[24px] z-50 w-full md:w-[323px] font-['Figtree'] text-white">
                 {product?.Description || ""}
               </p>
               <div className="flex flex-col mt-6 gap-4">
-                <div className="w-full lg:w-[560px] flex flex-wrap gap-3 text-center">
+                <div className="w-full lg:w-[560px] flex flex-wrap z-50 gap-3 text-center">
                   {quantities.map((qty) => (
                     <button
                       key={qty}
@@ -135,10 +135,10 @@ const SectionOne = () => {
                   ))}
                 </div>
                 <div className="w-full lg:w-[560px] flex flex-col gap-3 text-center pt-10">
-                  <p className="border w-full rounded-xl text-[16px] p-2 font-['Figtree'] bg-[#CBAF7C] text-[#020402]">
+                  <p className="border w-full rounded-xl text-[16px] p-2 z-50 font-['Figtree'] bg-[#CBAF7C] text-[#020402]">
                     Add to Cart
                   </p>
-                  <p className="border font-['Figtree'] text-[15px] w-full rounded-xl p-2 text-[#CBAF7C]">
+                  <p className="border font-['Figtree'] text-[15px] w-full z-50 rounded-xl p-2 text-[#CBAF7C]">
                     Buy now
                   </p>
                 </div>
