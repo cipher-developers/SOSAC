@@ -1,4 +1,4 @@
-import fst_image from "../../../../assets/p4.svg";
+// import fst_image from "../../../../assets/p4.svg";
 
 import header_shop_arrow from "../../../../assets/east.svg";
 import arrow from "@/assets/About_img/east (2).svg";
@@ -20,7 +20,9 @@ const Sub_section = () => {
       undefined, // paginationPage
       undefined, // paginationPageSizes
       undefined, // paginationStart
-      4 // paginationLimit
+      4, // paginationLimit
+      undefined,
+      "*"
     )
       .then((el) => {
         if (el.data?.length) {
@@ -31,7 +33,7 @@ const Sub_section = () => {
 
     return () => {};
   }, []);
-  console.log(products);
+  // console.log(products);
 
   return (
     <>
@@ -60,7 +62,12 @@ const Sub_section = () => {
               >
                 <img
                   className="w-full max-w-[308px] h-[400px] object-cover rounded-2xl"
-                  src={fst_image}
+                  // src={fst_image}
+                  src={
+                    // @ts-ignore
+                    import.meta.env.VITE_APP_API_BASE_URL +
+                    card?.productimage.url
+                  }
                   alt=""
                 />
                 <div className="w-[90%] max-w-[280px]  max-h-[155px]  bg-white rounded-3xl shadow-md flex flex-col items-center mt-[-40px] mb-4">

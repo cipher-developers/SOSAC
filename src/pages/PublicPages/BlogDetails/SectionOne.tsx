@@ -64,7 +64,11 @@ const SectionOne = ({ blogdata }: any) => {
                 </div>
 
                 <p className="text-[15px] font-['Figtree'] text-[#D1EBDD9E]">
-                  {blogdata.publishedAt}
+                  {new Date(blogdata.publishedAt).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
                 </p>
               </div>
             </div>

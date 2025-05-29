@@ -73,7 +73,16 @@ const SectionThree = () => {
                         {data.Title}
                       </p>
                       <p className="text-white/60 font-['Figtree'] font-[400] text-[13px]">
-                        {data.publishedAt}
+                        {data.publishedAt
+                          ? new Date(data.publishedAt).toLocaleDateString(
+                              "en-US",
+                              {
+                                year: "numeric",
+                                month: "long",
+                                day: "numeric",
+                              }
+                            )
+                          : "Date not available"}
                       </p>
                     </div>
                   </div>

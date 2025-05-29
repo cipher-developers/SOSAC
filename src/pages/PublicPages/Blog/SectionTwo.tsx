@@ -82,7 +82,16 @@ const SectionTwo = () => {
                       {item?.Title || "Title"}
                     </p>
                     <p className="text-white/60 text-[13px] font-['Figtree']">
-                      {item?.publishedAt || "02-02-2025"}
+                      {item.publishedAt
+                        ? new Date(item.publishedAt).toLocaleDateString(
+                            "en-US",
+                            {
+                              year: "numeric",
+                              month: "long",
+                              day: "numeric",
+                            }
+                          )
+                        : "Date not available"}
                     </p>
                   </div>
                 </Link>
