@@ -75,10 +75,7 @@ const SectionOne = () => {
             <div className="w-full lg:w-auto flex-shrink-0 z-100">
               <img
                 // @ts-ignore
-                src={
-                  import.meta.env.VITE_APP_API_BASE_URL +
-                  product?.productimage.url
-                }
+                src={product?.productimage.url}
                 alt=""
                 className="w-full max-w-[1280px] h-auto md:h-auto lg:h-[725px]  lg:w-[609px] rounded-3xl object-cover"
               />

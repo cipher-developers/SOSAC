@@ -114,7 +114,7 @@ const ThirdSubsection = () => {
                     <img
                       src={
                         // @ts-ignore
-                        import.meta.env.VITE_APP_API_BASE_URL +
+
                         card?.blogimg?.url
                       }
                       alt="Blog-images"
