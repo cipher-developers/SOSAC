@@ -1,4 +1,4 @@
-import section_img from "../../../../assets/secondbg.svg";
+import section_img from "@/assets/Secondbg1.png";
 import header_shop_arrow from "@/assets/About_img/east (2).svg";
 
 import bg_leaf from "../../../../assets/bg_leaf.svg";

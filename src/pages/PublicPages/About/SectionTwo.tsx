@@ -1,4 +1,4 @@
-import MidBanner from "../../../assets/About_img/MidBanner.svg";
+import MidBanner from "@/assets/About_img/Midbanner.png";
 const SectionTwo = () => {
   return (
     <>
@@ -18,10 +18,10 @@ const SectionTwo = () => {
           </div>
 
           {/* Center Image */}
-          <div className="w-full md:w-[40%] flex justify-center my-8 md:my-0">
+          <div className="w-full md:w-[40%] flex justify-center my-0 md:my-0">
             <img
               src={MidBanner}
-              className="w-full max-w-full md:max-w-full h-auto rounded-lg"
+              className="md:w-full w-auto h-[340px] md:mt-[30px]  max-w-full md:max-w-full lg:h-[500px] rounded-lg"
               alt="Frankincense Tree"
             />
           </div>

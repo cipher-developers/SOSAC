@@ -1,4 +1,5 @@
-// import fst_image from "../../../assets/p4.svg";
+
+import fst_image from "@/assets/LandingPage/product-4.png";
 // import snd_image from "../../../assets/p5.svg";
 // import trd_image from "../../../assets/p6.svg";
 // import frth_image from "../../../assets/p7.svg";

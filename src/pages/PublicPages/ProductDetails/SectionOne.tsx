@@ -1,6 +1,6 @@
-import header_top_img from "../../../assets/Ellipse 1.svg";
+import header_top_img from "@/assets/Ellipse 1.svg";
 import arrow_icon from "../../../assets/Blog-details_img/Group 19.png";
-// import fst_image from "../../../assets/p4.svg";
+import fst_image from "@/assets/LandingPage/product-4.png";
 import bottom_top_img from "../../../assets/ProductDetails/Ellipse 2.svg";
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";

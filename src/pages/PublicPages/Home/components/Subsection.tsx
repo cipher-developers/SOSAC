@@ -1,3 +1,4 @@
+
 // import fst_image from "../../../../assets/p4.svg";
 
 import header_shop_arrow from "../../../../assets/east.svg";
@@ -47,12 +48,13 @@ const Sub_section = () => {
             <p className="lg:text-[46px] text-2xl font-[700] font-['Averia'] text-center text-[#CBAF7C]">
               Premium
               <span className="text-[#CE9B33] font-['Averia'] Serif Libre ">
-                {" "}
-                Frankincense Essential Oil
+          {" "}
+          Frankincense Essential Oil
               </span>
             </p>
           </div>
           {/* Product Cards */}
+
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 w-[90%]">
             {products.map((card, idx) => (
               <Link
@@ -101,6 +103,7 @@ const Sub_section = () => {
                 </div>
               </Link>
             ))}
+
           </div>
           {/* Explore More Button */}
           <div>

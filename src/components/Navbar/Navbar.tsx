@@ -1,5 +1,5 @@
 import { useState } from "react";
-import image from "../../assets/Frame 1321314702.svg";
+import Logo from "@/assets/navbar/Logomark.png";
 import Group from "../../assets/Group.svg";
 import { Link, useLocation } from "react-router-dom";
 import { AlignJustify, X } from "lucide-react"; // Import icons
@@ -24,7 +24,12 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/">
             <div className="flex-shrink-0 py-2">
-              <img src={image} alt="" className="h-8 sm:h-10 w-auto" />
+              <div className="flex flex-row gap-2 md:gap-3 items-center">
+                <img src={Logo} alt="" className=" h-8 md:h-[48px] sm:h-10 w-auto" />
+                <span className="font-[400] font-['Averia'] text-[18px] md:text-[24px] text-white">
+                  Lobaan Roots
+                </span>
+              </div>
             </div>
           </Link>
           {/* Desktop Nav */}
