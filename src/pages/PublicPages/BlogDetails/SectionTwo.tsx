@@ -44,7 +44,7 @@ const SectionTwo = ({ blogs }: any) => {
                 <div className="flex-1 flex flex-col gap-4">
                   <img
                     src={
-                      import.meta.env.VITE_APP_API_BASE_URL +
+                       
                       blogs.blogdetail1.url
                     }
                     alt="Harvester"
@@ -118,7 +118,7 @@ const SectionTwo = ({ blogs }: any) => {
                 <div className="flex-1 flex flex-col gap-4">
                   <img
                     src={
-                      import.meta.env.VITE_APP_API_BASE_URL +
+                       
                       blogs.blogdetail2.url
                     }
                     alt="Boswellia trees"

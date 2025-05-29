@@ -1,4 +1,3 @@
-
 // import fst_image from "../../../../assets/p4.svg";
 
 import header_shop_arrow from "../../../../assets/east.svg";
@@ -48,8 +47,8 @@ const Sub_section = () => {
             <p className="lg:text-[46px] text-2xl font-[700] font-['Averia'] text-center text-[#CBAF7C]">
               Premium
               <span className="text-[#CE9B33] font-['Averia'] Serif Libre ">
-          {" "}
-          Frankincense Essential Oil
+                {" "}
+                Frankincense Essential Oil
               </span>
             </p>
           </div>
@@ -67,10 +66,9 @@ const Sub_section = () => {
                   // src={fst_image}
                   src={
                     // @ts-ignore
-                    import.meta.env.VITE_APP_API_BASE_URL +
-                    card?.productimage.url
+                    card?.productimage?.url ? card?.productimage?.url : ""
                   }
-                  alt=""
+                  alt="Product image"
                 />
                 <div className="w-[90%] max-w-[280px]  max-h-[155px]  bg-white rounded-3xl shadow-md flex flex-col items-center mt-[-40px] mb-4">
                   <div className="flex items-center justify-center mt-2 md:mt-4 ">
@@ -103,7 +101,6 @@ const Sub_section = () => {
                 </div>
               </Link>
             ))}
-
           </div>
           {/* Explore More Button */}
           <div>

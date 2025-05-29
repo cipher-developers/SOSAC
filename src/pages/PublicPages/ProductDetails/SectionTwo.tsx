@@ -186,7 +186,7 @@ const SectionTwo = () => {
                       className="w-full max-w-[309px] h-[280px] md:h-[300px] lg:h-[400px] rounded-2xl object-cover"
                       src={
                         // @ts-ignore
-                        import.meta.env.VITE_APP_API_BASE_URL +
+
                         el?.productimage?.url
                       }
                     />
