@@ -60,7 +60,8 @@ const SectionThree = () => {
                       src={
                         // @ts-ignore
 
-                        "https://api.lubaanroots.com" + data?.blogimg.url
+                        import.meta.env.VITE_APP_API_BASE_URL +
+                        data?.blogimg.url
                       }
                       alt=""
                       className="w-[296px] h-[225px] object-cover rounded-2xl"

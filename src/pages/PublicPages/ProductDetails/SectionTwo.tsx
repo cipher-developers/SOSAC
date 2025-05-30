@@ -187,7 +187,8 @@ const SectionTwo = () => {
                       src={
                         // @ts-ignore
 
-                        "https://api.lubaanroots.com" + el?.productimage?.url
+                        import.meta.env.VITE_APP_API_BASE_URL +
+                        el?.productimage?.url
                       }
                     />
                     <div className="w-full max-w-[240px] h-[155px] bg-white rounded-4xl mt-[-50px] shadow-lg flex flex-col items-center justify-center">

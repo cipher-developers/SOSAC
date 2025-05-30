@@ -115,7 +115,8 @@ const ThirdSubsection = () => {
                       src={
                         // @ts-ignore
 
-                        "https://api.lubaanroots.com" + card?.blogimg?.url
+                        import.meta.env.VITE_APP_API_BASE_URL +
+                        card?.blogimg?.url
                       }
                       alt="Blog-images"
                       className="rounded-[24px] w-full lg:w-[486px] h-[290px] object-cover"

@@ -67,7 +67,8 @@ const Sub_section = () => {
                   src={
                     // @ts-ignore
                     card?.productimage?.url
-                      ? "https://api.lubaanroots.com" + card?.productimage?.url
+                      ? import.meta.env.VITE_APP_API_BASE_URL +
+                        card?.productimage?.url
                       : ""
                   }
                   alt="Product image"

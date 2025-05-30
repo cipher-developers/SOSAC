@@ -74,7 +74,8 @@ const SectionTwo = () => {
                   src={
                     // @ts-ignore
 
-                    "https://api.lubaanroots.com" + item?.productimage.url
+                    import.meta.env.VITE_APP_API_BASE_URL +
+                    item?.productimage.url
                   }
                 />
                 <div className="md:w-[270px] md:h-[155px] h-[150px] w-[150px] absolute bottom-[-120px] lg:left-[10px] md:left-[10px] left-[2px] bg-white rounded-4xl">
