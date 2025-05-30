@@ -9,6 +9,7 @@
     "start:prod": "env-cmd --file .env.prod vite",
     "build": "vite build",
     "build:dev": "GENERATE_SOURCEMAP=false env-cmd --file .env.dev vite build",
+    "build:prod": "GENERATE_SOURCEMAP=false env-cmd --file .env.prod vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "generate-axios": "node ./generate_openapi.js",
