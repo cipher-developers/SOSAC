@@ -55,7 +55,8 @@ const Section = () => {
                     src={
                       // @ts-ignore
                       product?.productimage?.url
-                        ? product?.productimage?.url
+                        ? "https://api.lubaanroots.com" +
+                          product?.productimage.url
                         : ""
                     }
                     alt="Product-images"

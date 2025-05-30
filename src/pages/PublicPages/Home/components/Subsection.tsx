@@ -66,7 +66,9 @@ const Sub_section = () => {
                   // src={fst_image}
                   src={
                     // @ts-ignore
-                    card?.productimage?.url ? card?.productimage?.url : ""
+                    card?.productimage?.url
+                      ? "https://api.lubaanroots.com" + card?.productimage?.url
+                      : ""
                   }
                   alt="Product image"
                 />

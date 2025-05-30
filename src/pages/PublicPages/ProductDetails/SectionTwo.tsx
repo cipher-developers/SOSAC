@@ -187,7 +187,7 @@ const SectionTwo = () => {
                       src={
                         // @ts-ignore
 
-                        el?.productimage?.url
+                        "https://api.lubaanroots.com" + el?.productimage?.url
                       }
                     />
                     <div className="w-full max-w-[240px] h-[155px] bg-white rounded-4xl mt-[-50px] shadow-lg flex flex-col items-center justify-center">

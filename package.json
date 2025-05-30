@@ -6,6 +6,7 @@
   "scripts": {
     "start": "vite",
     "start:dev": "env-cmd --file .env.dev vite",
+    "start:prod": "env-cmd --file .env.prod vite",
     "build": "vite build",
     "build:dev": "GENERATE_SOURCEMAP=false env-cmd --file .env.dev vite build",
     "lint": "eslint .",

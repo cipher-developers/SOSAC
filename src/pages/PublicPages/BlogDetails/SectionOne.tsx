@@ -24,7 +24,7 @@ const SectionOne = ({ blogdata }: any) => {
 
           <div className="flex flex-col px-8 items-center justify-center">
             <img
-              src={blogdata?.CoverImage?.url}
+              src={"https://api.lubaanroots.com" + blogdata?.CoverImage?.url}
               alt="Cover-image"
               className="w-full  h-[440px] rounded-3xl mb-6 object-cover"
             />
@@ -46,7 +46,9 @@ const SectionOne = ({ blogdata }: any) => {
               <div className="flex flex-col mt-6 gap-4">
                 <div className="text-left flex gap-4">
                   <img
-                    src={blogdata?.AuthorImage?.url}
+                    src={
+                      "https://api.lubaanroots.com" + blogdata?.AuthorImage?.url
+                    }
                     alt="Author-image "
                     className="w-[36px] h-[36px]"
                   />

@@ -115,7 +115,7 @@ const ThirdSubsection = () => {
                       src={
                         // @ts-ignore
 
-                        card?.blogimg?.url
+                        "https://api.lubaanroots.com" + card?.blogimg?.url
                       }
                       alt="Blog-images"
                       className="rounded-[24px] w-full lg:w-[486px] h-[290px] object-cover"

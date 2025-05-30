@@ -60,7 +60,7 @@ const SectionThree = () => {
                       src={
                         // @ts-ignore
 
-                        data?.blogimg.url
+                        "https://api.lubaanroots.com" + data?.blogimg.url
                       }
                       alt=""
                       className="w-[296px] h-[225px] object-cover rounded-2xl"
