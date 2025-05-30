@@ -58,7 +58,7 @@ const Sub_section = () => {
             {products && products.length > 0 ? (
               products.map((card, idx) => (
                 <Link
-                  to="/product-detail"
+                  to={`/product-detail/${card.documentId}`}
                   key={idx}
                   className="relative flex flex-col items-center lg:mt-24 "
                 >

@@ -48,7 +48,7 @@ const Section = () => {
               .slice(0, 3) // Limit to only the first 3
               .map((product) => (
                 <Link
-                  to={`/product-detail`}
+                  to={"/product"}
                   className="w-full md:w-1/3 bg-white !overflow-hidden rounded-3xl flex flex-col items-center pb-4 shadow-md no-underline"
                 >
                   <img
@@ -60,7 +60,7 @@ const Section = () => {
                         : ""
                     }
                     alt="Product-images"
-                    className="w-full h-auto !overflow-hidden rounded-2xl object-cover"
+                    className=" lg:h-[600px]  lg:w-[600px] md:w-[300px] md:h-[300px] w-[600px] h-[400px] !overflow-hidden rounded-2xl object-cover"
                   />
                   <p className="font-['Figtree'] text-[4.5vw] md:text-[2vw] lg:text-[24px] font-[700] text-center mt-4 md:mt-6">
                     {product.Title}
