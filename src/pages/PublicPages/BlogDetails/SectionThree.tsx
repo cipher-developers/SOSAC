@@ -60,6 +60,7 @@ const SectionThree = () => {
                       src={
                         // @ts-ignore
 
+                        import.meta.env.VITE_APP_API_BASE_URL +
                         data?.blogimg.url
                       }
                       alt=""

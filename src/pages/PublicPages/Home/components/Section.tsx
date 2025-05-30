@@ -55,7 +55,8 @@ const Section = () => {
                     src={
                       // @ts-ignore
                       product?.productimage?.url
-                        ? product?.productimage?.url
+                        ? import.meta.env.VITE_APP_API_BASE_URL +
+                          product?.productimage.url
                         : ""
                     }
                     alt="Product-images"

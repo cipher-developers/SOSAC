@@ -74,6 +74,7 @@ const SectionTwo = () => {
                   src={
                     // @ts-ignore
 
+                    import.meta.env.VITE_APP_API_BASE_URL +
                     item?.productimage.url
                   }
                 />

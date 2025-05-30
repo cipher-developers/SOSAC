@@ -68,7 +68,7 @@ const SectionTwo = () => {
                   <img
                     src={
                       // @ts-ignore
-                      item?.blogimg?.url
+                      import.meta.env.VITE_APP_API_BASE_URL + item?.blogimg?.url
                     }
                     alt="Blog-images"
                     className="w-[296px] h-[225px] object-cover rounded-2xl"
