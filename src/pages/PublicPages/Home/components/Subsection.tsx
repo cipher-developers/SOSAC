@@ -54,6 +54,7 @@ const Sub_section = () => {
           </div>
           {/* Product Cards */}
 
+
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 w-[90%]">
             {products.map((card, idx) => (
               <Link
@@ -100,10 +101,18 @@ const Sub_section = () => {
                     <p className="text-[#794316] text-[16px] font-[900] font-['Figtree']">
                       {"$" + card.Price + ".00"}
                     </p>
+
                   </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              ))
+            ) : (
+              <div className="col-span-2 lg:col-span-4 flex items-center justify-center min-h-[400px]">
+                <p className="text-center text-[20px] font-[500] font-['Figtree'] text-white">
+                  Products not available at the moment.
+                </p>
+              </div>
+            )}
+
           </div>
           {/* Explore More Button */}
           <div>
