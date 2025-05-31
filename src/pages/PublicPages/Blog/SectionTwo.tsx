@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-// import blog_1 from "../../../assets/Blog_img/blog_1.png";
 import left_arrow from "../../../assets/Group 18.svg";
 import right_arrow from "../../../assets/Group 19.svg";
 import { Link } from "react-router-dom";
@@ -8,6 +7,8 @@ import { toast } from "react-toastify";
 
 const SectionTwo = () => {
   const [blog, setBlog] = useState<Blog[]>([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 4;
 
   useEffect(() => {
     BlogService.getBlogs(
@@ -28,7 +29,11 @@ const SectionTwo = () => {
       .catch(() => toast.error("Failed to fetch blogs"));
   }, []);
 
-  console.log(blog);
+  const totalPages = Math.ceil(blog.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const paginatedBlogs = blog.slice(startIndex, endIndex);
+
   return (
     <>
       <div className="bg-[#292E25] w-full pt-30">
@@ -41,42 +46,41 @@ const SectionTwo = () => {
               >
                 Insights, Trends,{" "}
                 <span className="text-white">
-                  {" "}
                   and
                   <br />
                 </span>
                 <span className="text-white mt-2 block">
-                  {" "}
                   <span className="text-[#CE9B33]"> Tips </span> - Stay Informed
                 </span>
               </p>
 
-              <p className="max-w-lg mx-auto text-[16px] md:text-[16px] font-['Figtree'] mt-4 text-white ">
+              <p className="max-w-lg mx-auto text-[16px] font-['Figtree'] mt-4 text-white ">
                 Explore our blog for the latest industry trends, expert advice,
                 and valuable insights to help your business thrive.
               </p>
             </div>
           </div>
+
+          {/* Blog Cards */}
           <div className="w-full px-4">
             <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 max-w-[1350px] mx-auto">
-              {blog.map((item, index) => (
+              {paginatedBlogs.map((item, index) => (
                 <Link
                   key={index}
                   to={`/blog-detail/${item.documentId}`}
-                  className="w-full h-[333px]  flex flex-col gap-5 no-underline hover:cursor-pointer"
+                  className="w-full h-[333px] flex flex-col gap-5 no-underline hover:cursor-pointer"
                 >
                   <img
                     src={
                       // @ts-ignore
                       import.meta.env.VITE_APP_API_BASE_URL + item?.blogimg?.url
                     }
-                    alt="Blog-images"
+                    alt="Blog"
                     className="w-[296px] h-[225px] object-cover rounded-2xl"
                   />
-
                   <div className="flex flex-col gap-2 px-2">
                     <p className="text-[17px] text-white font-['Averia']">
-                      {item?.Description || "Item Discription"}
+                      {item?.Description || "Item Description"}
                     </p>
                     <p className="text-[#CE9B33] text-[13px] font-['Figtree']">
                       {item?.Title || "Title"}
@@ -99,21 +103,46 @@ const SectionTwo = () => {
             </div>
           </div>
 
-          <div className="mb-20 mt-2 flex justify-center lg:justify-end w-full">
-            <div className="w-[300px] h-[40px] rounded-[10px]  font-Archivo  flex items-center justify-between px-3 bg-[#292E25]">
-              <img src={right_arrow} alt="Previous" className="w-8   h-8" />
-              <div className="flex gap-6">
-                <p className="w-8 h-8 flex items-center justify-center bg-[#794316] text-white rounded-full text-sm">
-                  1
-                </p>
-                <p className="w-8 h-8 flex items-center justify-center bg-[#223422] border border-[#CBAF7C] text-white rounded-full text-sm">
-                  2
-                </p>
-                <p className="w-8 h-8 flex items-center justify-center bg-[#223422] border border-[#CBAF7C] text-white rounded-full text-sm">
-                  3
-                </p>
+          {/* Pagination Controls */}
+          <div className="mb-20 mt-10 flex justify-center lg:justify-end w-full">
+            <div className="w-auto min-w-[300px] h-[40px] rounded-[10px] font-Archivo flex items-center justify-center px-3 bg-[#292E25] gap-5">
+              <img
+                src={right_arrow}
+                alt="Previous"
+                className={`w-8 h-8 cursor-pointer ${
+                  currentPage === 1 ? "opacity-30 cursor-not-allowed" : ""
+                }`}
+                onClick={() =>
+                  currentPage > 1 && setCurrentPage(currentPage - 1)
+                }
+              />
+              <div className="flex gap-5">
+                {Array.from({ length: totalPages }, (_, index) => (
+                  <p
+                    key={index}
+                    onClick={() => setCurrentPage(index + 1)}
+                    className={`w-8 h-8 flex items-center justify-center rounded-full text-sm cursor-pointer ${
+                      currentPage === index + 1
+                        ? "bg-[#794316] text-white"
+                        : "bg-[#223422] border border-[#CBAF7C] text-white"
+                    }`}
+                  >
+                    {index + 1}
+                  </p>
+                ))}
               </div>
-              <img src={left_arrow} alt="Next" className="w-8 h-8" />
+              <img
+                src={left_arrow}
+                alt="Next"
+                className={`w-8 h-8 cursor-pointer ${
+                  currentPage === totalPages
+                    ? "opacity-30 cursor-not-allowed"
+                    : ""
+                }`}
+                onClick={() =>
+                  currentPage < totalPages && setCurrentPage(currentPage + 1)
+                }
+              />
             </div>
           </div>
         </div>

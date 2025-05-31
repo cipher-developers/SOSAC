@@ -86,7 +86,7 @@ const Section = () => {
           <div className="flex justify-center lg:justify-start mt-8 md:mt-10">
             <Link
               to={"/product"}
-              className="w-[60%] md:w-[30%] lg:w-[14%] min-w-[120px] h-[56px] bg-[#794316] text-[#CBAF7C] rounded-[10px] border border-solid font-['Figtree'] flex items-center justify-center gap-2 text-[4vw] md:text-[24px] hover:cursor-pointer"
+              className="w-[60%] md:w-[30%] lg:w-[14%] min-w-[190px] h-[56px] bg-[#794316] text-[#CBAF7C] rounded-[10px] border border-solid font-['Figtree'] flex items-center justify-center gap-2 text-[4vw] md:text-[24px] hover:cursor-pointer"
             >
               Explore More
               <img src={header_shop_arrow} alt="" className="w-5 h-5" />
