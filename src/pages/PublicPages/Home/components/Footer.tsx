@@ -1,13 +1,14 @@
 import { useState } from "react";
 
 import header_shop_arrow from "../../../../assets/east.svg";
-import Logo from "@/assets/navbar/Logomark.png";
 import copywrite from "../../../../assets/copywrite.svg";
 import fb_img from "../../../../assets/icon-b.svg";
 import twitter_img from "../../../../assets/twitter.svg";
 import insta_img from "../../../../assets/insta.svg";
 import linkdin_img from "../../../../assets/linkdin.svg";
 import curve_img from "../../../../assets/curve.svg";
+// import Logo from "@/assets/PNGs & SVGs/PNGs & SVGs/4x/Asset 1@4x.png";
+import Logo from "@/assets/Asset 1@4x.png";
 import { Link } from "react-router-dom";
 const Footer = () => {
   const [openSection, setOpenSection] = useState<string | null>(null);
@@ -56,9 +57,13 @@ const Footer = () => {
             {/* Logo & Contact - 30% desktop, full width mobile */}
             <div className="w-full md:w-[35%] flex flex-col items-start p-0 md:pr-8 mb-8 md:mb-0">
               <div className="flex items-center gap-2 md:gap-3 flex-row">
-                <img src={Logo} alt="Lubaan Roots" className="mb-2 md:h-auto h-8" />
+                <img
+                  src={Logo}
+                  alt="Lubaan Roots"
+                  className="h-8 md:h-[40px] sm:h-8 w-auto"
+                />
                 <span className="text-white text-[18px] md:text-[26px] font-[400] font-['Averia']">
-                  Lobaan Roots
+                  Lubaan Roots
                 </span>
               </div>
               <p className="text-white/80 text-[16px] font-[400] font-['Figtree'] mt-4">

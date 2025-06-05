@@ -107,7 +107,7 @@ const SectionTwo = () => {
 
           {/* Pagination */}
           <div className="mb-20 mt-2 flex justify-center lg:justify-end w-full">
-            <div className="w-auto min-w-[300px] h-[40px] rounded-[10px] font-Archivo flex items-center justify-between px-3 bg-[#292E25] gap-5">
+            <div className="w-auto min-w-[300px] h-[40px] rounded-[10px] font-Archivo flex items-center justify-center px-3 bg-[#292E25] gap-5">
               <img
                 src={right_arrow}
                 alt="Previous"

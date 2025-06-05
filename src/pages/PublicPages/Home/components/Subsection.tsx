@@ -95,7 +95,10 @@ const Sub_section = () => {
                         {card.Title}
                       </p>
                       <p className="md:text-[14px] text-[10px] px-[2px] font-[400] font-['Figtree'] text-[#333333]">
-                        {card.Description}
+                        {card.Description?.split(" ").slice(0, 3).join(" ") +
+                          (card.Description?.split(" ").length > 3
+                            ? "..."
+                            : "")}
                       </p>
                       <p className="text-[#794316] text-[16px] font-[900] font-['Figtree']">
                         {"$" + card.Price + ".00"}
