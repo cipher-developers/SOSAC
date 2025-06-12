@@ -54,17 +54,21 @@ const Navbar = () => {
           </div>
           {/* Desktop Actions */}
           <div className="hidden lg:flex items-center gap-[15px]">
-            <div>
-              <img src={Group} alt="" className="h-[5px] sm:h-8 w-[25px]" />
-            </div>
+            <Link to="/cart">
+              <div>
+                <img src={Group} alt="" className="h-[5px] sm:h-8 w-[25px]" />
+              </div>
+            </Link>
             <Link to="/contactus" className="">
               <button className="w-[120px] h-[40px] rounded-[10px] hover:cursor-pointer border border-solid border-white text-[#fff] font-Archivo">
                 Contact Us
               </button>
             </Link>
-            <button className="w-[120px] h-[40px] rounded-[10px] border border-solid bg-[#CBAF7C] text-[#223422] font-Archivo">
-              SignUp
-            </button>
+            <Link to="/register">
+              <button className="w-[120px] h-[40px] rounded-[10px] border border-solid bg-[#CBAF7C] text-[#223422] font-Archivo">
+                SignUp
+              </button>
+            </Link>
           </div>
           {/* Hamburger for mobile/ipad (up to lg) */}
           <button

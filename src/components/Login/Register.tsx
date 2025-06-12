@@ -1,6 +1,6 @@
 import { UsersPermissionsAuthService } from "@generated/index";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 const RegisterForm = () => {
@@ -120,13 +120,15 @@ const RegisterForm = () => {
             >
               Register
             </button>
-            <button
-              type="button"
-              onClick={handleCancel}
-              className="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-6 rounded-lg transition duration-200"
-            >
-              Cancel
-            </button>
+            <Link to="/">
+              <button
+                type="button"
+                onClick={handleCancel}
+                className="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-6 rounded-lg transition duration-200"
+              >
+                Cancel
+              </button>
+            </Link>
           </div>
         </form>
       </div>

@@ -1,6 +1,5 @@
 import header_top_img from "@/assets/Ellipse 1.svg";
 import arrow_icon from "../../../assets/Blog-details_img/Group 19.png";
-import fst_image from "@/assets/LandingPage/product-4.png";
 import bottom_top_img from "../../../assets/ProductDetails/Ellipse 2.svg";
 import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -35,6 +34,18 @@ const SectionOne = () => {
   }, [id]);
 
   // console.log(product);
+
+  const handleCartdata = () => {
+    const existingCart = JSON.parse(localStorage.getItem("cartitem") || "[]");
+
+    if (product) {
+      const updatedCart = [...existingCart, product];
+      localStorage.setItem("cartitem", JSON.stringify(updatedCart));
+      toast.success("Item added to cart");
+    } else {
+      toast.error("Product not loaded yet");
+    }
+  };
 
   return (
     <>
@@ -135,9 +146,14 @@ const SectionOne = () => {
                   ))}
                 </div>
                 <div className="w-full lg:w-[560px] flex flex-col gap-3 text-center pt-10">
-                  <p className="border w-full rounded-xl text-[16px] p-2 z-50 font-['Figtree'] bg-[#CBAF7C] text-[#020402]">
-                    Add to Cart
-                  </p>
+                  <Link to={`/cart`}>
+                    <p
+                      className="border w-full rounded-xl text-[16px] p-2 z-50 font-['Figtree'] bg-[#CBAF7C] text-[#020402]"
+                      onClick={handleCartdata}
+                    >
+                      Add to Cart
+                    </p>
+                  </Link>
                   <p className="border font-['Figtree'] text-[15px] w-full z-50 rounded-xl p-2 text-[#CBAF7C]">
                     Buy now
                   </p>

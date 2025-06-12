@@ -6,6 +6,7 @@ import { Navigate } from "react-router-dom";
 import Home from "./pages/PublicPages/Home/Home";
 import Register from "./components/Login/Register";
 import Login from "./components/Login/Login";
+import CartPage from "./components/Cartpage";
 const About = lazy(() => import("./pages/PublicPages/About/About"));
 const Product = lazy(() => import("./pages/PublicPages/Products/Product"));
 const Blog = lazy(() => import("./pages/PublicPages/Blog/Blog"));
@@ -53,8 +54,9 @@ const routes = (): RouteConfig[] => [
   { path: "contactus", element: withSuspense(<ContactUs />) },
   { path: "sustainability", element: withSuspense(<Sustainability />) },
   { path: "wholesale", element: withSuspense(<WholeSale />) },
-  { path: "Register", element: withSuspense(<Register />) },
+  { path: "register", element: withSuspense(<Register />) },
   { path: "login", element: withSuspense(<Login />) },
+  { path: "cart", element: withSuspense(<CartPage />) },
 ];
 
 export default routes;
