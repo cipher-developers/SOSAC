@@ -1,41 +1,53 @@
-import icon1 from "../../../assets/About_img/icon1.svg";
-import icon2 from "../../../assets/About_img/Icon2.svg";
-import icon3 from "../../../assets/About_img/Icon3.svg";
-import icon4 from "../../../assets/About_img/icon4.svg";
-import icon5 from "../../../assets/About_img/icon5.svg";
-import icon6 from "../../../assets/About_img/Icon6.svg";
-
+import banner2 from "../../../assets/About_img/banner2.png";
 const SectionThree = () => {
   return (
     <>
-      <div className="w-full min-h-[60vh] bg-[#292E25] text-white pb-20">
-        <div className="flex flex-col items-center justify-center gap-10 max-w-[1280px] mx-auto px-4 sm:px-6">
-          <p className="text-[8vw] sm:text-[38px] md:text-[46px] lg:text-[46px] text-[#CE9B33] font-[700] font-['Averia'] text-center mt-8">
-            <span className="text-[#CBAF7C]"> Guardians of the</span> Land
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
-            {[
-              { icon: icon1, label: "Reforestation efforts" },
-              { icon: icon2, label: "Zero-waste production" },
-              { icon: icon3, label: "Fair Trade certified" },
-              { icon: icon4, label: "Organic sourcing" },
-              { icon: icon5, label: "Eco-friendly distillation" },
-              { icon: icon6, label: "Local conservation partnerships" },
-            ].map((item, idx) => (
-              <div
-                key={idx}
-                className="w-full max-w-[413px] h-[180px] sm:h-[200px] bg-[#CBAF7C] rounded-2xl flex flex-col justify-center  items-center lg:items-start p-4 lg:p-0 lg:px-4 space-y-4 mx-auto"
-              >
-                <img
-                  src={item.icon}
-                  alt={item.label}
-                  className="w-12 h-12 object-contain mx-auto lg:mx-0"
-                />
-                <p className="text-[5vw] sm:text-[18px] md:text-[24px] font-[500] font-['Figtree'] text-black text-center">
-                  {item.label}
-                </p>
-              </div>
-            ))}
+      <div className="max-w-6xl w-full mx-auto p-4 md:p-8">
+        <div className="bg-white rounded-3xl shadow-lg overflow-hidden md:flex">
+          <div className="md:w-1/2 relative">
+            <div className="p-8 relative z-10">
+              <img
+                alt="A young Somali child smiling while putting chocolate sprinkles on cupcakes."
+                className="rounded-3xl w-full h-full object-cover shadow-xl"
+                src={banner2}
+              />
+            </div>
+          </div>
+          <div className="md:w-3xl bg-[#F5F1EC] p-8 md:p-12 lg:p-16 flex flex-col justify-center">
+            <div className="text-left">
+              <p className="text-sm font-semibold text-gray-500 tracking-widest mb-4">
+                OUR VISION
+              </p>
+              <h1 className="text-4xl md:text-5xl font-bold text-gray-800">
+                Empowered <span className="text-[#C8A98A]">Somali</span>
+              </h1>
+              <h1 className="text-4xl md:text-5xl font-bold text-gray-800 mb-8">
+                Communities
+              </h1>
+              <p className="text-gray-600 mb-8 leading-relaxed">
+                We envision a Somalia where every individual has access to basic
+                necessities, education, and opportunities for self-reliance. By
+                fostering local leadership and global partnerships, we aim to
+                break cycles of poverty and conflict.
+              </p>
+              <ul className="space-y-4 text-gray-600">
+                <li className="flex items-start">
+                  <span className="text-[#C8A98A] mr-3 mt-1">•</span>
+                  <span>
+                    Children and adults alike benefit from inclusive education
+                    programs (e.g., "4,200+ children enrolled"), fostering
+                    skills for self-reliance and leadership.
+                  </span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-[#C8A98A] mr-3 mt-1">•</span>
+                  <span>
+                    Partnerships with global institutions amplify local
+                    knowledge, bridging gaps in resources and expertise.
+                  </span>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>

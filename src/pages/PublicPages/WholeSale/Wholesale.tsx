@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar/Navbar";
+import Navbar from "@/components/Navbar/Navbarbbb";
 import Banner from "./Components/Banner";
 import Ethicaloil from "./Components/Ethicaloil";
 import Ourvalue from "./Components/Ourvalue";
@@ -22,11 +22,10 @@ const Wholesale: React.FC = () => {
       <Inquiryform />
       <Companylogos />
       <Benefits />
-          <EthicalSource />
-          <div className="bg-[#292E25] pt-16">
-              
-      <Testimonal />
-          </div>
+      <EthicalSource />
+      <div className="bg-[#292E25] pt-16">
+        <Testimonal />
+      </div>
       <Footer />
     </>
   );

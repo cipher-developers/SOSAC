@@ -1,4 +1,4 @@
-import Navbar from "../../../components/Navbar/Navbar";
+import Navbar from "../../../components/Navbar/Navbarbbb";
 import Testmonial from "@/pages/PublicPages/Home/components/Testimonial";
 import Footer from "../Home/components/Footer";
 import SectionOne from "./SectionOne";

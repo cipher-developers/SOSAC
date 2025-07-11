@@ -1,26 +1,26 @@
-import mapBackground from "../../../assets/About_img/mapBackground.svg";
+// import mapBackground from "../../../assets/About_img/mapBackground.svg";
 
 const SectionSix = () => {
   return (
     <>
-      <div className="w-full relative bg-[#292E25] px-4 py-10 sm:py-16 md:py-20 lg:p-20">
-        <img
-          src={mapBackground}
-          className="w-full h-full object-cover absolute top-0 left-0 z-0"
-          alt="Map Background"
-        />
-        
-        <div className="flex items-center justify-center text-center w-full h-full relative z-10">
-          <p className="text-[7vw] font-averia sm:text-[32px] md:text-[40px] lg:text-[60px] font-[400] font-['Averia'] text-white w-full max-w-6xl mx-auto leading-tight">
-        To share{" "}
-        <span className="text-[#CE9B33]">
-          Somalia’s sacred frankincense
-        </span>{" "}
-        with the world while uplifting the communities who sustain it. A
-        future where global wellness
-        <span className="text-[#CBAF7C]"> honors cultural roots</span> and
-        ecological balance.
-          </p>
+      <div className="w-[80%] mx-auto">
+        <div className="relative rounded-xl overflow-hidden h-[300px]">
+          <img
+            alt="A person in a green shirt planting a small tree in reddish-brown soil. The shirt has text 'SOSAC SOMALI' on it."
+            className="w-full h-full object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJO-_j_2zhvjdSoXz12aS8FtOeYbXf-Fg2M85YTUhizsPvegTHidrKzl_P5OSbYPjYod--vWwSRAKwWjqwDDnIAumibrvBqG-d0y3jZCTmiGKfEthJKaHqpozOTOIcgnOx1Ni3B1ya3oelkFOH-iOsAaZyw0lb0PI4XPKU-41a97PVby-HbJAxarn8vgnfoYDwySlRdM_ufLjjNGoW2V8CYAF2G_PVM1CBUAfFB_CXBeqRrycPj8zDeLJ3rI536SwhdU8QG9rTtL8"
+          />
+          <div className="absolute inset-0  bg-opacity-30 flex flex-col items-center justify-center text-white text-center p-4">
+            <h1 className="text-3xl font-bold leading-tight">
+              Change a Life with
+              <br />
+              Just One Click
+            </h1>
+            <div className="w-48 h-px bg-blue-400 my-4" />
+            <p className="text-sm">
+              100% of your donation funds direct community projects in Somalia
+            </p>
+          </div>
         </div>
       </div>
     </>

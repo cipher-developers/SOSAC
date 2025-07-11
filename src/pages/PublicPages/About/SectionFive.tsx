@@ -1,28 +1,77 @@
-import BannerImg from "@/assets/About_img/BannerFive1.png";
+// import BannerImg from "@/assets/About_img/BannerFive1.png";
+import icon from "../../../assets/About_img/Icon.png";
+import icon1 from "../../../assets/About_img/Icon (1).png";
+import icon2 from "../../../assets/About_img/Icon (2).png";
+import icon3 from "../../../assets/About_img/Icon (3).png";
+import icon4 from "../../../assets/About_img/award.png";
+import icon5 from "../../../assets/About_img/battery.png";
+import icon6 from "../../../assets/About_img/award.png";
 
 const SectionFive = () => {
   return (
     <>
-      <div className="relative w-full">
-        <img src={BannerImg} alt="" className="w-full object-cover" />
-        <div
-          className="absolute inset-0 flex flex-col justify-end"
-          style={{
-            background:
-              "radial-gradient(113.48% 113.61% at 60.06% -33.17%, rgba(0, 0, 0, 0) 70.3%, rgba(10, 35, 9, 0.6) 100%)",
-          }}
-        >
-          <div className="w-[90%] max-w-[900px] ml-4  md:ml-6 mb-4 lg:mb-8 md:mb-10 text-white px-2 md:px-4">
-            <p className="text-lg lg:text-[42px] font-[700] font-['Averia']">
-              The Hands Behind the Oil
-            </p>
-            <p className="text-xs lg:text-[24px] font-[400] font-['Figtree'] mt-2 md:mt-4">
-              Spotlight on harvesters with quotes and stats on fair wages and{" "}
-              <span className="hidden md:inline">
-                <br />
+      <div className="container mx-auto px-4 py-16">
+        <div className="text-center">
+          <h1 className="text-4xl font-bold text-gray-800 mb-4">
+            Why Support Us
+          </h1>
+          <p className="text-gray-600 max-w-3xl mx-auto">
+            Every euro you donate goes directly to our projects in Somalia. We
+            minimize administrative costs by working with on-the-ground teams,
+            ensuring your support reaches those who need it most.
+          </p>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-[#99745526] p-6 rounded-lg text-center">
+            <div className="flex justify-center items-center mb-4">
+              <span className="material-icons text-brown-400 text-4xl">
+                <img src={icon} alt="" />
               </span>
-              community impact. 90% of our team are women-led households.
-            </p>
+            </div>
+            <p className="text-gray-700">Empowering local communities.</p>
+          </div>
+          <div className="bg-[#99745526] p-6 rounded-lg text-center">
+            <div className="flex justify-center items-center mb-4">
+              <span className="material-icons text-brown-400 text-4xl">
+                <img src={icon1} alt="" />
+              </span>
+            </div>
+            <p className="text-gray-700">Sustainable and long-term projects.</p>
+          </div>
+          <div className="bg-[#99745526] p-6 rounded-lg text-center">
+            <div className="flex justify-center items-center mb-4">
+              <span className="material-icons text-brown-400 text-4xl">
+                <img src={icon2} alt="" />{" "}
+              </span>
+            </div>
+            <p className="text-gray-700">Transparent operations and updates.</p>
+          </div>
+        </div>
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-[#99745526] p-6 rounded-lg text-center">
+            <div className="flex justify-center items-center mb-4">
+              <span className="material-icons text-brown-400 text-4xl">
+                <img src={icon3} alt="" />{" "}
+              </span>
+            </div>
+            <p className="text-gray-700">Empowering local communities.</p>
+          </div>
+          <div className="bg-[#99745526] p-6 rounded-lg text-center">
+            <div className="flex justify-center items-center mb-4">
+              <span className="material-icons text-brown-400 text-4xl">
+                <img src={icon4} alt="" />{" "}
+              </span>
+            </div>
+            <p className="text-gray-700">Sustainable and long-term projects.</p>
+          </div>
+          <div className="bg-[#99745526] p-6 rounded-lg text-center">
+            <div className="flex justify-center items-center mb-4">
+              <span className="material-icons text-brown-400 text-4xl">
+                <img src={icon5} alt="" />{" "}
+              </span>
+            </div>
+            <p className="text-gray-700">Transparent operations and updates.</p>
           </div>
         </div>
       </div>

@@ -1,10 +1,10 @@
-import back_mask1 from "../../../../assets/mask1.svg";
-import back_mask2 from "../../../../assets/mask2.svg";
-import back_mask3 from "../../../../assets/Mask group.svg";
-import back_mask4 from "../../../../assets/mask4.svg";
-import protation from "../../../../assets/protection.svg";
-import Leaf from "../../../../assets/leaf.svg";
-import vector from "../../../../assets/Vector.svg";
+// import back_mask1 from "../../../../assets/mask1.svg";
+// import back_mask2 from "../../../../assets/mask2.svg";
+// import back_mask3 from "../../../../assets/Mask group.svg";
+// import back_mask4 from "../../../../assets/mask4.svg";
+// import protation from "../../../../assets/protection.svg";
+// import Leaf from "../../../../assets/leaf.svg";
+// import vector from "../../../../assets/Vector.svg";
 
 const Allnatural = () => {
   return (
@@ -28,9 +28,9 @@ const Allnatural = () => {
             {/* Card 1 */}
             <div className="w-[90vw] max-w-[350px] h-[330px] border border-[#41682C4D] rounded-3xl flex flex-col items-center justify-center text-center p-4 relative">
               <div className="relative w-full flex items-center justify-center">
-                <img src={back_mask1} alt="Back Mask" />
+                <img src="" alt="Back Mask" />
                 <img
-                  src={Leaf}
+                  src=""
                   alt="Harvesting Icon"
                   className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
                 />
@@ -48,9 +48,9 @@ const Allnatural = () => {
             {/* Card 2 */}
             <div className="w-[90vw] max-w-[350px] h-[330px] border border-[#41682C4D] rounded-3xl flex flex-col items-center justify-center text-center p-4 relative">
               <div className="relative w-full flex items-center justify-center">
-                <img src={back_mask2} alt="Back Mask" />
+                <img src="" alt="Back Mask" />
                 <img
-                  src={protation}
+                  src=""
                   alt="Fair Trade Icon"
                   className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
                 />
@@ -68,9 +68,9 @@ const Allnatural = () => {
             {/* Card 3 */}
             <div className="w-[90vw] max-w-[350px] h-[330px] border border-[#41682C4D] rounded-3xl flex flex-col items-center justify-center text-center p-4 relative">
               <div className="relative w-full flex items-center justify-center">
-                <img src={back_mask3} alt="Back Mask" />
+                <img src="" alt="Back Mask" />
                 <img
-                  src={Leaf}
+                  src=""
                   alt="Zero Waste Icon"
                   className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
                 />
@@ -87,9 +87,9 @@ const Allnatural = () => {
             {/* Card 4 */}
             <div className="w-[90vw] max-w-[350px] h-[330px] border border-[#41682C4D] rounded-3xl flex flex-col items-center justify-center text-center p-4 relative">
               <div className="relative w-full flex items-center justify-center">
-                <img src={back_mask4} alt="Back Mask" />
+                <img src="" alt="Back Mask" />
                 <img
-                  src={vector}
+                  src=""
                   alt="Cultural Preservation Icon"
                   className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
                 />

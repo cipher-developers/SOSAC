@@ -1,15 +1,6 @@
-import header_shop_arrow from "../../../../assets/east.svg";
-// import blog_1 from "@/assets/blog1.png";
-// import blog_2 from "@/assets/blog2.png";
-// import blog_3 from "@/assets/blog3.jpg";
-import { Link } from "react-router-dom";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
-import { useEffect, useState } from "react";
-import { Blog, BlogService } from "@generated/index";
-import { toast } from "react-toastify";
+import right_arrow from "../../../../assets/Dashboard/leftt.png";
+import left_arrow from "../../../../assets/Dashboard/arrow.png";
+import header_shop_arrow from "../../../../assets/Dashboard/arrow-right.png";
 
 // const blogCards = [
 //   {
@@ -51,105 +42,114 @@ import { toast } from "react-toastify";
 // ];
 
 const ThirdSubsection = () => {
-  const [blog, setBlog] = useState<Blog[]>([]);
-
-  useEffect(() => {
-    BlogService.getBlogs(
-      undefined,
-      undefined,
-      undefined,
-      undefined,
-      undefined,
-      undefined,
-      undefined,
-      "*"
-    )
-      .then((res) => {
-        if (res.data?.length) {
-          setBlog(res.data);
-        }
-      })
-      .catch(() => toast.error("Failed to fetch blogs"));
-  }, []);
-
-  console.log(blog);
   return (
-    <div className="bg-[#292E25] ">
-      <div className="bg-[#CBAF7C] w-full py-16 flex flex-col items-center rounded-t-[80px] ">
-        {/* Top Text Section */}
-        <div className="text-center mb-10">
-          <p className="text-[20px] font-[400] font-['Figtree'] text-[#223422]">
-            BLOGS
-          </p>
-          <p className="text-[46px] text-[#794316] font-[700] font-['Averia']">
-            RELATED TOPICS
-          </p>
+    <>
+      <div className="container mx-auto px-4 py-12">
+        <div className="flex justify-between items-start mb-12">
+          <div>
+            <p className="text-sm font-medium text-gray-500 mb-2">— News</p>
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-800 leading-tight">
+              Latest News &amp; <br />
+              Updates
+            </h1>
+          </div>
+          <div className="hidden md:flex items-center space-x-3">
+            <button className="bg-white border border-gray-300 rounded-full p-3 text-gray-600 hover:bg-gray-100 transition">
+              <span className="material-icons">
+                <img src={right_arrow} alt="" />
+              </span>
+            </button>
+            <button className="bg-[#A78A7F] text-white rounded-full p-3 hover:bg-[#93756b] transition">
+              <span className="material-icons">
+                <img src={left_arrow} alt="" />
+              </span>
+            </button>
+          </div>
         </div>
-
-        {/* Blog Cards Swiper */}
-        <div className="w-full flex flex-col items-center justify-center mb-10">
-          <Swiper
-            modules={[Pagination]}
-            slidesPerView={1}
-            loop={true}
-            spaceBetween={10}
-            breakpoints={{
-              400: { slidesPerView: 1 },
-              768: { slidesPerView: 2 },
-              1080: { slidesPerView: 2.75 },
-            }}
-            pagination={{
-              clickable: true,
-              el: ".blog-swiper-pagination",
-            }}
-            className="w-full "
-          >
-            {blog.map((card, idx) => (
-              <SwiperSlide
-                key={idx}
-                className="flex justify-center px-4 lg:px-0"
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
+            <img
+              alt="Children gathering around a water source"
+              className="w-full h-56 object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY1qvMRsOroktfrRKVRWhYVlgCeV6n2rwQikaJpow26AWZbO_wW4E-gX9diNk7-g4hN6W8K67SItOSl_kaoxnPf3wd-8lGEA-51c0k9Bb5-lDqi1uC1wbnm0kTtOpW01eKuxu_NtiZ8PIE6lz65ePqeO14ELoye2S4JSON1Pu1rs0UIfR0JUROioWs8DwsFdTApqL50UUOKf9X4l9hMHOjxUu5fzgCFGiMS3DVBFCxhLiNjPsyccs7CKrSkHsa1hZMKAbtbQogahY"
+            />
+            <div className="p-6">
+              <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                New Community Well Opens in Baidoa
+              </h3>
+              <p className="text-gray-600 mb-4">
+                Providing Clean Water to 500+ Families
+              </p>
+              <a
+                className="inline-flex items-center text-sm font-medium text-gray-700 border border-gray-300 rounded-full px-4 py-2 hover:bg-gray-100 transition"
+                href="#"
               >
-                <Link to={`/blog/`} className="w-full ">
-                  <div className="bg-[#CBAF7C] lg:ml-10   rounded-[24px] flex flex-col p-0 shadow-none">
-                    <img
-                      src={
-                        // @ts-ignore
-
-                        import.meta.env.VITE_APP_API_BASE_URL +
-                        card?.blogimg?.url
-                      }
-                      alt="Blog-images"
-                      className="rounded-[24px] w-full lg:w-[486px] h-[290px] object-cover"
-                    />
-                    <div className=" py-4 flex flex-col gap-2 min-h-[140px] lg:w-[486px] text-left">
-                      <h2 className="text-[18px] md:text-[20px] font-[700] font-['Figtree'] text-[#292E25] mb-1">
-                        {card.Title}
-                      </h2>
-                      <p className="text-[#292E25] text-[18px] font-['Figtree'] font-[500] mb-1">
-                        {card.Description}
-                      </p>
-                      <p className="text-[#292E25] text-[16px] font-['Figtree'] font-[400] opacity-70">
-                        {card.publishedAt}
-                      </p>
-                    </div>
-                  </div>
-                </Link>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-          {/* Custom pagination dots must be outside Swiper */}
-          <div className="blog-swiper-pagination flex justify-center mt-6"></div>
+                <span className="material-icons text-base mr-2">
+                  <img src={header_shop_arrow} alt="" />
+                </span>
+                Read More
+              </a>
+            </div>
+          </div>
+          <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
+            <img
+              alt="A health worker examining a child"
+              className="w-full h-56 object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFB90tuOvssn_9Do77Sw0gQkJT2cgLJNaxRbcascFVT6mASV70Tzlk3iPEIYrtLSnhNlG_moL5FY6kA26UimB2pUqoSe8S3vhR0BDAW1ihAoDLPOE_vvGW698VlbgHE6h5styXdImyE79gzhigsUjCBauJVU4GY3PVkWoT9CsHxbVL5QvzYBOBZFBGBQjQ1i0GzXby1OrH5A_pVtc5fkv8D0vkFFkm01n-besA0NvEY80OjhD2WoDCDVrD6vZMBYUtf9T0byUzKEc"
+            />
+            <div className="p-6">
+              <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                SOSAC Partners with UNDP for Climate Resilience
+              </h3>
+              <p className="text-gray-600 mb-4">
+                Expanding Sustainable Farming....
+              </p>
+              <a
+                className="inline-flex items-center text-sm font-medium text-gray-700 border border-gray-300 rounded-full px-4 py-2 hover:bg-gray-100 transition"
+                href="#"
+              >
+                <span className="material-icons text-base mr-2">
+                  <img src={header_shop_arrow} alt="" />
+                </span>{" "}
+                Read More
+              </a>
+            </div>
+          </div>
+          <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300">
+            <img
+              alt="Excited children in a classroom setting"
+              className="w-full h-56 object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY1qvMRsOroktfrRKVRWhYVlgCeV6n2rwQikaJpow26AWZbO_wW4E-gX9diNk7-g4hN6W8K67SItOSl_kaoxnPf3wd-8lGEA-51c0k9Bb5-lDqi1uC1wbnm0kTtOpW01eKuxu_NtiZ8PIE6lz65ePqeO14ELoye2S4JSON1Pu1rs0UIfR0JUROioWs8DwsFdTApqL50UUOKf9X4l9hMHOjxUu5fzgCFGiMS3DVBFCxhLiNjPsyccs7CKrSkHsa1hZMKAbtbQogahY"
+            />
+            <div className="p-6">
+              <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                From Student to Teacher: Amina's Journey
+              </h3>
+              <p className="text-gray-600 mb-4">
+                How Education Programs Transform Lives
+              </p>
+              <a
+                className="inline-flex items-center text-sm font-medium text-gray-700 border border-gray-300 rounded-full px-4 py-2 hover:bg-gray-100 transition"
+                href="#"
+              >
+                <span className="material-icons text-base mr-2">
+                  <img src={header_shop_arrow} alt="" />
+                </span>{" "}
+                Read More
+              </a>
+            </div>
+          </div>
         </div>
-
-        {/* Button */}
-        <Link to={"/blog"}>
-          <button className="w-[240px] h-[56px] bg-[#794316] text-[#CBAF7C] rounded-[10px] font-Archivo flex items-center justify-center gap-2  text-[20px] font-['Figtree'] hover:cursor-pointer">
-            Explore More
-            <img src={header_shop_arrow} alt="" />
+        <div className="flex md:hidden items-center space-x-3 mt-8 justify-center">
+          <button className="bg-white border border-gray-300 rounded-full p-3 text-gray-600 hover:bg-gray-100 transition">
+            <span className="material-icons">arrow_back</span>
           </button>
-        </Link>
+          <button className="bg-[#A78A7F] text-white rounded-full p-3 hover:bg-[#93756b] transition">
+            <span className="material-icons">arrow_forward</span>
+          </button>
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

@@ -1,188 +1,143 @@
-// import fst_image from "../../../../assets/p4.svg";
+import one_image from "../../../../assets/Subsection/Pictures1.png";
+import two_image from "../../../../assets/Subsection/Pictures2.png";
+import three_image from "../../../../assets/Subsection/Pictures3.png";
+import four_image from "../../../../assets/Subsection/Pictures4.png";
+import five_image from "../../../../assets/Subsection/Pictures5.png";
 
-import header_shop_arrow from "../../../../assets/east.svg";
-import arrow from "@/assets/About_img/east (2).svg";
-import banner_img from "../../../../assets/About_img/green-glass-serum-bottles-with-dropper-on-white-ba-2024-12-06-10-44-00-utc (1).png";
-import { Star } from "lucide-react";
-import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { Product, ProductService } from "@generated/index";
-import { toast } from "react-toastify";
+import five_imagess from "./assets/Subsection/Pictures5.png";
 
 const Sub_section = () => {
-  const [products, setProducts] = useState<Product[]>([]);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    ProductService.getProducts(
-      undefined, // sort
-      true, // paginationWithCount
-      undefined, // paginationPage
-      undefined, // paginationPageSizes
-      undefined, // paginationStart
-      4, // paginationLimit
-      undefined,
-      "*"
-    )
-      .then((el) => {
-        if (el.data?.length) {
-          setProducts(el.data);
-        }
-      })
-      .catch(() => toast.error("Faild to fetch API"));
-
-    return () => {};
-  }, []);
-  // console.log(products);
-
   return (
     <>
-      <div className="bg-[#292E25] w-full h-auto">
-        <div className="w-full h-full flex flex-col items-center justify-center pt-[40px]">
-          {/* Section Title */}
-          <div className="lg:w-[500px] w-full h-auto lg:h-[110px] lg:mb-[-40px] mb-10  ">
-            <p className="text-center text-[20px] font-[400] font-['Figtree'] text-[#CBAF7C]">
-              PRODUCTS
-            </p>
-            <p className="lg:text-[46px] text-2xl font-[700] font-['Averia'] text-center text-[#CBAF7C]">
-              Premium
-              <span className="text-[#CE9B33] font-['Averia'] Serif Libre ">
-                {" "}
-                Frankincense Essential Oil
-              </span>
-            </p>
-          </div>
-          {/* Product Cards */}
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 w-[90%]">
-            {products && products.length > 0 ? (
-              products.map((card, idx) => (
-                <Link
-                  to={`/product-detail/${card.documentId}`}
-                  key={idx}
-                  className="relative flex flex-col items-center lg:mt-24 "
-                >
-                  <img
-                    className="w-full max-w-[308px] h-[400px] object-cover rounded-2xl"
-                    src={
-                      // @ts-ignore
-                      card?.productimage?.url
-                        ? import.meta.env.VITE_APP_API_BASE_URL +
-                          card?.productimage?.url
-                        : ""
-                    }
-                    alt="Product image"
-                  />
-                  <div className="w-[90%] max-w-[280px] max-h-[155px] bg-white rounded-3xl shadow-md flex flex-col items-center mt-[-40px] mb-4">
-                    <div className="flex items-center justify-center mt-2 md:mt-4 ">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          size={window.innerWidth < 640 ? 14 : 18}
-                          fill={
-                            card.Rating && i < card.Rating ? "#FFC94A" : "none"
-                          }
-                          color="#FFC94A"
-                          strokeWidth={1}
-                        />
-                      ))}
-                      <p className="ml-1 text-[12px] text-[#A0A0A0]">
-                        {"(" + card.Rating + ")"}
-                      </p>
-                    </div>
-                    <div className="flex flex-col items-center justify-center space-y-2 text-center px-4 py-2">
-                      <p className="md:text-[20px] text-[12px] font-[700] font-['Averia']">
-                        {card.Title}
-                      </p>
-                      <p className="md:text-[14px] text-[10px] px-[2px] font-[400] font-['Figtree'] text-[#333333]">
-                        {card.Description?.split(" ").slice(0, 3).join(" ") +
-                          (card.Description?.split(" ").length > 3
-                            ? "..."
-                            : "")}
-                      </p>
-                      <p className="text-[#794316] text-[16px] font-[900] font-['Figtree']">
-                        {"$" + card.Price + ".00"}
-                      </p>
-                    </div>
-                  </div>
-                </Link>
-              ))
-            ) : (
-              <div className="col-span-2 lg:col-span-4 flex items-center justify-center min-h-[400px]">
-                <p className="text-center text-[20px] font-[500] font-['Figtree'] text-white">
-                  Products not available at the moment.
-                </p>
-              </div>
-            )}
-          </div>
-
-          {/* Explore More Button */}
-          <div>
-            <Link
-              to={"/product"}
-              className="w-[217px] h-[56px] bg-[#CBAF7C] text-[#223422] text-[20px] font-[400] px-4 rounded-[10px] md:mt-10 mt-[8px] mb-[24px] lg:mb-0 font-['Figtree'] top-[16px] flex items-center justify-around hover:cursor-pointer"
-            >
-              Explore More
-              <img src={arrow} alt="" className="object-cover" />
-            </Link>
-          </div>
-          {/* Responsive image/text section */}
-          <div className="mt-[30px] flex flex-col mb-4 lg:mb-0 md:flex-row items-center overflow-hidden w-[90%] lg:py-20">
-            <div className="flex flex-col md:flex-row !overflow-hidden items-center justify-center lg:items-stretch lg:justify-between w-full">
-              {/* Image section: responsive width/height and rounded corners */}
-              <div className="w-full md:w-[45%] flex !overflow-hidden justify-center md:justify-end">
-                <img
-                  style={{ overflow: "hidden" }}
-                  src={banner_img}
-                  alt=""
-                  className="
-                   !overflow-hidden
-                    w-full
-                    md:mt-1
-                    lg:mt-0
-                    min-h-[200px]
-                    md:h-[420px] lg:h-[520px]
-                    rounded-t-2xl
-                    sm:rounded-l-none
-                    md:rounded-l-4xl
-                    md:rounded-t-none
-                    object-cover
-                    
-                  "
-                />
-              </div>
-              {/* Text section: responsive width/height and rounded corners */}
-              <div
-                className="
-                  w-full md:w-[55%]
-                  bg-[#CBAF7C]
-                  px-4 md:pl-16 md:pr-6
-
-                  rounded-b-2xl
-                  sm:rounded-b-none
-                  md:rounded-r-4xl
-                  flex flex-col justify-center md:gap-y-2 md:pb-2 md:pt-2 md:mt-3 lg:mt-0  lg:mb-0 lg:gap-y-6 mb-2 lg:py-12 lg:pb-24 py-8 md:py-0
-                  min-h-[200px] md:h-[420px] lg:h-[520px]
-                "
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className=" pt-6">
+          <div className="flex justify-between items-start flex-wrap">
+            <div className="w-full md:w-1/2 mb-6 md:mb-0">
+              <h1 className="text-6xl font-bold text-gray-800">
+                Featured Project
+              </h1>
+              <h2 className="text-6xl font-light text-gray-500">Spotlight</h2>
+            </div>
+            <div className="w-full md:w-1/3 md:text-left m-auto">
+              <p className="text-gray-600 mb-4 max-w-md">
+                An agricultural initiative empowering Somali farmers with
+                sustainable practices.
+              </p>
+              <a
+                className="inline-flex  items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-gray-700 bg-[#D5C0A9] hover:bg-gray-300 transition-colors"
+                href="#"
               >
-                <p className="text-[5vw] md:text-[22px] lg:text-[58px] lg:mt-4  w-full font[700] md:w-[548px] font-['Averia'] leading-tight">
-                  Rooted in
-                  <span className="text-[#794316]"> Somali Tradition </span>
-                </p>
-                <p className="text-[3vw] md:text-[18px] lg:text-[24px] font-[500] font-['Figtree'] text-[#223422]">
-                  For centuries, Somali harvesters have carefully collected
-                  frankincense resin using methods passed down through
-                  generations. This sacred tradition is at the heart of Lubaan
-                  Roots.
-                </p>
-                <Link
-                  to={"/product"}
-                  className="lg:w-[80vw] w-[100%] max-w-[217px] h-[56px] mt-6 bg-[#794316] text-[#CBAF7C] rounded-[10px] font-['Figtree'] flex items-center justify-center gap-2 hover:cursor-pointer"
+                View More
+                <svg
+                  aria-hidden="true"
+                  className="ml-2 -mr-1 h-5 w-5"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  Explore Our Oil
-                  <img src={header_shop_arrow} alt="" className="w-4 h-4" />
-                </Link>
+                  <path
+                    clipRule="evenodd"
+                    d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+                    fillRule="evenodd"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="mt-12 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
+          <div className="relative rounded-2xl overflow-hidden col-span-1 lg:row-span-1">
+            <img
+              alt="Woman selling produce at a market"
+              className="w-full h-full object-cover"
+              src="../../../../assets/Subsection/Pictures1.png"
+            />
+            <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col justify-end p-6">
+              <h3 className="text-white text-2xl font-bold text-shadow-custom">
+                Harvest Artists
+              </h3>
+              <p className="text-white text-sm text-shadow-custom mt-1">
+                An agricultural initiative empowering Somali farmers with
+                sustainable practices
+              </p>
+            </div>
+          </div>
+          <div className="relative rounded-2xl overflow-hidden col-span-1 lg:col-span-1 lg:row-span-2">
+            <img
+              alt="Blurry image of a person filling a bucket with water"
+              className="w-full h-full object-cover"
+              src={two_image}
+            />
+            <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-6">
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-24 h-24 bg-white bg-opacity-20 rounded-full flex items-center justify-center backdrop-blur-sm border border-white border-opacity-30">
+                  <svg
+                    className="h-10 w-10 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M5 10l7-7m0 0l7 7m-7-7v18"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                    />
+                  </svg>
+                </div>
               </div>
+              <h3 className="text-white text-2xl font-bold text-shadow-custom">
+                Water for Life
+              </h3>
+              <p className="text-white text-sm text-shadow-custom mt-1">
+                Bringing Clean Water to Drought-Affected Communities
+              </p>
+            </div>
+          </div>
+          <div className="relative rounded-2xl overflow-hidden col-span-1 lg:row-span-1">
+            <img
+              alt="Green landscape with trees in Somalia"
+              className="w-full h-full object-cover"
+              src={three_image}
+            />
+            <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col justify-end p-6">
+              <h3 className="text-white text-2xl font-bold text-shadow-custom">
+                Green Somalia
+              </h3>
+              <p className="text-white text-sm text-shadow-custom mt-1">
+                Combating Climate Change with Reforestation
+              </p>
+            </div>
+          </div>
+          <div className="relative rounded-2xl overflow-hidden col-span-1 lg:col-span-1 lg:row-span-1">
+            <img
+              alt="Doctor taking a patient's blood pressure"
+              className="w-full h-full object-cover"
+              src={four_image}
+            />
+            <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col justify-end p-6">
+              <h3 className="text-white text-2xl font-bold text-shadow-custom">
+                Healthy Futures
+              </h3>
+              <p className="text-white text-sm text-shadow-custom mt-1">
+                Strengthening Healthcare in Remote Villages
+              </p>
+            </div>
+          </div>
+          <div className="relative rounded-2xl overflow-hidden col-span-1 lg:row-span-1">
+            <img
+              alt="Close-up of a plant with berries"
+              className="w-full h-full object-cover"
+              src={five_image}
+            />
+            <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col justify-end p-6">
+              <h3 className="text-white text-2xl font-bold text-shadow-custom">
+                Educate to Elevate
+              </h3>
+              <p className="text-white text-sm text-shadow-custom mt-1">
+                Breaking Barriers Through Access to Quality Education
+              </p>
             </div>
           </div>
         </div>

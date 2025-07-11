@@ -1,11 +1,13 @@
-import Navbar from "./Navbar/Navbar";
 import { useEffect, useState } from "react";
 import { Product } from "@generated/index";
 import { Trash2 } from "lucide-react";
+import Navbar from "./Navbar/Navbar";
 
 const CartPage = () => {
   const [cartItems, setCartItems] = useState<Product[]>([]);
   const [quantity, setQuantity] = useState(1);
+
+  const totalPrice = cartItems.reduce((sum, product) => sum + product.Price, 0);
 
   useEffect(() => {
     const savedCart = JSON.parse(localStorage.getItem("cartitem") || "[]");
@@ -43,7 +45,7 @@ const CartPage = () => {
             {cartItems.map((item, index) => (
               <div
                 key={index}
-                className="grid grid-cols-5 gap-10 items-center text-gray-800"
+                className="grid grid-cols-5 gap-10 items-center text-gray-800 pb-5"
               >
                 <div>{item.Title}</div>
                 <div>${item.Price}</div>
@@ -69,6 +71,27 @@ const CartPage = () => {
                 />
               </div>
             ))}
+            <div className="w-full  ">
+              <div className="w-[300px] border-t-2 border-t-[#223422]  bg-white flex flex-col gap-5  ml-auto">
+                <div className="w-full flex justify-between">
+                  <p>SubTotal</p>
+                  <p>${totalPrice}</p>
+                </div>
+                {/* <div className="w-full flex justify-between">
+                  <p>Text</p>
+                  <p>$30</p>
+                </div> */}
+                <div className="w-full flex justify-between">
+                  <p>Total</p>
+                  <p>
+                    <p>${totalPrice}</p>
+                  </p>
+                </div>
+                <div className="bg-[#223422] text-white p-4 rounded-4xl">
+                  <button>Proceed to CheckOut</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

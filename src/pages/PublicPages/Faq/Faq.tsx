@@ -1,5 +1,5 @@
 import SectionOne from "./SectionOne";
-import Navbar from "../../../components/Navbar/Navbar";
+import Navbar from "../../../components/Navbar/Navbarbbb";
 import SectionTwo from "./SectionTwo";
 import SectionThree from "./SectionThree";
 import SectionFour from "./SectionFour";

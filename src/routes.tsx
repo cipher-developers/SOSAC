@@ -7,15 +7,12 @@ import Home from "./pages/PublicPages/Home/Home";
 import Register from "./components/Login/Register";
 import Login from "./components/Login/Login";
 import CartPage from "./components/Cartpage";
+import Privircy from "./pages/PublicPages/Privicy-Policies/Privicy";
+import Condition from "./pages/PublicPages/Conditions/Condition";
 const About = lazy(() => import("./pages/PublicPages/About/About"));
 const Product = lazy(() => import("./pages/PublicPages/Products/Product"));
 const Blog = lazy(() => import("./pages/PublicPages/Blog/Blog"));
-const BlogDetails = lazy(
-  () => import("./pages/PublicPages/BlogDetails/BlogDetails")
-);
-const ProductDetails = lazy(
-  () => import("./pages/PublicPages/ProductDetails/ProductDetails")
-);
+
 const Faq = lazy(() => import("./pages/PublicPages/Faq/Faq"));
 
 const ContactUs = lazy(() => import("./pages/PublicPages/Contact/ContactUs"));
@@ -48,8 +45,6 @@ const routes = (): RouteConfig[] => [
   { path: "about", element: withSuspense(<About />) },
   { path: "product", element: withSuspense(<Product />) },
   { path: "blog", element: withSuspense(<Blog />) },
-  { path: "blog-detail/:id", element: withSuspense(<BlogDetails />) },
-  { path: "product-detail/:id", element: withSuspense(<ProductDetails />) },
   { path: "faq", element: withSuspense(<Faq />) },
   { path: "contactus", element: withSuspense(<ContactUs />) },
   { path: "sustainability", element: withSuspense(<Sustainability />) },
@@ -57,6 +52,8 @@ const routes = (): RouteConfig[] => [
   { path: "register", element: withSuspense(<Register />) },
   { path: "login", element: withSuspense(<Login />) },
   { path: "cart", element: withSuspense(<CartPage />) },
+  { path: "privicy", element: withSuspense(<Privircy />) },
+  { path: "condition", element: withSuspense(<Condition />) },
 ];
 
 export default routes;
