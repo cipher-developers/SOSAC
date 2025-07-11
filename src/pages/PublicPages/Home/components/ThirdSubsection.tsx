@@ -1,6 +1,9 @@
-import right_arrow from "../../../../assets/Dashboard/leftt.png";
-import left_arrow from "../../../../assets/Dashboard/arrow.png";
+import right_arrow from "../../../../assets/Dashboard/right.png";
+import left_arrow from "../../../../assets/Dashboard/left.png";
 import header_shop_arrow from "../../../../assets/Dashboard/arrow-right.png";
+import ten from "../../../../assets/Dashboard/10.png";
+import elv from "../../../../assets/Dashboard/11.png";
+import tlv from "../../../../assets/Dashboard/12.png";
 
 // const blogCards = [
 //   {
@@ -54,15 +57,11 @@ const ThirdSubsection = () => {
             </h1>
           </div>
           <div className="hidden md:flex items-center space-x-3">
-            <button className="bg-white border border-gray-300 rounded-full p-3 text-gray-600 hover:bg-gray-100 transition">
-              <span className="material-icons">
-                <img src={right_arrow} alt="" />
-              </span>
+            <button className="bg-white border  rounded-full p-3 text-gray-600 hover:bg-gray-100 transition">
+              <img src={right_arrow} alt="" />
             </button>
             <button className="bg-[#A78A7F] text-white rounded-full p-3 hover:bg-[#93756b] transition">
-              <span className="material-icons">
-                <img src={left_arrow} alt="" />
-              </span>
+              <img src={left_arrow} alt="" />
             </button>
           </div>
         </div>
@@ -71,7 +70,7 @@ const ThirdSubsection = () => {
             <img
               alt="Children gathering around a water source"
               className="w-full h-56 object-cover"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY1qvMRsOroktfrRKVRWhYVlgCeV6n2rwQikaJpow26AWZbO_wW4E-gX9diNk7-g4hN6W8K67SItOSl_kaoxnPf3wd-8lGEA-51c0k9Bb5-lDqi1uC1wbnm0kTtOpW01eKuxu_NtiZ8PIE6lz65ePqeO14ELoye2S4JSON1Pu1rs0UIfR0JUROioWs8DwsFdTApqL50UUOKf9X4l9hMHOjxUu5fzgCFGiMS3DVBFCxhLiNjPsyccs7CKrSkHsa1hZMKAbtbQogahY"
+              src={ten}
             />
             <div className="p-6">
               <h3 className="text-xl font-semibold text-gray-800 mb-2">
@@ -95,7 +94,7 @@ const ThirdSubsection = () => {
             <img
               alt="A health worker examining a child"
               className="w-full h-56 object-cover"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFB90tuOvssn_9Do77Sw0gQkJT2cgLJNaxRbcascFVT6mASV70Tzlk3iPEIYrtLSnhNlG_moL5FY6kA26UimB2pUqoSe8S3vhR0BDAW1ihAoDLPOE_vvGW698VlbgHE6h5styXdImyE79gzhigsUjCBauJVU4GY3PVkWoT9CsHxbVL5QvzYBOBZFBGBQjQ1i0GzXby1OrH5A_pVtc5fkv8D0vkFFkm01n-besA0NvEY80OjhD2WoDCDVrD6vZMBYUtf9T0byUzKEc"
+              src={elv}
             />
             <div className="p-6">
               <h3 className="text-xl font-semibold text-gray-800 mb-2">
@@ -119,7 +118,7 @@ const ThirdSubsection = () => {
             <img
               alt="Excited children in a classroom setting"
               className="w-full h-56 object-cover"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY1qvMRsOroktfrRKVRWhYVlgCeV6n2rwQikaJpow26AWZbO_wW4E-gX9diNk7-g4hN6W8K67SItOSl_kaoxnPf3wd-8lGEA-51c0k9Bb5-lDqi1uC1wbnm0kTtOpW01eKuxu_NtiZ8PIE6lz65ePqeO14ELoye2S4JSON1Pu1rs0UIfR0JUROioWs8DwsFdTApqL50UUOKf9X4l9hMHOjxUu5fzgCFGiMS3DVBFCxhLiNjPsyccs7CKrSkHsa1hZMKAbtbQogahY"
+              src={tlv}
             />
             <div className="p-6">
               <h3 className="text-xl font-semibold text-gray-800 mb-2">

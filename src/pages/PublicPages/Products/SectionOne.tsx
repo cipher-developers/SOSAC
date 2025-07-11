@@ -1,6 +1,5 @@
 // import React from 'react'
 import Topbanner from "../../../assets/Product_img/Banner.svg";
-import header_top_img from "../../../assets/Ellipse 1.svg";
 
 const SectionOne = () => {
   return (
@@ -9,7 +8,7 @@ const SectionOne = () => {
         <div className="bg-[#223422] w-full h-[120px]"></div>
         <div>
           <img
-            src={header_top_img}
+            src=""
             className="h-[344.73px] absolute top-[-95.73px] right-0 "
             alt=""
           />

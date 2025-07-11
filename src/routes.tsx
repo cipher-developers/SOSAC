@@ -9,17 +9,13 @@ import Login from "./components/Login/Login";
 import CartPage from "./components/Cartpage";
 import Privircy from "./pages/PublicPages/Privicy-Policies/Privicy";
 import Condition from "./pages/PublicPages/Conditions/Condition";
+import Newupdates from "./pages/PublicPages/New&Updates/Newupdates";
+import Details from "./pages/PublicPages/Details/Details";
 const About = lazy(() => import("./pages/PublicPages/About/About"));
 const Product = lazy(() => import("./pages/PublicPages/Products/Product"));
 const Blog = lazy(() => import("./pages/PublicPages/Blog/Blog"));
 
-const Faq = lazy(() => import("./pages/PublicPages/Faq/Faq"));
-
 const ContactUs = lazy(() => import("./pages/PublicPages/Contact/ContactUs"));
-const Sustainability = lazy(
-  () => import("./pages/PublicPages/Sustainability/Sustainability")
-);
-const WholeSale = lazy(() => import("./pages/PublicPages/WholeSale/Wholesale"));
 export interface RouteConfig {
   path: string;
   element: ReactNode;
@@ -45,15 +41,14 @@ const routes = (): RouteConfig[] => [
   { path: "about", element: withSuspense(<About />) },
   { path: "product", element: withSuspense(<Product />) },
   { path: "blog", element: withSuspense(<Blog />) },
-  { path: "faq", element: withSuspense(<Faq />) },
   { path: "contactus", element: withSuspense(<ContactUs />) },
-  { path: "sustainability", element: withSuspense(<Sustainability />) },
-  { path: "wholesale", element: withSuspense(<WholeSale />) },
   { path: "register", element: withSuspense(<Register />) },
   { path: "login", element: withSuspense(<Login />) },
   { path: "cart", element: withSuspense(<CartPage />) },
   { path: "privicy", element: withSuspense(<Privircy />) },
   { path: "condition", element: withSuspense(<Condition />) },
+  { path: "newsupdates", element: withSuspense(<Newupdates />) },
+  { path: "details", element: withSuspense(<Details />) },
 ];
 
 export default routes;

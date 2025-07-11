@@ -1,7 +1,3 @@
-// import { useState } from "react"
-// import { Button } from "@/components/ui/button"
-// import { Input } from "@/components/ui/input"
-// import { Textarea } from "@/components/ui/textarea"
 import {
   ArrowRight,
   Instagram,
@@ -16,9 +12,9 @@ const Footer = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Main Contact Section */}
-      <div className="container mx-auto w-auto  px-4 py-16 relative">
+      <div className="container mx-auto w-auto px-4 py-32 relative">
         {/* Wrapper with relative positioning */}
-        <div className="bg-gradient-to-br from-amber-700 to-amber-800 rounded-3xl text-white p-10 lg:p-16 relative overflow-hidden">
+        <div className="bg-[#997455] rounded-3xl text-white p-10 lg:p-16 relative">
           {/* Left Text Section */}
           <div className="max-w-2xl">
             <h1 className="text-3xl md:text-4xl font-bold leading-tight">
@@ -41,8 +37,8 @@ const Footer = () => {
           <div className="absolute top-4 right-4 w-32 h-32 bg-white/10 rounded-full z-0" />
           <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-white/5 rounded-full z-0" />
 
-          {/* Form Container - Positioned Absolutely */}
-          <div className="absolute top-4/5 right-0 transform -translate-y-1/2 bg-white text-gray-800 shadow-lg rounded-2xl p-4 w-full max-w-sm z-10">
+          {/* Form Box - Positioned at bottom right and lifted */}
+          <div className="absolute -bottom-10 right-8 bg-white text-gray-800 shadow-2xl rounded-2xl p-6 w-full max-w-sm z-10">
             <form className="space-y-6">
               <div>
                 <label
@@ -83,7 +79,6 @@ const Footer = () => {
                 </label>
                 <textarea
                   id="message"
-                  // rows="3"
                   placeholder="Your message here..."
                   className="w-full border-0 border-b-2 border-gray-300 focus:border-amber-700 focus:ring-0 bg-transparent py-2 resize-none"
                 />
