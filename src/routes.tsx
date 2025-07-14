@@ -11,9 +11,10 @@ import Privircy from "./pages/PublicPages/Privicy-Policies/Privicy";
 import Condition from "./pages/PublicPages/Conditions/Condition";
 import Newupdates from "./pages/PublicPages/New&Updates/Newupdates";
 import Details from "./pages/PublicPages/Details/Details";
+import Support from "./pages/PublicPages/Support/Support";
+import Impact from "./pages/PublicPages/Impact/Impact";
+import Project from "./pages/PublicPages/Projects/Project";
 const About = lazy(() => import("./pages/PublicPages/About/About"));
-const Product = lazy(() => import("./pages/PublicPages/Products/Product"));
-const Blog = lazy(() => import("./pages/PublicPages/Blog/Blog"));
 
 const ContactUs = lazy(() => import("./pages/PublicPages/Contact/ContactUs"));
 export interface RouteConfig {
@@ -39,8 +40,6 @@ const routes = (): RouteConfig[] => [
   { path: "*", element: <Navigate to="/auth" /> },
   { path: "/", element: <Home /> },
   { path: "about", element: withSuspense(<About />) },
-  { path: "product", element: withSuspense(<Product />) },
-  { path: "blog", element: withSuspense(<Blog />) },
   { path: "contactus", element: withSuspense(<ContactUs />) },
   { path: "register", element: withSuspense(<Register />) },
   { path: "login", element: withSuspense(<Login />) },
@@ -49,6 +48,9 @@ const routes = (): RouteConfig[] => [
   { path: "condition", element: withSuspense(<Condition />) },
   { path: "newsupdates", element: withSuspense(<Newupdates />) },
   { path: "details", element: withSuspense(<Details />) },
+  { path: "support", element: withSuspense(<Support />) },
+  { path: "impact", element: withSuspense(<Impact />) },
+  { path: "project", element: withSuspense(<Project />) },
 ];
 
 export default routes;

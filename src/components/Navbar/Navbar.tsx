@@ -17,15 +17,15 @@ const Navbar = () => {
           <Link className="text-gray-600 hover:text-amber-700" to="about">
             About
           </Link>
-          <a className="text-gray-600 hover:text-amber-700" href="#">
+          <Link className="text-gray-600 hover:text-amber-700" to="project">
             Projects
-          </a>
-          <a className="text-gray-600 hover:text-amber-700" href="#">
+          </Link>
+          <Link className="text-gray-600 hover:text-amber-700" to="support">
             Support Us
-          </a>
-          <a className="text-gray-600 hover:text-amber-700" href="#">
+          </Link>
+          <Link className="text-gray-600 hover:text-amber-700" to="impact">
             Impact
-          </a>
+          </Link>
           <Link className="text-gray-600 hover:text-amber-700" to="newsupdates">
             News &amp; Updates
           </Link>
