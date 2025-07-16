@@ -2,7 +2,7 @@ import banner_img from "../../../assets/Support_img/1.png";
 const Section = () => {
   return (
     <>
-      <div className="relative h-64 md:h-80">
+      <div className="relative h-64 md:h-80 mb-10">
         <img
           alt="Person planting a small tree in rich brown soil"
           className="w-full h-full object-cover"

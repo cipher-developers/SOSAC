@@ -13,12 +13,12 @@ const Header = () => {
             </h1>
           </div>
           <div className="w-full md:w-1/3 text-right md:text-left">
-            <p className="text-gray-600 mb-6">
+            <p className="text-gray-600 mb-15">
               Connecting international support with local solutions to create
               lasting impact.
             </p>
             <a
-              className="inline-flex items-center bg-[#D5C0A9] hover:bg-stone-400 text-gray-800 font-semibold py-3 px-6 rounded-lg shadow-md transition-colors duration-300"
+              className="inline-flex items-center mr-20  bg-[#D5C0A9] hover:bg-stone-400 text-gray-800 font-semibold py-3 px-6 rounded-4xl shadow-md transition-colors duration-300"
               href="#"
             >
               Donate Now

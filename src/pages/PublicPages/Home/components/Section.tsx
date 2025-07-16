@@ -11,7 +11,7 @@ const Section = () => {
         <p className="text-4xl cursive text-gray-800">Ayaan Elmi</p>
         <p className="text-sm text-gray-500 mt-1">Founder &amp; CEO</p>
       </div>
-      <div className="bg-[#99745521] border border-gray-200 rounded-xl p-8">
+      <div className="bg-[#99745521] border border-gray-200 rounded-4xl p-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 ">
           <div className="text-center relative">
             <p className="text-5xl font-bold text-gray-800">15K+</p>

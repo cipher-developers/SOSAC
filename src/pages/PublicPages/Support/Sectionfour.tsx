@@ -22,14 +22,14 @@ const Sectionfour = () => {
             Directly fund a specific initiative (e.g., a well, school, or
             clinic).
           </p>
-          <button className="mt-6 w-[20%] flex gap-5 justify-center bg-amber-200 text-amber-800 text-sm font-semibold py-2 px-4 rounded-full shadow-md hover:bg-amber-300 transition duration-300">
+          <button className="mt-6 w-[14%] mb-10 flex gap-5 justify-center bg-[#D5C0A9] text-black text-sm font-semibold py-2 px-4 rounded-full shadow-md  transition duration-300">
             Browse Projects
             <img src={rightArrow} alt="" />
           </button>
         </div>
         <div className="px-4">
           <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
-            How your <span className="text-amber-500">Support</span> is Used
+            How your <span className="text-[#997455]">Support</span> is Used
           </h2>
           <div className="grid grid-cols-3 gap-2">
             <div className="aspect-square">

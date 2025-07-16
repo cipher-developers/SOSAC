@@ -2,7 +2,6 @@ import React from "react";
 import fst from "../../../assets/Impact_img/4.png";
 import sec from "../../../assets/Impact_img/5.png";
 import trd from "../../../assets/Impact_img/6.png";
-import frt from "../../../assets/Impact_img/7.png";
 import fiv from "../../../assets/Impact_img/8.png";
 import six from "../../../assets/Impact_img/4.png";
 // import sev from "../../../assets/Impact_img/7.png";

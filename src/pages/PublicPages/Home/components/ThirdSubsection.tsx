@@ -4,7 +4,6 @@ import header_shop_arrow from "../../../../assets/Dashboard/arrow-right.png";
 import ten from "../../../../assets/Dashboard/10.png";
 import elv from "../../../../assets/Dashboard/11.png";
 import tlv from "../../../../assets/Dashboard/12.png";
-
 // const blogCards = [
 //   {
 //     img: blog_1,
@@ -104,7 +103,7 @@ const ThirdSubsection = () => {
                 Expanding Sustainable Farming....
               </p>
               <a
-                className="inline-flex items-center text-sm font-medium text-gray-700 border border-gray-300 rounded-full px-4 py-2 hover:bg-gray-100 transition"
+                className="inline-flex items-center text-sm  font-medium text-gray-700 border border-gray-300 rounded-full px-4 py-2 hover:bg-gray-100 transition"
                 href="#"
               >
                 <span className="material-icons text-base mr-2">
