@@ -1,3 +1,5 @@
+import logo_img from "../../../../assets/navbar/logoo.png";
+
 import {
   ArrowRight,
   Instagram,
@@ -10,13 +12,13 @@ import { useState } from "react";
 
 const Footer = () => {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen ">
       {/* Main Contact Section */}
       <div className="container mx-auto w-auto px-4 py-32 relative">
         {/* Wrapper with relative positioning */}
-        <div className="bg-[#997455] rounded-3xl text-white p-10 lg:p-16 relative">
+        <div className="bg-[#997455] rounded-3xl text-white p-10 lg:p-16 relative pt-60 ml-15">
           {/* Left Text Section */}
-          <div className="max-w-2xl">
+          <div className="max-w-2xl hidden md:block">
             <h1 className="text-3xl md:text-4xl font-bold leading-tight">
               Contact our partners
               <br />
@@ -33,12 +35,8 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Decorative Circles */}
-          <div className="absolute top-4 right-4 w-32 h-32 bg-white/10 rounded-full z-0" />
-          <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-white/5 rounded-full z-0" />
-
           {/* Form Box - Positioned at bottom right and lifted */}
-          <div className="absolute -bottom-10 right-8 bg-white text-gray-800 shadow-2xl rounded-2xl p-6 w-full max-w-sm z-10">
+          <div className="absolute -bottom-10 right-8  bg-white text-gray-800 shadow-2xl rounded-2xl p-6 w-full max-w-sm z-10">
             <form className="space-y-6">
               <div>
                 <label
@@ -86,7 +84,7 @@ const Footer = () => {
 
               <button
                 type="submit"
-                className="bg-amber-700 hover:bg-amber-800 text-white px-6 py-3 rounded-full font-medium transition-all"
+                className="bg-[#997455] hover:bg-amber-800 text-white px-6 py-3 rounded-full font-medium transition-all"
               >
                 Join Us Now →
               </button>
@@ -96,14 +94,13 @@ const Footer = () => {
       </div>
 
       {/* Footer Section */}
-      <footer className="bg-white border-t">
+      <footer className="bg-white">
         <div className="container mx-auto px-4 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
-            {/* Logo and Description */}
-            <div className="lg:col-span-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+            {/* Logo */}
+            <div className="sm:col-span-2 lg:col-span-1">
               <div className="flex items-center gap-2 mb-4">
-                {/* <div className="w-8 h-8 bg-gray-800 rounded transform rotate-12"></div> */}
-                <img src="../../../../assets/navbar/logoo.png" alt="" />
+                <img src={logo_img} alt="Logo" />
                 <span className="font-bold text-xl text-gray-800">SOSAC</span>
               </div>
               <p className="text-gray-600 text-sm leading-relaxed">
@@ -117,26 +114,17 @@ const Footer = () => {
               <h3 className="font-semibold text-gray-800 mb-4">About Us</h3>
               <ul className="space-y-3 text-sm text-gray-600">
                 <li>
-                  <a
-                    href="#"
-                    className="hover:text-amber-700 transition-colors"
-                  >
+                  <a href="#" className="hover:text-amber-700">
                     About
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    className="hover:text-amber-700 transition-colors"
-                  >
+                  <a href="#" className="hover:text-amber-700">
                     Projects
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    className="hover:text-amber-700 transition-colors"
-                  >
+                  <a href="#" className="hover:text-amber-700">
                     Donate
                   </a>
                 </li>
@@ -148,26 +136,17 @@ const Footer = () => {
               <h3 className="font-semibold text-gray-800 mb-4">Support</h3>
               <ul className="space-y-3 text-sm text-gray-600">
                 <li>
-                  <a
-                    href="#"
-                    className="hover:text-amber-700 transition-colors"
-                  >
+                  <a href="#" className="hover:text-amber-700">
                     Help Center
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    className="hover:text-amber-700 transition-colors"
-                  >
+                  <a href="#" className="hover:text-amber-700">
                     Support Team
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    className="hover:text-amber-700 transition-colors"
-                  >
+                  <a href="#" className="hover:text-amber-700">
                     Community
                   </a>
                 </li>
@@ -179,26 +158,17 @@ const Footer = () => {
               <h3 className="font-semibold text-gray-800 mb-4">Legal</h3>
               <ul className="space-y-3 text-sm text-gray-600">
                 <li>
-                  <a
-                    href="#"
-                    className="hover:text-amber-700 transition-colors"
-                  >
+                  <a href="#" className="hover:text-amber-700">
                     Security FAQ
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    className="hover:text-amber-700 transition-colors"
-                  >
+                  <a href="#" className="hover:text-amber-700">
                     Term of Use
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    className="hover:text-amber-700 transition-colors"
-                  >
+                  <a href="#" className="hover:text-amber-700">
                     Privacy Policy
                   </a>
                 </li>
@@ -210,26 +180,17 @@ const Footer = () => {
               <h3 className="font-semibold text-gray-800 mb-4">Social</h3>
               <ul className="space-y-3 text-sm text-gray-600">
                 <li>
-                  <a
-                    href="#"
-                    className="hover:text-amber-700 transition-colors"
-                  >
+                  <a href="#" className="hover:text-amber-700">
                     Instagram
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    className="hover:text-amber-700 transition-colors"
-                  >
+                  <a href="#" className="hover:text-amber-700">
                     Facebook
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#"
-                    className="hover:text-amber-700 transition-colors"
-                  >
+                  <a href="#" className="hover:text-amber-700">
                     Twitter
                   </a>
                 </li>
@@ -240,7 +201,7 @@ const Footer = () => {
           {/* Bottom Footer */}
           <div className="border-t mt-12 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <div className="text-xs text-gray-500">
+              <div className="text-xs text-black">
                 <p>© 2024 SOSAC</p>
                 <p className="mt-1">
                   Terms • Accessibility • Sitemap • Privacy • Do not sell my
@@ -252,30 +213,18 @@ const Footer = () => {
                 </p>
               </div>
 
-              {/* Social Icons */}
+              {/* Icons */}
               <div className="flex gap-4">
-                <a
-                  href="#"
-                  className="text-gray-400 hover:text-amber-700 transition-colors"
-                >
+                <a href="#" className="text-black transition-colors">
                   <Instagram className="w-5 h-5" />
                 </a>
-                <a
-                  href="#"
-                  className="text-gray-400 hover:text-amber-700 transition-colors"
-                >
+                <a href="#" className="text-black transition-colors">
                   <Facebook className="w-5 h-5" />
                 </a>
-                <a
-                  href="#"
-                  className="text-gray-400 hover:text-amber-700 transition-colors"
-                >
+                <a href="#" className="text-black transition-colors">
                   <Twitter className="w-5 h-5" />
                 </a>
-                <a
-                  href="#"
-                  className="text-gray-400 hover:text-amber-700 transition-colors"
-                >
+                <a href="#" className="text-black transition-colors">
                   <Youtube className="w-5 h-5" />
                 </a>
               </div>

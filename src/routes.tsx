@@ -13,7 +13,8 @@ import Newupdates from "./pages/PublicPages/New&Updates/Newupdates";
 import Details from "./pages/PublicPages/Details/Details";
 import Support from "./pages/PublicPages/Support/Support";
 import Impact from "./pages/PublicPages/Impact/Impact";
-import Project from "./pages/PublicPages/Projects/Project";
+import Project from "./pages/PublicPages/Project/Project";
+import Projects from "./pages/PublicPages/Projects/Projects";
 const About = lazy(() => import("./pages/PublicPages/About/About"));
 
 const ContactUs = lazy(() => import("./pages/PublicPages/Contact/ContactUs"));
@@ -50,6 +51,7 @@ const routes = (): RouteConfig[] => [
   { path: "details", element: withSuspense(<Details />) },
   { path: "support", element: withSuspense(<Support />) },
   { path: "impact", element: withSuspense(<Impact />) },
+  { path: "projects", element: withSuspense(<Projects />) },
   { path: "project", element: withSuspense(<Project />) },
 ];
 

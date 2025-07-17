@@ -1,20 +1,19 @@
 import React from "react";
 import rightArrow from "../../../assets/Dashboard/arrow-right.png";
+import fst from "../../../assets/Impact_img/2.png";
 
 const Sectiontwo = () => {
   return (
     <div>
-      <div className="w-[80%] m-auto mx-auto p-4">
+      <div className="w-[80%] m-auto mx-auto p-15">
         <div className="flex flex-col md:flex-row items-center md:items-start  w-full">
           {/* Left Side - Image */}
-          <div className="w-full md:w-1/2">
-            <div className="relative">
-              <img
-                alt="A female doctor in a red headscarf and white coat tends to a young patient"
-                className="w-[80%] h-auto rounded-lg"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe_QmOqJy6woYR3cLXjCmP5uuyPLF4jrCapXGDhFrt923SQrCR538jp1P1ma51xfW2Teim09BWnUCx1YduXH_S7kqmyh8zHRMPg2Y5KGzK7YnphFTXa5lHVEFoePOxMW-5Z_pk2tfUaksWnFl_OO4lFeC6UUChqQxMZpFtQPuYHyHvual4oXxlrA_vEqtjHybjXSPwG6Db_-fATLVbigk3Xe8PPhM9wP2qm2zkOzUz0tjxeVewEmbJd4iPkq-ETBgnuWVMg9itJPg"
-              />
-            </div>
+          <div className="md:w-1/2 flex items-center justify-center">
+            <img
+              alt="A young woman in a headscarf holding books and smiling."
+              className="rounded-lg shadow-lg w-[75%] h-[50vh]"
+              src={fst}
+            />
           </div>
 
           {/* Right Side - Text Content */}
@@ -50,8 +49,8 @@ const Sectiontwo = () => {
               </p>
             </div>
 
-            <div className="mt-6 text-center md:text-left">
-              <button className="bg-yellow-100 text-amber-800 font-semibold py-3 px-6 rounded-full inline-flex items-center">
+            <div className="mt-6 text-center md:text-left text-2xl sm:text-small md:text-1xl">
+              <button className="bg-[#D5C0A9] text-black  font-semibold py-3 px-6 rounded-full inline-flex items-center">
                 Support Our Work
                 <span className="material-icons ml-2">
                   <img src={rightArrow} alt="" />

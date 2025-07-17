@@ -1,35 +1,43 @@
-import React from "react";
 import logoImg from "../../assets/navbar/logoo.png";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 const Navbar = () => {
+  const navLinks = [
+    { label: "Home", path: "/" },
+    { label: "About", path: "/about" },
+    { label: "Projects", path: "/projects" },
+    { label: "Support Us", path: "/support" },
+    { label: "Impact", path: "/impact" },
+    { label: "News & Updates", path: "/newsupdates" },
+  ];
+
   return (
     <>
       <nav className="container mx-auto px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center">
-          <img src={logoImg} alt="SOSAC" />
-          <p>SOSAC</p>
+        {/* Logo Section */}
+        <div className="flex items-center space-x-2">
+          <img src={logoImg} alt="SOSAC" className="w-8 h-8" />
+          <p className="font-bold text-lg">SOSAC</p>
         </div>
+
+        {/* Navigation Links */}
         <div className="hidden md:flex items-center space-x-8">
-          <a className="text-amber-700 font-semibold" href="#">
-            Home
-          </a>
-          <Link className="text-gray-600 hover:text-amber-700" to="about">
-            About
-          </Link>
-          <Link className="text-gray-600 hover:text-amber-700" to="project">
-            Projects
-          </Link>
-          <Link className="text-gray-600 hover:text-amber-700" to="support">
-            Support Us
-          </Link>
-          <Link className="text-gray-600 hover:text-amber-700" to="impact">
-            Impact
-          </Link>
-          <Link className="text-gray-600 hover:text-amber-700" to="newsupdates">
-            News &amp; Updates
-          </Link>
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.path}
+              to={link.path}
+              className={({ isActive }) =>
+                isActive
+                  ? "text-amber-700 font-semibold"
+                  : "text-gray-600 hover:text-amber-700"
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
         </div>
+
+        {/* Contact Button */}
         <div className="flex items-center">
           <button className="bg-white border border-black text-black font-semibold py-2 px-6 rounded-full hover:bg-gray-100 transition duration-300">
             Contact Us
