@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import left_arrow from "../../../assets/Group 18.svg";
-import right_arrow from "../../../assets/Group 19.svg";
+
 import { Link } from "react-router-dom";
 import { Blog, BlogService } from "@generated/index";
 import { toast } from "react-toastify";
@@ -107,7 +106,7 @@ const SectionTwo = () => {
           <div className="mb-20 mt-10 flex justify-center lg:justify-end w-full">
             <div className="w-auto min-w-[300px] h-[40px] rounded-[10px] font-Archivo flex items-center justify-center px-3 bg-[#292E25] gap-5">
               <img
-                src={right_arrow}
+                src=""
                 alt="Previous"
                 className={`w-8 h-8 cursor-pointer ${
                   currentPage === 1 ? "opacity-30 cursor-not-allowed" : ""
@@ -132,7 +131,7 @@ const SectionTwo = () => {
                 ))}
               </div>
               <img
-                src={left_arrow}
+                src=""
                 alt="Next"
                 className={`w-8 h-8 cursor-pointer ${
                   currentPage === totalPages

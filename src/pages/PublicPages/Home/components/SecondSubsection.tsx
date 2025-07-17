@@ -1,4 +1,5 @@
 import header_shop_arrow from "../../../../assets/Dashboard/arrow-right.png";
+import branding_img from "../../../../assets/Dashboard/8.jpg";
 
 const SecondSubsection = () => {
   return (
@@ -9,7 +10,7 @@ const SecondSubsection = () => {
             <img
               alt="A group of smiling children"
               className="rounded-3xl w-full h-auto object-cover"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6txxMRE4cUcjNmqRoABKpZC3zMtdk0uggQQUrzxurrwTmxCZdbTzNfTylHGMlajFnb_AReHM_ld703WKoT0pBAJ4_3wk2H9hOHUtfJ-12mNq2zpH52fWZhnQo-ToegoZobCHuz2RAqsqDzjYGTnPoYlWuZOajX_dPhrrlhCLpwx9uN9uOj58wbGjnCxW8C2dQ965NmQF4rzakH8WJv_T2mcuzlI5Ui5MrGLct4qf8ncH7HLbrtuI25PEb_AEb9KcS008RHGBZNfuE"
+              src={branding_img}
             />
           </div>
           <div className="text-left">

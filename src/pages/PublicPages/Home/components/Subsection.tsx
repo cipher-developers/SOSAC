@@ -1,10 +1,8 @@
-import one_image from "../../../../assets/Subsection/Pictures1.png";
-import two_image from "../../../../assets/Subsection/Pictures2.png";
-import three_image from "../../../../assets/Subsection/Pictures3.png";
-import four_image from "../../../../assets/Subsection/Pictures4.png";
-import five_image from "../../../../assets/Subsection/Pictures5.png";
-
-import five_imagess from "./assets/Subsection/Pictures5.png";
+import fst from "../../../../assets/Dashboard/1.jpg";
+import sec from "../../../../assets/Dashboard/2.jpg";
+import trd from "../../../../assets/Dashboard/3.jpg";
+import frt from "../../../../assets/Dashboard/4.png";
+import fiv from "../../../../assets/Dashboard/5.png";
 
 const Sub_section = () => {
   return (
@@ -50,9 +48,9 @@ const Sub_section = () => {
             <img
               alt="Woman selling produce at a market"
               className="w-full h-full object-cover"
-              src="../../../../assets/Subsection/Pictures1.png"
+              src={fst}
             />
-            <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col justify-end p-6">
+            <div className="absolute inset-0  bg-opacity-30 flex flex-col justify-end p-6">
               <h3 className="text-white text-2xl font-bold text-shadow-custom">
                 Harvest Artists
               </h3>
@@ -66,9 +64,9 @@ const Sub_section = () => {
             <img
               alt="Blurry image of a person filling a bucket with water"
               className="w-full h-full object-cover"
-              src={two_image}
+              src={fiv}
             />
-            <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-6">
+            <div className="absolute inset-0  bg-opacity-40 flex flex-col justify-end p-6">
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="w-24 h-24 bg-white bg-opacity-20 rounded-full flex items-center justify-center backdrop-blur-sm border border-white border-opacity-30">
                   <svg
@@ -99,9 +97,9 @@ const Sub_section = () => {
             <img
               alt="Green landscape with trees in Somalia"
               className="w-full h-full object-cover"
-              src={three_image}
+              src={sec}
             />
-            <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col justify-end p-6">
+            <div className="absolute inset-0  bg-opacity-30 flex flex-col justify-end p-6">
               <h3 className="text-white text-2xl font-bold text-shadow-custom">
                 Green Somalia
               </h3>
@@ -114,9 +112,9 @@ const Sub_section = () => {
             <img
               alt="Doctor taking a patient's blood pressure"
               className="w-full h-full object-cover"
-              src={four_image}
+              src={trd}
             />
-            <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col justify-end p-6">
+            <div className="absolute inset-0  bg-opacity-30 flex flex-col justify-end p-6">
               <h3 className="text-white text-2xl font-bold text-shadow-custom">
                 Healthy Futures
               </h3>
@@ -129,9 +127,9 @@ const Sub_section = () => {
             <img
               alt="Close-up of a plant with berries"
               className="w-full h-full object-cover"
-              src={five_image}
+              src={frt}
             />
-            <div className="absolute inset-0 bg-black bg-opacity-30 flex flex-col justify-end p-6">
+            <div className="absolute inset-0  bg-opacity-30 flex flex-col justify-end p-6">
               <h3 className="text-white text-2xl font-bold text-shadow-custom">
                 Educate to Elevate
               </h3>

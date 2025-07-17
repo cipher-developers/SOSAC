@@ -1,15 +1,16 @@
 import React from "react";
+import questionImg from "../../../../assets/Dashboard/backImg.png";
 
 const ForthSubsection = () => {
   return (
     <>
-      <div className="relative w-full max-w-5xl mx-auto rounded-lg overflow-hidden shadow-lg mb-16">
+      <div className="relative w-full max-w-7xl mx-auto rounded-lg overflow-hidden shadow-lg mb-16">
         <img
           alt="A person in a green shirt planting a small tree in reddish-brown soil."
-          className="w-full h-[400px] object-cover"
-          src="../../../../assets/Dashboard/question.png"
+          className="w-full h-[400px] object-cover scale-110 object-bottom"
+          src={questionImg}
         />
-        <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center text-white text-center p-4">
+        <div className="absolute inset-0  bg-opacity-40 flex flex-col items-center justify-center text-white text-center p-4">
           <h1 className="text-4xl md:text-5xl font-bold leading-tight">
             Change a Life with
             <span className="block mt-2">Just One Click</span>
