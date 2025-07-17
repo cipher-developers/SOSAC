@@ -1,6 +1,6 @@
 import React from "react";
-import arrow_right from "../../../assets/Dashboard/arrow-right.png";
 import frt_img from "../../../assets/DetailsImg/1.png"; // Adjust the path as necessary
+import click_img from "../../../assets/DetailsImg/clickarrow.png";
 
 const Sectiontwo = () => {
   return (
@@ -48,7 +48,7 @@ const Sectiontwo = () => {
                       <p className="text-xs text-gray-500">{views}</p>
                     </div>
                     <span className="material-icons text-gray-400 group-hover:text-gray-600">
-                      <img src={arrow_right} alt="" />
+                      <img src={click_img} alt="" />
                     </span>
                   </a>
                 </li>

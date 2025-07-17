@@ -11,17 +11,17 @@ import eig_img from "../../../assets/DetailsImg/8.png";
 const Sectionthree = () => {
   return (
     <>
-      <div className="p-4 md:p-8 w-[80%] m-auto">
+      <div className="p-4 md:p-8 w-[80%] m-auto ">
         <h1 className="text-3xl font-bold mb-8 text-gray-800">
           Recent Updates
         </h1>
-        <div className="relative pl-8">
+        <div className="relative md:pl-8 sm:pl-0">
           <div className="absolute left-4 top-0 bottom-0 w-0.5 " />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="mb-8">
+            <div className="mb-8 ">
               <img
                 alt="Group of women celebrating around a new water well"
-                className="w-full h-48 object-cover rounded-lg mb-4 shadow-md"
+                className="w-full h-48  object-cover rounded-lg mb-4 shadow-md"
                 src={fst_img}
               />
               <h2 className="font-bold text-lg text-gray-800 mb-1">
