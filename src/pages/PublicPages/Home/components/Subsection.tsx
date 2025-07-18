@@ -47,7 +47,7 @@ const Sub_section = () => {
           <div className="relative rounded-2xl overflow-hidden col-span-1 lg:row-span-1">
             <img
               alt="Woman selling produce at a market"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition duration-300 ease-in-out hover:blur-sm hover:brightness-75 cursor-pointer"
               src={fst}
             />
             <div className="absolute inset-0  bg-opacity-30 flex flex-col justify-end p-6">
@@ -63,7 +63,7 @@ const Sub_section = () => {
           <div className="relative rounded-2xl overflow-hidden col-span-1 lg:col-span-1 lg:row-span-2">
             <img
               alt="Blurry image of a person filling a bucket with water"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition duration-300 ease-in-out hover:blur-sm"
               src={fiv}
             />
             <div className="absolute inset-0  bg-opacity-40 flex flex-col justify-end p-6">

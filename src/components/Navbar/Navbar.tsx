@@ -39,7 +39,7 @@ const Navbar = () => {
 
         {/* Contact Button */}
         <div className="flex items-center">
-          <button className="bg-white border border-black text-black font-semibold py-2 px-6 rounded-full hover:bg-gray-100 transition duration-300">
+          <button className="bg-white border hover:border-[#D5C0A9] text-black font-semibold py-2 px-6 rounded-full cursor-pointer  transition duration-300">
             Contact Us
           </button>
         </div>
