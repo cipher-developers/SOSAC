@@ -8,7 +8,7 @@ const Section = () => {
         agriculture, and governance.
       </p>
       <div className="mb-16">
-        <p className="text-4xl cursive text-gray-800">Ayaan Elmi</p>
+        <p className="text-4xl cursive text-gray-800 font-pecita">Ayaan Elmi</p>
         <p className="text-sm text-gray-500 mt-1">Founder &amp; CEO</p>
       </div>
       <div className="bg-[#99745521] border border-gray-200 rounded-4xl p-8">

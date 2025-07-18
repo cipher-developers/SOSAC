@@ -5,13 +5,13 @@ import fst from "../../../assets/Impact_img/2.png";
 const Sectiontwo = () => {
   return (
     <div>
-      <div className="w-[80%] m-auto mx-auto p-15">
+      <div className="max-w-[800px] m-auto mx-auto p-15">
         <div className="flex flex-col md:flex-row items-center md:items-start  w-full">
           {/* Left Side - Image */}
           <div className="md:w-1/2 flex items-center justify-center">
             <img
               alt="A young woman in a headscarf holding books and smiling."
-              className="rounded-lg shadow-lg w-[75%] h-[50vh]"
+              className="rounded-lg shadow-lg lg:w-[100vh] lg:h-[100vh] sm:w-[400px] sm:h-[400px] "
               src={fst}
             />
           </div>
