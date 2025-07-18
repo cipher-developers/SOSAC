@@ -31,12 +31,12 @@
   font-style: normal;
 }
 
-@font-face {
+/* @font-face {
   font-family: "Actor";
   src: url("./assets/fonts/Actor/Actor-Regular.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
-}
+} */
 .radius {
   border-top-left-radius: "24px";
   border-top-right-radius: "24px";
