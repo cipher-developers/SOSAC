@@ -16,10 +16,10 @@ const Footer = () => {
       {/* Main Contact Section */}
       <div className="container mx-auto w-auto px-4 py-32 relative">
         {/* Wrapper with relative positioning */}
-        <div className="bg-[#997455] rounded-3xl text-white p-10 lg:p-16 relative pt-60 ml-15">
+        <div className="bg-[#997455] rounded-5xl text-white p-10 lg:p-16 w-[80%] relative pt-60 ml-15">
           {/* Left Text Section */}
           <div className="max-w-2xl hidden md:block">
-            <h1 className="text-3xl md:text-4xl font-bold leading-tight">
+            <h1 className="text-3xl md:text-4xl text-[Abril Fatface] font-bold leading-tight">
               Contact our partners
               <br />
               to discuss further about
@@ -36,7 +36,7 @@ const Footer = () => {
           </div>
 
           {/* Form Box - Positioned at bottom right and lifted */}
-          <div className="absolute -bottom-10 right-8  bg-white text-gray-800 shadow-2xl rounded-2xl p-6 w-full max-w-sm z-10">
+          <div className="absolute right-[-100px] bottom-[-125px] bg-white text-gray-800 shadow-2xl rounded-2xl p-6 w-full max-w-sm z-10">
             <form className="space-y-6">
               <div>
                 <label
@@ -97,7 +97,7 @@ const Footer = () => {
       <footer className="bg-white">
         <div className="container mx-auto px-4 py-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
-            {/* Logo */}
+            {/* Logo - SOSAC */}
             <div className="sm:col-span-2 lg:col-span-1">
               <div className="flex items-center gap-2 mb-4">
                 <img src={logo_img} alt="Logo" />
@@ -109,99 +109,101 @@ const Footer = () => {
               </p>
             </div>
 
-            {/* About Us */}
-            <div>
-              <h3 className="font-semibold text-gray-800 mb-4">About Us</h3>
-              <ul className="space-y-3 text-sm text-gray-600">
-                <li>
-                  <a href="#" className="hover:text-amber-700">
-                    About
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-amber-700">
-                    Projects
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-amber-700">
-                    Donate
-                  </a>
-                </li>
-              </ul>
-            </div>
+            <div className="flex flex-wrap gap-8 sm:gap-12 w-[80%] m-auto sm:justify-center sm:items-center lg:col-span-4 lg:gap-50">
+              {/* About Us */}
+              <div>
+                <h3 className="font-semibold text-gray-800 mb-4">About Us</h3>
+                <ul className="space-y-3 text-sm text-gray-600">
+                  <li>
+                    <a href="#" className="hover:text-amber-700">
+                      About
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" className="hover:text-amber-700">
+                      Projects
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" className="hover:text-amber-700">
+                      Donate
+                    </a>
+                  </li>
+                </ul>
+              </div>
 
-            {/* Support */}
-            <div>
-              <h3 className="font-semibold text-gray-800 mb-4">Support</h3>
-              <ul className="space-y-3 text-sm text-gray-600">
-                <li>
-                  <a href="#" className="hover:text-amber-700">
-                    Help Center
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-amber-700">
-                    Support Team
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-amber-700">
-                    Community
-                  </a>
-                </li>
-              </ul>
-            </div>
+              {/* Support */}
+              <div>
+                <h3 className="font-semibold text-gray-800 mb-4">Support</h3>
+                <ul className="space-y-3 text-sm text-gray-600">
+                  <li>
+                    <a href="#" className="hover:text-amber-700">
+                      Help Center
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" className="hover:text-amber-700">
+                      Support Team
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" className="hover:text-amber-700">
+                      Community
+                    </a>
+                  </li>
+                </ul>
+              </div>
 
-            {/* Legal */}
-            <div>
-              <h3 className="font-semibold text-gray-800 mb-4">Legal</h3>
-              <ul className="space-y-3 text-sm text-gray-600">
-                <li>
-                  <a href="#" className="hover:text-amber-700">
-                    Security FAQ
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-amber-700">
-                    Term of Use
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-amber-700">
-                    Privacy Policy
-                  </a>
-                </li>
-              </ul>
-            </div>
+              {/* Legal */}
+              <div>
+                <h3 className="font-semibold text-gray-800 mb-4">Legal</h3>
+                <ul className="space-y-3 text-sm text-gray-600">
+                  <li>
+                    <a href="#" className="hover:text-amber-700">
+                      Security FAQ
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" className="hover:text-amber-700">
+                      Terms of Use
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" className="hover:text-amber-700">
+                      Privacy Policy
+                    </a>
+                  </li>
+                </ul>
+              </div>
 
-            {/* Social */}
-            <div>
-              <h3 className="font-semibold text-gray-800 mb-4">Social</h3>
-              <ul className="space-y-3 text-sm text-gray-600">
-                <li>
-                  <a href="#" className="hover:text-amber-700">
-                    Instagram
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-amber-700">
-                    Facebook
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className="hover:text-amber-700">
-                    Twitter
-                  </a>
-                </li>
-              </ul>
+              {/* Social */}
+              <div>
+                <h3 className="font-semibold text-gray-800 mb-4">Social</h3>
+                <ul className="space-y-3 text-sm text-gray-600">
+                  <li>
+                    <a href="#" className="hover:text-amber-700">
+                      Instagram
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" className="hover:text-amber-700">
+                      Facebook
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" className="hover:text-amber-700">
+                      Twitter
+                    </a>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
 
           {/* Bottom Footer */}
           <div className="border-t mt-12 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-              <div className="text-xs text-black">
+              <div className="text-xs text-black text-center md:text-left">
                 <p>© 2024 SOSAC</p>
                 <p className="mt-1">
                   Terms • Accessibility • Sitemap • Privacy • Do not sell my

@@ -22,7 +22,7 @@ const Sectionfour = () => {
             Directly fund a specific initiative (e.g., a well, school, or
             clinic).
           </p>
-          <button className="mt-6 w-[14%] mb-10 flex gap-5 justify-center bg-[#D5C0A9] text-black text-sm font-semibold py-2 px-4 rounded-full shadow-md  transition duration-300">
+          <button className="mt-6 lg:w-[14%] md:w-[30%] mb-10 flex gap-5 justify-center bg-[#D5C0A9] text-black text-sm font-semibold py-2 px-4 rounded-full shadow-md  transition duration-300">
             Browse Projects
             <img src={rightArrow} alt="" />
           </button>

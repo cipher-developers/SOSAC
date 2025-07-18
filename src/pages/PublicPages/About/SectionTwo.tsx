@@ -35,7 +35,7 @@ const SectionTwo = () => {
             <div className="md:w-1/2 flex ">
               <img
                 alt="A young woman in a headscarf holding books and smiling."
-                className="rounded-lg shadow-lg w-[70%]"
+                className="rounded-lg shadow-lg w-full sm:w-full md:w-[70%] sm:mb-10 md:mb-0 lg:mb-0"
                 src={shahram_img}
               />
             </div>
