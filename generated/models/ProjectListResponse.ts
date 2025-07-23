@@ -2,9 +2,9 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { Product } from './Product';
-export type ProductListResponse = {
-    data?: Array<Product>;
+import type { Project } from './Project';
+export type ProjectListResponse = {
+    data?: Array<Project>;
     meta?: {
         pagination?: {
             page?: number;

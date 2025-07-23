@@ -4,8 +4,7 @@ import { lazy, Suspense } from "react";
 import { Navigate } from "react-router-dom";
 
 import Home from "./pages/PublicPages/Home/Home";
-import Register from "./components/Login/Register";
-import Login from "./components/Login/Login";
+
 import CartPage from "./components/Cartpage";
 import Privircy from "./pages/PublicPages/Privicy-Policies/Privicy";
 import Condition from "./pages/PublicPages/Conditions/Condition";
@@ -42,13 +41,12 @@ const routes = (): RouteConfig[] => [
   { path: "/", element: <Home /> },
   { path: "about", element: withSuspense(<About />) },
   { path: "contactus", element: withSuspense(<ContactUs />) },
-  { path: "register", element: withSuspense(<Register />) },
-  { path: "login", element: withSuspense(<Login />) },
+
   { path: "cart", element: withSuspense(<CartPage />) },
   { path: "privicy", element: withSuspense(<Privircy />) },
   { path: "condition", element: withSuspense(<Condition />) },
   { path: "newsupdates", element: withSuspense(<Newupdates />) },
-  { path: "details", element: withSuspense(<Details />) },
+  { path: "details/:documentId", element: withSuspense(<Details />) },
   { path: "support", element: withSuspense(<Support />) },
   { path: "impact", element: withSuspense(<Impact />) },
   { path: "projects", element: withSuspense(<Projects />) },

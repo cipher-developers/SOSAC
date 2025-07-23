@@ -2,13 +2,13 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { BlogListResponse } from '../models/BlogListResponse';
-import type { BlogRequest } from '../models/BlogRequest';
-import type { BlogResponse } from '../models/BlogResponse';
+import type { ProjectListResponse } from '../models/ProjectListResponse';
+import type { ProjectRequest } from '../models/ProjectRequest';
+import type { ProjectResponse } from '../models/ProjectResponse';
 import type { CancelablePromise } from '../core/CancelablePromise';
 import { OpenAPI } from '../core/OpenAPI';
 import { request as __request } from '../core/request';
-export class BlogService {
+export class ProjectService {
     /**
      * @param sort Sort by attributes ascending (asc) or descending (desc)
      * @param paginationWithCount Return page/pageSize (default: true)
@@ -20,10 +20,10 @@ export class BlogService {
      * @param populate Relations to return
      * @param filters Filters to apply
      * @param locale Locale to apply
-     * @returns BlogListResponse OK
+     * @returns ProjectListResponse OK
      * @throws ApiError
      */
-    public static getBlogs(
+    public static getProjects(
         sort?: string,
         paginationWithCount?: boolean,
         paginationPage?: number,
@@ -34,10 +34,10 @@ export class BlogService {
         populate?: string,
         filters?: Record<string, any>,
         locale?: string,
-    ): CancelablePromise<BlogListResponse> {
+    ): CancelablePromise<ProjectListResponse> {
         return __request(OpenAPI, {
             method: 'GET',
-            url: '/blogs',
+            url: '/projects',
             query: {
                 'sort': sort,
                 'pagination[withCount]': paginationWithCount,
@@ -61,15 +61,15 @@ export class BlogService {
     }
     /**
      * @param requestBody
-     * @returns BlogResponse OK
+     * @returns ProjectResponse OK
      * @throws ApiError
      */
-    public static postBlogs(
-        requestBody: BlogRequest,
-    ): CancelablePromise<BlogResponse> {
+    public static postProjects(
+        requestBody: ProjectRequest,
+    ): CancelablePromise<ProjectResponse> {
         return __request(OpenAPI, {
             method: 'POST',
-            url: '/blogs',
+            url: '/projects',
             body: requestBody,
             mediaType: 'application/json',
             errors: {
@@ -83,15 +83,15 @@ export class BlogService {
     }
     /**
      * @param id
-     * @returns BlogResponse OK
+     * @returns ProjectResponse OK
      * @throws ApiError
      */
-    public static getBlogsId(
+    public static getProjectsId(
         id: number,
-    ): CancelablePromise<BlogResponse> {
+    ): CancelablePromise<ProjectResponse> {
         return __request(OpenAPI, {
             method: 'GET',
-            url: '/blogs/{id}',
+            url: '/projects/{id}',
             path: {
                 'id': id,
             },
@@ -107,16 +107,16 @@ export class BlogService {
     /**
      * @param id
      * @param requestBody
-     * @returns BlogResponse OK
+     * @returns ProjectResponse OK
      * @throws ApiError
      */
-    public static putBlogsId(
+    public static putProjectsId(
         id: number,
-        requestBody: BlogRequest,
-    ): CancelablePromise<BlogResponse> {
+        requestBody: ProjectRequest,
+    ): CancelablePromise<ProjectResponse> {
         return __request(OpenAPI, {
             method: 'PUT',
-            url: '/blogs/{id}',
+            url: '/projects/{id}',
             path: {
                 'id': id,
             },
@@ -136,12 +136,12 @@ export class BlogService {
      * @returns number OK
      * @throws ApiError
      */
-    public static deleteBlogsId(
+    public static deleteProjectsId(
         id: number,
     ): CancelablePromise<number> {
         return __request(OpenAPI, {
             method: 'DELETE',
-            url: '/blogs/{id}',
+            url: '/projects/{id}',
             path: {
                 'id': id,
             },

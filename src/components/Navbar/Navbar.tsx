@@ -17,11 +17,11 @@ const Navbar = () => {
         {/* Logo Section */}
         <div className="flex items-center space-x-2">
           <img src={logoImg} alt="SOSAC" className="w-8 h-8" />
-          <p className="font-bold text-lg">SOSAC</p>
+          <p className="font-bold text-lg font-[Helvetica]">SOSAC</p>
         </div>
 
         {/* Navigation Links */}
-        <div className="hidden md:flex items-center space-x-8">
+        <div className="hidden md:flex items-center font-[Helvetica] space-x-8">
           {navLinks.map((link) => (
             <NavLink
               key={link.path}
@@ -39,7 +39,7 @@ const Navbar = () => {
 
         {/* Contact Button */}
         <div className="flex items-center">
-          <button className="bg-white border hover:border-[#D5C0A9] text-black font-semibold py-2 px-6 rounded-full cursor-pointer  transition duration-300">
+          <button className="bg-white border  hover:bg-[#D5C0A9] text-black font-semibold py-2 px-6 rounded-full cursor-pointer  transition duration-300">
             Contact Us
           </button>
         </div>

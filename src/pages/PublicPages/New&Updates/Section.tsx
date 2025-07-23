@@ -9,7 +9,7 @@ const Section = () => {
           src={banner_img}
         />
         <div className="absolute inset-0  bg-opacity-50 flex flex-col justify-center items-center ">
-          <span className="text-white font-bold tracking-wider text-center text-[24px] sm:text-[30px] md:text-6xl">
+          <span className="text-white font-bold font-[Helvetica] tracking-wider text-center text-[24px] sm:text-[30px] md:text-6xl">
             News & Updates
           </span>
 

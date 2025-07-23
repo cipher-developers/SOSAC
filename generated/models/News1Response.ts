@@ -2,9 +2,9 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { Blog } from './Blog';
-export type BlogResponse = {
-    data?: Blog;
+import type { News1 } from './News1';
+export type News1Response = {
+    data?: News1;
     meta?: Record<string, any>;
 };
 

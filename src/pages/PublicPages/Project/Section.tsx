@@ -18,7 +18,7 @@ const Section = () => {
               HOME
             </a>
             <span className="mx-2">&gt;</span>
-            <span className="text-gray-300">Projects</span>
+            <span className="text-gray-300">Project</span>
             <span className="mx-2">&gt;</span>
             <span className="text-gray-300">Water For Life</span>
           </div>

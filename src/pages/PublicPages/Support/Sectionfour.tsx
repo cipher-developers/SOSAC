@@ -9,6 +9,7 @@ import sev from "../../../assets/Support_img/4.png";
 import eig from "../../../assets/Support_img/7.png";
 import nin from "../../../assets/Support_img/4.png";
 import rightArrow from "../../../assets/Dashboard/arrow-right.png";
+import { Link } from "react-router-dom";
 
 const Sectionfour = () => {
   return (
@@ -22,8 +23,8 @@ const Sectionfour = () => {
             Directly fund a specific initiative (e.g., a well, school, or
             clinic).
           </p>
-          <button className="mt-6 lg:w-[14%] md:w-[30%] mb-10 flex gap-5 justify-center bg-[#D5C0A9] text-black text-sm font-semibold py-2 px-4 rounded-full shadow-md  transition duration-300">
-            Browse Projects
+          <button className="mt-6 lg:w-[14%] md:w-[30%] mb-10 flex gap-5 justify-center bg-[#D5C0A9] text-black text-sm font-[Helvetica] py-2 px-4 rounded-full  shadow-lg hover:shadow-[#c2ac97]/60  transition duration-300">
+            <Link to="/projects">Browse Projects</Link>
             <img src={rightArrow} alt="" />
           </button>
         </div>

@@ -43,8 +43,10 @@ const Sectiontwo = () => {
                     href="#"
                   >
                     <div>
-                      <p className="text-xs text-gray-500">Article</p>
-                      <h3 className="font-semibold text-gray-800">{title}</h3>
+                      <p className="text-xs text-[#997455]">Article</p>
+                      <h3 className="font-[Helvetica] text-gray-800">
+                        {title}
+                      </h3>
                       <p className="text-xs text-gray-500">{views}</p>
                     </div>
                     <span className="material-icons text-gray-400 group-hover:text-gray-600">

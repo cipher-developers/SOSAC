@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -24,7 +25,7 @@ const Footer = () => {
               <br />
               to discuss further about
               <br />
-              <span className="text-4xl md:text-5xl font-extrabold mt-2 block">
+              <span className="text-4xl md:text-5xl font-[Helvetica] mt-2 block">
                 Donation in SOMALI!
               </span>
             </h1>
@@ -84,7 +85,7 @@ const Footer = () => {
 
               <button
                 type="submit"
-                className="bg-[#997455] hover:bg-amber-800 text-white px-6 py-3 rounded-full font-medium transition-all"
+                className="inline-flex items-center w-[200px] m-auto justify-center bg-[#997455] hover:bg-stone-400 text-white font-[Helvetica]  py-3 px-6 rounded-full shadow-lg shadow-[#c2ac97]/60 transition duration-300"
               >
                 Join Us Now →
               </button>
@@ -103,26 +104,28 @@ const Footer = () => {
                 <img src={logo_img} alt="Logo" />
                 <span className="font-bold text-xl text-gray-800">SOSAC</span>
               </div>
-              <p className="text-gray-600 text-sm leading-relaxed">
+              <p className="text-gray-600 text-sm font-[Helvetica] leading-relaxed">
                 Every contribution funds clean water, education, and sustainable
                 futures.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-8 sm:gap-12 w-[80%] m-auto sm:justify-center sm:items-center lg:col-span-4 lg:gap-50">
+            <div className="flex flex-wrap gap-8 sm:gap-12 font-[Helvetica] w-[80%] m-auto sm:justify-center sm:items-center lg:col-span-4 lg:gap-50">
               {/* About Us */}
               <div>
-                <h3 className="font-semibold text-gray-800 mb-4">About Us</h3>
+                <h3 className="font-[Helvetica] text-gray-800 mb-4">
+                  About Us
+                </h3>
                 <ul className="space-y-3 text-sm text-gray-600">
                   <li>
-                    <a href="#" className="hover:text-amber-700">
+                    <Link to="about" className="hover:text-amber-700">
                       About
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#" className="hover:text-amber-700">
+                    <Link to="projects" className="hover:text-amber-700">
                       Projects
-                    </a>
+                    </Link>
                   </li>
                   <li>
                     <a href="#" className="hover:text-amber-700">
@@ -134,7 +137,7 @@ const Footer = () => {
 
               {/* Support */}
               <div>
-                <h3 className="font-semibold text-gray-800 mb-4">Support</h3>
+                <h3 className="font-[Helvetica] text-gray-800 mb-4">Support</h3>
                 <ul className="space-y-3 text-sm text-gray-600">
                   <li>
                     <a href="#" className="hover:text-amber-700">
@@ -156,7 +159,7 @@ const Footer = () => {
 
               {/* Legal */}
               <div>
-                <h3 className="font-semibold text-gray-800 mb-4">Legal</h3>
+                <h3 className="font-[Helvetica] text-gray-800 mb-4">Legal</h3>
                 <ul className="space-y-3 text-sm text-gray-600">
                   <li>
                     <a href="#" className="hover:text-amber-700">
@@ -178,7 +181,7 @@ const Footer = () => {
 
               {/* Social */}
               <div>
-                <h3 className="font-semibold text-gray-800 mb-4">Social</h3>
+                <h3 className="font-[Helvetica] text-gray-800 mb-4">Social</h3>
                 <ul className="space-y-3 text-sm text-gray-600">
                   <li>
                     <a href="#" className="hover:text-amber-700">

@@ -1,6 +1,30 @@
-import React from "react";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import fst_img from "../../../assets/DetailsImg/1.png";
+import { toast } from "react-toastify";
+import { News1, News1Service } from "@generated/index";
 const Section = () => {
+  const { documentId } = useParams();
+  const newID = documentId + "?populate=*";
+  console.log(newID);
+  const [news, setNews] = useState<News1 | undefined>(undefined);
+
+  useEffect(() => {
+    if (documentId) {
+      // @ts-ignore
+      News1Service.getNews2Id(newID)
+        .then((el) => {
+          if (el) {
+            setNews(el);
+          }
+        })
+        .catch(() => toast.error("Failed to fetch product"));
+    } else {
+      toast.error("Could not find document id");
+    }
+  }, [documentId]);
+
+  console.log(news);
   return (
     <>
       <img src={fst_img} alt="" className="w-[80%] m-auto rounded-2xl h-120" />
