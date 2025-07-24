@@ -5,7 +5,7 @@ const Section = () => {
       <div className="relative h-64 md:h-80 mb-10">
         <img
           alt="Person planting a small tree in rich brown soil"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover brightness-50"
           src={banner_img}
         />
         <div className="absolute inset-0  bg-opacity-50 flex flex-col justify-center items-center">

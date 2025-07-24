@@ -42,7 +42,7 @@ const Sub_section = () => {
                 sustainable practices.
               </p>
               <Link
-                className="inline-flex items-center w-[200px] m-auto justify-center bg-[#D5C0A9]  text-gray-800 font-semibold py-3 px-6 rounded-full shadow-lg hover:shadow-[#c2ac97]/60 transition duration-300"
+                className="inline-flex items-center w-[200px] m-auto justify-center bg-[#D5C0A9]  text-gray-800 font-[Helvetica] py-3 px-6 rounded-full shadow-lg hover:shadow-[#c2ac97]/60 transition duration-300"
                 to="/projects"
               >
                 View More
@@ -82,11 +82,11 @@ const Sub_section = () => {
               {/* Hover circle with arrow in center */}
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <Link
-                  to="#"
+                  to="/project"
                   className="w-20 h-20 bg-[#d5c0a955] hover:bg-[#997455] backdrop-blur-sm rounded-full flex items-center justify-center border border-white border-opacity-30 transition-colors duration-300 cursor-pointer"
                 >
                   <svg
-                    className="h-8 w-8 text-white"
+                    className="h-8 w-8 text-black"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth={2}

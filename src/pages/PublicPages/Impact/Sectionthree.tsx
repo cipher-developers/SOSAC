@@ -9,7 +9,7 @@ import six from "../../../assets/Impact_img/4.png";
 const Sectionthree = () => {
   return (
     <>
-      <div className="grid grid-cols-2 gap-4 max-w-4xl mx-auto p-4">
+      <div className="grid grid-cols-2 gap-4 max-w-7xl mx-auto p-4">
         <img
           src={fst}
           alt=""

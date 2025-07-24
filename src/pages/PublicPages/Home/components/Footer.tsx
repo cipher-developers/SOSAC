@@ -8,24 +8,26 @@ import {
   Youtube,
 } from "lucide-react";
 
-import { useState } from "react";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
     <div className="min-h-screen ">
       {/* Main Contact Section */}
-      <div className="container mx-auto w-auto px-4 py-32 relative">
+      <div className="container mx-auto w-auto px-4 py-32 relative mr-[5px]">
         {/* Wrapper with relative positioning */}
-        <div className="bg-[#997455] rounded-5xl text-white p-10 lg:p-16 w-[80%] relative pt-60 ml-15">
+        <div className="bg-[#997455] md:bg-[#997455] lg:bg-[#997455] sm:ml-0 rounded-5xl text-white p-10 lg:p-16 w-[80%]  relative  ml-15">
           {/* Left Text Section */}
-          <div className="max-w-2xl hidden md:block">
-            <h1 className="text-3xl md:text-4xl text-[Abril Fatface] font-bold leading-tight">
+          <div
+            className="max-w-2xl 
+           "
+          >
+            <h1 className="text-3xl md:text-3xl sm:text-[30px] text-[Abril Fatface] font-bold leading-tight">
               Contact our partners
               <br />
               to discuss further about
               <br />
-              <span className="text-4xl md:text-5xl font-[Helvetica] mt-2 block">
+              <span className="text-4xl md:text-4xl sm:text-xl font-[Helvetica] mt-2 block">
                 Donation in SOMALI!
               </span>
             </h1>
@@ -37,7 +39,7 @@ const Footer = () => {
           </div>
 
           {/* Form Box - Positioned at bottom right and lifted */}
-          <div className="absolute right-[-100px] bottom-[-125px] bg-white text-gray-800 shadow-2xl rounded-2xl p-6 w-full max-w-sm z-10">
+          <div className=" right-[-100px] bottom-[-125px] bg-white lg:!absolute  text-gray-800 shadow-2xl rounded-2xl p-6 w-full max-w-sm z-10">
             <form className="space-y-6">
               <div>
                 <label
