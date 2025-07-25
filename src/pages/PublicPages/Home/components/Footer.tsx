@@ -112,7 +112,7 @@ const Footer = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-8 sm:gap-12 font-[Helvetica] w-[80%] m-auto sm:justify-center sm:items-center lg:col-span-4 lg:gap-50">
+            <div className="flex flex-wrap gap-8 sm:gap-12 font-[Helvetica] w-[80%] m-auto sm:justify-center sm:items-center lg:col-span-4 lg:gap-30">
               {/* About Us */}
               <div>
                 <h3 className="font-[Helvetica] text-gray-800 mb-4">

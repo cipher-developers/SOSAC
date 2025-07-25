@@ -201,6 +201,7 @@ export type News1 = {
     };
     Title?: string;
     Paragraph?: string;
+    NewsDetails?: string;
     createdAt?: string;
     updatedAt?: string;
     publishedAt?: string;
@@ -261,6 +262,7 @@ export type News1 = {
         };
         Title?: string;
         Paragraph?: string;
+        NewsDetails?: string;
         createdAt?: string;
         updatedAt?: string;
         publishedAt?: string;

@@ -7,6 +7,7 @@ export type News1Request = {
         NewsPhoto?: (number | string);
         Title?: string;
         Paragraph?: string;
+        NewsDetails?: string;
         locale?: string;
         localizations?: Array<(number | string)>;
     };

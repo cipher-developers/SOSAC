@@ -1,15 +1,21 @@
 import banner2 from "../../../assets/About_img/banner2.png";
+import about_back from "../../../assets/About_img/accent.png";
 const SectionThree = () => {
   return (
     <>
       <div className="max-w-6xl w-full mx-auto p-4 md:p-8">
-        <div className="bg-white rounded-3xl shadow-lg overflow-hidden md:flex">
+        <div className="bg-white  overflow-hidden md:flex">
           <div className="md:w-1/2 relative">
             <div className="p-8 relative z-10">
               <img
                 alt="A young Somali child smiling while putting chocolate sprinkles on cupcakes."
-                className="rounded-3xl w-full h-full object-cover shadow-xl"
+                className="relative rounded-3xl w-full h-full object-cover shadow-xl z-10"
                 src={banner2}
+              />
+              <img
+                src={about_back}
+                alt=""
+                className="absolute top-0 right-0 pt-35"
               />
             </div>
           </div>

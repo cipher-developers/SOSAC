@@ -18,7 +18,7 @@ const Header = () => {
               lasting impact.
             </p>
             <a
-              className="inline-flex items-center w-full m-auto justify-center bg-[#D5C0A9]  text-gray-800 font-semibold py-3 px-6 rounded-full shadow-lg hover:shadow-[#c2ac97]/60 transition duration-300"
+              className="inline-flex items-center w-[300px] m-auto justify-center bg-[#D5C0A9]  text-gray-800 font-semibold py-3 px-6 rounded-full shadow-lg hover:shadow-[#c2ac97]/60 transition duration-300"
               href="#"
             >
               Donate Now

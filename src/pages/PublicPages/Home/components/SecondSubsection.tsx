@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 const SecondSubsection = () => {
   return (
     <>
-      <div className=" mx-auto  flex flex-col md:flex-row items-center justify-center min-h-screen">
+      <div className=" mx-auto  flex flex-col md:flex-row items-center justify-center min-h-[600px]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center max-w-6xl mx-auto">
           <div className="w-full">
             <img

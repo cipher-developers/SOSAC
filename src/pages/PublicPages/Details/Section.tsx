@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import { News1, News1Service } from "@generated/index";
 const Section = () => {
   const { documentId } = useParams();
-  const newID = documentId + "?populate=*";
+  const newID = documentId;
   console.log(newID);
   const [news, setNews] = useState<News1 | undefined>(undefined);
 
@@ -28,6 +28,19 @@ const Section = () => {
   return (
     <>
       <img src={fst_img} alt="" className="w-[80%] m-auto rounded-2xl h-120" />
+
+      {/* {news?.data?.map((el) => (
+        <div key={el.id}>
+          <h2>{el.Title}</h2>
+          <p>{el.Paragraph}</p>
+          <div
+            dangerouslySetInnerHTML={{
+              __html: el.NewsDetails.replace(/\n/g, "<br />"),
+            }}
+          />
+        </div>
+      ))} */}
+
       <div className="container mx-auto p-6">
         <h1 className="text-4xl font-bold mb-4">
           Harvest-Artists Project Boosts Crop Yields by 60%
