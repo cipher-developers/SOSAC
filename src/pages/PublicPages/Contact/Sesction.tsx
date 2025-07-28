@@ -9,8 +9,8 @@ const Section = () => {
           src={banner_img}
         />
         <div className="absolute inset-0  bg-opacity-50 flex flex-col justify-center items-center">
-          <h1 className="text-white text-5xl md:text-6xl font-bold tracking-wider">
-            Terms & Condition{" "}
+          <h1 className="text-white text-5xl md:text-6xl  tracking-wider">
+            CONTACT US
           </h1>
           <div className="flex items-center text-white mt-4 text-sm">
             <a className="hover:text-gray-300" href="#">
