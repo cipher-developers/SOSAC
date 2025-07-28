@@ -120,12 +120,12 @@ const Footer = () => {
                 </h3>
                 <ul className="space-y-3 text-sm text-gray-600">
                   <li>
-                    <Link to="about" className="hover:text-amber-700">
+                    <Link to="/about" className="hover:text-amber-700">
                       About
                     </Link>
                   </li>
                   <li>
-                    <Link to="projects" className="hover:text-amber-700">
+                    <Link to="/projects" className="hover:text-amber-700">
                       Projects
                     </Link>
                   </li>
@@ -174,9 +174,9 @@ const Footer = () => {
                     </a>
                   </li>
                   <li>
-                    <a href="#" className="hover:text-amber-700">
+                    <Link to="/privicy" className="hover:text-amber-700">
                       Privacy Policy
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
