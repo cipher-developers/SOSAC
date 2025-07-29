@@ -2,10 +2,14 @@ import header_shop_arrow from "../../../../assets/Dashboard/arrow-right.png";
 import { useEffect, useState } from "react";
 import { News1, News1Service } from "@generated/index";
 import { Link } from "react-router-dom";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 const ThirdSubsection = () => {
   const [news, setNews] = useState<News1[]>([]);
   const [currentPage, setCurrentPage] = useState(0);
+  const [loading, setLoading] = useState(true);
+
   const itemsPerPage = 3;
 
   useEffect(() => {
@@ -21,6 +25,7 @@ const ThirdSubsection = () => {
     )
       .then((response) => {
         setNews(response.data);
+        setLoading(false);
       })
       .catch((error) => {
         console.error("Error fetching news:", error);
@@ -105,35 +110,49 @@ const ThirdSubsection = () => {
 
       {/* Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {paginatedNews.map((item, index) => (
-          <div
-            key={index}
-            className="bg-white rounded-2xl overflow-hidden flex flex-col"
-          >
-            <img
-              alt="Card Image"
-              className="w-full h-56 object-cover"
-              src={import.meta.env.VITE_APP_API_BASE_URL + item?.NewsPhoto?.url}
-            />
-            <div className="p-6 flex flex-col flex-grow">
-              <h3 className="text-xl font-[Helvetica] text-gray-800 mb-2">
-                {item?.Title}
-              </h3>
-              <p className="text-gray-600 mb-4 flex-grow">{item?.Paragraph}</p>
-              <Link
-                to={`details/${item?.documentId}`}
-                className="inline-flex w-[40%] items-center text-sm font-[Helvetica] text-gray-700 border border-gray-300 rounded-full px-4 py-2 hover:bg-gray-100 transition mt-auto"
+        {loading
+          ? Array(4)
+              .fill()
+              .map((_, index) => (
+                <div key={index} className="p-4  rounded shadow">
+                  <Skeleton height={150} /> {/* image placeholder */}
+                  <Skeleton height={20} width="80%" className="mt-2" />
+                  <Skeleton height={15} width="60%" />
+                </div>
+              ))
+          : paginatedNews.map((item, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-2xl overflow-hidden flex flex-col"
               >
                 <img
-                  src={header_shop_arrow}
-                  alt="arrow"
-                  className="mr-2 w-4 h-4"
+                  alt="Card Image"
+                  className="w-full h-56 object-cover"
+                  src={
+                    import.meta.env.VITE_APP_API_BASE_URL + item?.NewsPhoto?.url
+                  }
                 />
-                Read More
-              </Link>
-            </div>
-          </div>
-        ))}
+                <div className="p-6 flex flex-col flex-grow">
+                  <h3 className="text-xl font-[Helvetica] text-gray-800 mb-2">
+                    {item?.Title}
+                  </h3>
+                  <p className="text-gray-600 mb-4 flex-grow">
+                    {item?.Paragraph}
+                  </p>
+                  <Link
+                    to={`details/${item?.documentId}`}
+                    className="inline-flex w-[40%] items-center text-sm font-[Helvetica] text-gray-700 border border-gray-300 rounded-full px-4 py-2 hover:bg-gray-100 transition mt-auto"
+                  >
+                    <img
+                      src={header_shop_arrow}
+                      alt="arrow"
+                      className="mr-2 w-4 h-4"
+                    />
+                    Read More
+                  </Link>
+                </div>
+              </div>
+            ))}
       </div>
 
       {/* Arrows for mobile */}

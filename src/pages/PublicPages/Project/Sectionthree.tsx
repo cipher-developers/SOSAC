@@ -1,19 +1,13 @@
 import React, { useEffect, useState } from "react";
-import elv_img from "../../../assets/Project_img/11.png";
-import ten_img from "../../../assets/Project_img/10.png";
-import nin_img from "../../../assets/Project_img/9.png";
-import eig_img from "../../../assets/Project_img/8.png";
-import sev_img from "../../../assets/Project_img/7.png";
-import six_img from "../../../assets/Project_img/6.png";
-import fiv_img from "../../../assets/Project_img/5.png";
-import for_img from "../../../assets/Project_img/4.png";
-import thre_img from "../../../assets/Project_img/3.png";
-import two_img from "../../../assets/Project_img/6.png";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
+
 import { ProjectService, Project } from "@generated/index";
 import { toast } from "react-toastify";
 
 const Sectionthree = () => {
   const [projects, setProjects] = React.useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     ProjectService.getProjects(
@@ -29,6 +23,7 @@ const Sectionthree = () => {
       .then((response) => {
         if (response.data?.length) {
           setProjects(response.data);
+          setLoading(false);
         }
       })
       .catch(() => toast.error("Failed to fetch projects"));
@@ -60,20 +55,32 @@ const Sectionthree = () => {
         <section>
           <h2 className="text-3xl font-bold mb-8">Related Projects</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects?.map((item, index) => (
-              <div key={index} className="mb-1">
-                <img
-                  alt="Group of women celebrating around a new water well"
-                  className="w-full h-48 object-cover rounded-lg mb-4 shadow-md"
-                  src={import.meta.env.VITE_APP_API_BASE_URL + item.Photo?.url}
-                />
-                <h2 className="font-bold text-lg text-gray-800 mb-1">
-                  {item.Title || "Update Title"}
-                </h2>
+            {loading
+              ? Array(4)
+                  .fill()
+                  .map((_, index) => (
+                    <div key={index} className="p-4  rounded shadow">
+                      <Skeleton height={150} /> {/* image placeholder */}
+                      <Skeleton height={20} width="80%" className="mt-2" />
+                      <Skeleton height={15} width="60%" />
+                    </div>
+                  ))
+              : projects?.map((item, index) => (
+                  <div key={index} className="mb-1">
+                    <img
+                      alt="Group of women celebrating around a new water well"
+                      className="w-full h-48 object-cover rounded-lg mb-4 shadow-md"
+                      src={
+                        import.meta.env.VITE_APP_API_BASE_URL + item.Photo?.url
+                      }
+                    />
+                    <h2 className="font-bold text-lg text-gray-800 mb-1">
+                      {item.Title || "Update Title"}
+                    </h2>
 
-                <p className="text-xs text-gray-500 mt-1">Ongoing</p>
-              </div>
-            ))}
+                    <p className="text-xs text-gray-500 mt-1">Ongoing</p>
+                  </div>
+                ))}
           </div>
         </section>
       </div>

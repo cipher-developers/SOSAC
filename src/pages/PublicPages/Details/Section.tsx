@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import fst_img from "../../../assets/DetailsImg/1.png";
 import { toast } from "react-toastify";
 import { News1, News1Service } from "@generated/index";
+
 const Section = () => {
   const { documentId } = useParams();
   const newID = documentId;

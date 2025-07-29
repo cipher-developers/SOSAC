@@ -2,9 +2,12 @@ import { useEffect, useState } from "react";
 import { ProjectService, Project } from "@generated/index";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 const Sub_section = () => {
   const [project, setProject] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     ProjectService.getProjects(
@@ -20,6 +23,7 @@ const Sub_section = () => {
       .then((response) => {
         if (response.data?.length) {
           setProject(response.data);
+          setLoading(false);
         }
       })
       .catch(() => toast.error("Failed to fetch products"));
@@ -66,52 +70,66 @@ const Sub_section = () => {
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="mt-12 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
-          {project?.map((item, index) => (
-            <div
-              key={index}
-              className={`group relative rounded-2xl overflow-hidden col-span-1 ${
-                index === 1 ? "lg:row-span-2 lg:col-span-1" : "lg:row-span-1"
-              }`}
-            >
-              <img
-                alt={item.Title || "Project Image"}
-                className="w-full h-full object-cover transition duration-300 ease-in-out group-hover:blur-sm group-hover:brightness-75 cursor-pointer"
-                src={import.meta.env.VITE_APP_API_BASE_URL + item?.Photo?.url}
-              />
-
-              {/* Hover circle with arrow in center */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <Link
-                  to="/project"
-                  className="w-20 h-20 bg-[#d5c0a955] hover:bg-[#997455] backdrop-blur-sm rounded-full flex items-center justify-center border border-white border-opacity-30 transition-colors duration-300 cursor-pointer"
+          {loading
+            ? Array(4)
+                .fill()
+                .map((_, index) => (
+                  <div key={index} className="p-4  rounded shadow">
+                    <Skeleton height={150} /> {/* image placeholder */}
+                    <Skeleton height={20} width="80%" className="mt-2" />
+                    <Skeleton height={15} width="60%" />
+                  </div>
+                ))
+            : project?.map((item, index) => (
+                <div
+                  key={index}
+                  className={`group relative rounded-2xl overflow-hidden col-span-1 ${
+                    index === 1
+                      ? "lg:row-span-2 lg:col-span-1"
+                      : "lg:row-span-1"
+                  }`}
                 >
-                  <svg
-                    className="h-8 w-8 text-black"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M5 12h14m-7-7l7 7-7 7"
-                    />
-                  </svg>
-                </Link>
-              </div>
+                  <img
+                    alt={item.Title || "Project Image"}
+                    className="w-full h-full object-cover transition duration-300 ease-in-out group-hover:blur-sm group-hover:brightness-75 cursor-pointer"
+                    src={
+                      import.meta.env.VITE_APP_API_BASE_URL + item?.Photo?.url
+                    }
+                  />
 
-              {/* Bottom text content */}
-              <div className="absolute inset-0 bg-opacity-30 flex flex-col justify-end p-6">
-                <h3 className="text-white text-2xl font-bold text-shadow-custom">
-                  {item?.Title}
-                </h3>
-                <p className="text-white text-sm text-shadow-custom mt-1">
-                  {item?.Paragraph || item?.Title}
-                </p>
-              </div>
-            </div>
-          ))}
+                  {/* Hover circle with arrow in center */}
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <Link
+                      to="/project"
+                      className="w-20 h-20 bg-[#d5c0a955] hover:bg-[#997455] backdrop-blur-sm rounded-full flex items-center justify-center border border-white border-opacity-30 transition-colors duration-300 cursor-pointer"
+                    >
+                      <svg
+                        className="h-8 w-8 text-black"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M5 12h14m-7-7l7 7-7 7"
+                        />
+                      </svg>
+                    </Link>
+                  </div>
+
+                  {/* Bottom text content */}
+                  <div className="absolute inset-0 bg-opacity-30 flex flex-col justify-end p-6">
+                    <h3 className="text-white text-2xl font-bold text-shadow-custom">
+                      {item?.Title}
+                    </h3>
+                    <p className="text-white text-sm text-shadow-custom mt-1">
+                      {item?.Paragraph || item?.Title}
+                    </p>
+                  </div>
+                </div>
+              ))}
         </div>
       </div>
     </>
