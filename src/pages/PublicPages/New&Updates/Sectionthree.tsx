@@ -1,12 +1,4 @@
 import { useEffect, useState } from "react";
-import fst_img from "../../../assets/DetailsImg/1.png";
-import sec_img from "../../../assets/DetailsImg/2.png";
-import trd_img from "../../../assets/DetailsImg/3.png";
-import frt_img from "../../../assets/DetailsImg/4.png";
-import fiv_img from "../../../assets/DetailsImg/5.png";
-import six_img from "../../../assets/DetailsImg/6.png";
-import sev_img from "../../../assets/DetailsImg/7.png";
-import eig_img from "../../../assets/DetailsImg/8.png";
 
 import { RecentNewsUpdate, RecentNewsUpdateService } from "@generated/index";
 
@@ -47,7 +39,7 @@ const Sectionthree = () => {
               <img
                 alt="Group of women celebrating around a new water well"
                 className="w-full h-48 object-cover rounded-lg mb-4 shadow-md"
-                src={"http://localhost:1337" + item.Img?.url}
+                src={import.meta.env.VITE_APP_API_BASE_URL + item.Img?.url}
               />
               <h2 className="font-bold text-lg text-gray-800 mb-1">
                 {item.Title || "Update Title"}

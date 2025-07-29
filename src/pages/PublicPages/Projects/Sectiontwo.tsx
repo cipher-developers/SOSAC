@@ -57,7 +57,7 @@ const Sectiontwo = () => {
                 }`}
               >
                 <img
-                  src={"http://localhost:1337" + item?.Photo?.url}
+                  src={import.meta.env.VITE_APP_API_BASE_URL + item?.Photo?.url}
                   alt={item?.Title || "Project Image"}
                   className="w-full h-full object-cover rounded-lg"
                 />

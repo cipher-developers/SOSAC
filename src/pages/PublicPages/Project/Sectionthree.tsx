@@ -65,7 +65,7 @@ const Sectionthree = () => {
                 <img
                   alt="Group of women celebrating around a new water well"
                   className="w-full h-48 object-cover rounded-lg mb-4 shadow-md"
-                  src={"http://localhost:1337" + item.Photo?.url}
+                  src={import.meta.env.VITE_APP_API_BASE_URL + item.Photo?.url}
                 />
                 <h2 className="font-bold text-lg text-gray-800 mb-1">
                   {item.Title || "Update Title"}

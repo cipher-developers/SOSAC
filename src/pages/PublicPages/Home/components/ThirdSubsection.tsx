@@ -113,7 +113,7 @@ const ThirdSubsection = () => {
             <img
               alt="Card Image"
               className="w-full h-56 object-cover"
-              src={"http://localhost:1337" + item?.NewsPhoto?.url}
+              src={import.meta.env.VITE_APP_API_BASE_URL + item?.NewsPhoto?.url}
             />
             <div className="p-6 flex flex-col flex-grow">
               <h3 className="text-xl font-[Helvetica] text-gray-800 mb-2">
