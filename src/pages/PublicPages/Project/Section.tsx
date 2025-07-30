@@ -24,33 +24,6 @@ const Section = () => {
           </div>
         </div>
       </div>
-      <div className="w-[80%] m-auto mx-auto p-4">
-        <header className="text-center my-8">
-          <h1 className="text-4xl font-bold text-gray-900">
-            Water for Life: Sustainable
-          </h1>
-          <h2 className="text-3xl text-yellow-700 italic">
-            Water Access in Somalia
-          </h2>
-        </header>
-        <main>
-          <div className="mb-8">
-            <img
-              alt="Hands cupping water from a tap into an orange bucket."
-              className="w-[70%] h-[40vh] object-cover rounded-lg mx-auto"
-              src={sec_img}
-            />
-          </div>
-          <p className="text-base text-gray-700 w-[50%] m-auto leading-relaxed text-center">
-            The water crisis in Somalia is dire, with many communities suffering
-            from prolonged droughts. <span className="font-bold">SOSAC</span>{" "}
-            addresses this by constructing wells, implementing rainwater
-            harvesting systems, and providing hygiene education. Our long-term
-            goal is to ensure sustainability and community ownership of these
-            resources.
-          </p>
-        </main>
-      </div>
     </>
   );
 };
