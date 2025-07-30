@@ -7,12 +7,12 @@ const Sectiontwo = () => {
   return (
     <>
       <div className="container mx-auto p-6">
-        <div className="bg-white rounded-3xl shadow-lg overflow-hidden mb-8">
+        <div className="bg-white  overflow-hidden mb-8">
           <div className="md:flex md:flex-row-reverse">
             <div className="md:w-1/2">
               <img
                 alt="Dry cracked riverbed stretching into the distance"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover rounded-3xl shadow-lg"
                 src={fst}
               />
             </div>
@@ -26,7 +26,7 @@ const Sectiontwo = () => {
                 water solutions.
               </p>
               <a
-                className="inline-flex items-center justify-center px-6 py-3 bg-[#D5C0A9] text-gray-800 font-medium rounded-full hover:bg-amber-300 transition-colors self-start"
+                className="inline-flex items-center justify-center w-[300px] px-6 py-3 bg-[#D5C0A9] text-gray-800 font-medium rounded-full shadow-lg hover:shadow-[#c2ac97]/60 transition duration-300"
                 href="#"
               >
                 Donate Now
@@ -37,12 +37,12 @@ const Sectiontwo = () => {
             </div>
           </div>
         </div>
-        <div className="bg-white rounded-3xl shadow-lg overflow-hidden mb-8">
+        <div className="bg-white  overflow-hidden mb-8">
           <div className="md:flex">
             <div className="md:w-1/2">
               <img
                 alt="Hands cupped under a spigot catching clean water pouring into an orange bucket"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover rounded-3xl shadow-lg"
                 src={sec}
               />
             </div>
@@ -56,7 +56,7 @@ const Sectiontwo = () => {
                 maintenance.
               </p>
               <a
-                className="inline-flex items-center justify-center px-6 py-3 bg-[#D5C0A9] text-gray-800 font-medium rounded-full hover:bg-stone-300 transition-colors self-start"
+                className="inline-flex items-center w-[300px] justify-center px-6 py-3 bg-[#D5C0A9] text-gray-800 font-medium rounded-full  shadow-lg hover:shadow-[#c2ac97]/60 transition duration-300"
                 href="#"
               >
                 Contact Us
@@ -68,7 +68,7 @@ const Sectiontwo = () => {
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-stone-50 p-6 rounded-2xl">
+          <div className="bg-[#99745512] p-6 rounded-2xl">
             <div className="flex justify-between items-start mb-2">
               <p className="text-sm text-gray-500">Wells Built</p>
               <span className="material-icons text-gray-400">
@@ -78,7 +78,7 @@ const Sectiontwo = () => {
             <p className="text-4xl font-bold text-gray-800">12</p>
             <p className="text-sm text-[#997455]">+20%</p>
           </div>
-          <div className="bg-stone-50 p-6 rounded-2xl">
+          <div className="bg-[#99745512] p-6 rounded-2xl">
             <div className="flex justify-between items-start mb-2">
               <p className="text-sm text-gray-500">Beneficiaries</p>
               <span className="material-icons text-gray-400">
@@ -89,7 +89,7 @@ const Sectiontwo = () => {
             <p className="text-4xl font-bold text-gray-800">5,000+</p>
             <p className="text-sm text-[#997455]">+30%</p>
           </div>
-          <div className="bg-stone-50 p-6 rounded-2xl">
+          <div className="bg-[#99745512] p-6 rounded-2xl">
             <div className="flex justify-between items-start mb-2">
               <p className="text-sm text-gray-500">Regions Served</p>
               <span className="material-icons text-gray-400">
@@ -100,7 +100,7 @@ const Sectiontwo = () => {
             <p className="text-4xl font-bold text-gray-800">3</p>
             <p className="text-sm text-[#997455]">+50%</p>
           </div>
-          <div className="bg-stone-50 p-6 rounded-2xl">
+          <div className="bg-[#99745512] p-6 rounded-2xl">
             <div className="flex justify-between items-start mb-2">
               <p className="text-sm text-gray-500">Project Duration</p>
               <span className="material-icons text-gray-400">

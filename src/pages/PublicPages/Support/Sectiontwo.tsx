@@ -20,13 +20,13 @@ const Sectiontwo = () => {
               Your Support Changes <br />{" "}
               <span className="text-brown-500">Lives in Somalia</span>
             </h1>
-            <h2 className="text-2xl font-semibold text-gray-700 mt-6">
+            <h2 className="text-2xl font-[Helvetica] text-gray-700 mt-6">
               One-Time Donation
             </h2>
             <p className="text-gray-600 mt-2">
               Fund urgent needs like food, medicine, or education.
             </p>
-            <button className="bg-[#D5C0A9] bg-opacity-20 text-black font-semibold py-2 px-6 rounded-full mt-6 inline-flex items-center">
+            <button className="bg-[#D5C0A9] bg-opacity-20 text-black font-[Helvetica] py-2 px-6 rounded-full mt-6 inline-flex items-center shadow-lg hover:shadow-[#c2ac97]/60 transition duration-300">
               Donate Now{" "}
               <span className="material-icons ml-2">
                 <img src={arrowImg} alt="" />
@@ -71,7 +71,7 @@ const Sectiontwo = () => {
                 </p>
               </div>
             </div>
-            <button className="bg-[#D5C0A9] bg-opacity-20 text-black font-semibold py-2 px-6 rounded-full mt-8 inline-flex items-center">
+            <button className="bg-[#D5C0A9]  text-black font-[Helvetica] py-2 px-6 rounded-full mt-8 inline-flex items-center shadow-lg hover:shadow-[#c2ac97]/60 transition duration-300">
               Become a Monthly Donor{" "}
               <span className="material-icons ml-2">
                 {" "}

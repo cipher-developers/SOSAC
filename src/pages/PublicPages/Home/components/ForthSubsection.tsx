@@ -11,7 +11,7 @@ const ForthSubsection = () => {
           src={questionImg}
         />
         <div className="absolute inset-0  bg-opacity-40 flex flex-col items-center justify-center text-white text-center p-4">
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight">
+          <h1 className="text-4xl md:text-5xl font-[Helvetica] font-bold leading-tight">
             Change a Life with
             <span className="block mt-2">Just One Click</span>
           </h1>

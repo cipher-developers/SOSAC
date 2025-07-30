@@ -2,13 +2,13 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { ProductListResponse } from "../models/ProductListResponse";
-import type { ProductRequest } from "../models/ProductRequest";
-import type { ProductResponse } from "../models/ProductResponse";
+import type { RecentNewsUpdateListResponse } from "../models/RecentNewsUpdateListResponse";
+import type { RecentNewsUpdateRequest } from "../models/RecentNewsUpdateRequest";
+import type { RecentNewsUpdateResponse } from "../models/RecentNewsUpdateResponse";
 import type { CancelablePromise } from "../core/CancelablePromise";
 import { OpenAPI } from "../core/OpenAPI";
 import { request as __request } from "../core/request";
-export class ProductService {
+export class RecentNewsUpdateService {
   /**
    * @param sort Sort by attributes ascending (asc) or descending (desc)
    * @param paginationWithCount Return page/pageSize (default: true)
@@ -20,10 +20,10 @@ export class ProductService {
    * @param populate Relations to return
    * @param filters Filters to apply
    * @param locale Locale to apply
-   * @returns ProductListResponse OK
+   * @returns RecentNewsUpdateListResponse OK
    * @throws ApiError
    */
-  public static getProducts(
+  public static getRecentNews(
     sort?: string,
     paginationWithCount?: boolean,
     paginationPage?: number,
@@ -34,10 +34,10 @@ export class ProductService {
     populate?: string,
     filters?: Record<string, any>,
     locale?: string
-  ): CancelablePromise<ProductListResponse> {
+  ): CancelablePromise<RecentNewsUpdateListResponse> {
     return __request(OpenAPI, {
       method: "GET",
-      url: "/products",
+      url: "/recent-news",
       query: {
         sort: sort,
         "pagination[withCount]": paginationWithCount,
@@ -61,15 +61,15 @@ export class ProductService {
   }
   /**
    * @param requestBody
-   * @returns ProductResponse OK
+   * @returns RecentNewsUpdateResponse OK
    * @throws ApiError
    */
-  public static postProducts(
-    requestBody: ProductRequest
-  ): CancelablePromise<ProductResponse> {
+  public static postRecentNews(
+    requestBody: RecentNewsUpdateRequest
+  ): CancelablePromise<RecentNewsUpdateResponse> {
     return __request(OpenAPI, {
       method: "POST",
-      url: "/products",
+      url: "/recent-news",
       body: requestBody,
       mediaType: "application/json",
       errors: {
@@ -83,13 +83,15 @@ export class ProductService {
   }
   /**
    * @param id
-   * @returns ProductResponse OK
+   * @returns RecentNewsUpdateResponse OK
    * @throws ApiError
    */
-  public static getProductsId(id: number): CancelablePromise<ProductResponse> {
+  public static getRecentNewsId(
+    id: number
+  ): CancelablePromise<RecentNewsUpdateResponse> {
     return __request(OpenAPI, {
       method: "GET",
-      url: "/products/{id}",
+      url: "/recent-news/{id}",
       path: {
         id: id,
       },
@@ -105,16 +107,16 @@ export class ProductService {
   /**
    * @param id
    * @param requestBody
-   * @returns ProductResponse OK
+   * @returns RecentNewsUpdateResponse OK
    * @throws ApiError
    */
-  public static putProductsId(
+  public static putRecentNewsId(
     id: number,
-    requestBody: ProductRequest
-  ): CancelablePromise<ProductResponse> {
+    requestBody: RecentNewsUpdateRequest
+  ): CancelablePromise<RecentNewsUpdateResponse> {
     return __request(OpenAPI, {
       method: "PUT",
-      url: "/products/{id}",
+      url: "/recent-news/{id}",
       path: {
         id: id,
       },
@@ -134,10 +136,10 @@ export class ProductService {
    * @returns number OK
    * @throws ApiError
    */
-  public static deleteProductsId(id: number): CancelablePromise<number> {
+  public static deleteRecentNewsId(id: number): CancelablePromise<number> {
     return __request(OpenAPI, {
       method: "DELETE",
-      url: "/products/{id}",
+      url: "/recent-news/{id}",
       path: {
         id: id,
       },

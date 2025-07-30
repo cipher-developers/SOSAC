@@ -1,14 +1,38 @@
-import fst from "../../../../assets/Dashboard/1.jpg";
-import sec from "../../../../assets/Dashboard/2.jpg";
-import trd from "../../../../assets/Dashboard/3.jpg";
-import frt from "../../../../assets/Dashboard/4.png";
-import fiv from "../../../../assets/Dashboard/5.png";
+import { useEffect, useState } from "react";
+import { ProjectService, Project } from "@generated/index";
+import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 const Sub_section = () => {
+  const [project, setProject] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    ProjectService.getProjects(
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      "*"
+    )
+      .then((response) => {
+        if (response.data?.length) {
+          setProject(response.data);
+          setLoading(false);
+        }
+      })
+      .catch(() => toast.error("Failed to fetch products"));
+  }, []);
+
   return (
     <>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className=" pt-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className=" pt-2">
           <div className="flex justify-between items-start flex-wrap">
             <div className="w-full md:w-1/2 mb-6 md:mb-0">
               <h1 className="text-6xl font-bold text-gray-800">
@@ -21,9 +45,9 @@ const Sub_section = () => {
                 An agricultural initiative empowering Somali farmers with
                 sustainable practices.
               </p>
-              <a
-                className="inline-flex  items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-sm text-gray-700 bg-[#D5C0A9] hover:bg-gray-300 transition-colors"
-                href="#"
+              <Link
+                className="inline-flex items-center w-[200px] m-auto justify-center bg-[#D5C0A9]  text-gray-800 font-[Helvetica] py-3 px-6 rounded-full shadow-lg hover:shadow-[#c2ac97]/60 transition duration-300"
+                to="/projects"
               >
                 View More
                 <svg
@@ -39,105 +63,73 @@ const Sub_section = () => {
                     fillRule="evenodd"
                   />
                 </svg>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
+      </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="mt-12 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
-          <div className="relative rounded-2xl overflow-hidden col-span-1 lg:row-span-1">
-            <img
-              alt="Woman selling produce at a market"
-              className="w-full h-full object-cover transition duration-300 ease-in-out hover:blur-sm hover:brightness-75 cursor-pointer"
-              src={fst}
-            />
-            <div className="absolute inset-0  bg-opacity-30 flex flex-col justify-end p-6">
-              <h3 className="text-white text-2xl font-bold text-shadow-custom">
-                Harvest Artists
-              </h3>
-              <p className="text-white text-sm text-shadow-custom mt-1">
-                An agricultural initiative empowering Somali farmers with
-                sustainable practices
-              </p>
-            </div>
-          </div>
-          <div className="relative rounded-2xl overflow-hidden col-span-1 lg:col-span-1 lg:row-span-2">
-            <img
-              alt="Blurry image of a person filling a bucket with water"
-              className="w-full h-full object-cover transition duration-300 ease-in-out hover:blur-sm"
-              src={fiv}
-            />
-            <div className="absolute inset-0  bg-opacity-40 flex flex-col justify-end p-6">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-24 h-24 bg-white bg-opacity-20 rounded-full flex items-center justify-center backdrop-blur-sm border border-white border-opacity-30">
-                  <svg
-                    className="h-10 w-10 text-white"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M5 10l7-7m0 0l7 7m-7-7v18"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                    />
-                  </svg>
+          {loading
+            ? Array(4)
+                .fill()
+                .map((_, index) => (
+                  <div key={index} className="p-4  rounded shadow">
+                    <Skeleton height={150} /> {/* image placeholder */}
+                    <Skeleton height={20} width="80%" className="mt-2" />
+                    <Skeleton height={15} width="60%" />
+                  </div>
+                ))
+            : project?.map((item, index) => (
+                <div
+                  key={index}
+                  className={`group relative rounded-2xl overflow-hidden col-span-1 ${
+                    index === 1
+                      ? "lg:row-span-2 lg:col-span-1"
+                      : "lg:row-span-1"
+                  }`}
+                >
+                  <img
+                    alt={item.Title || "Project Image"}
+                    className="w-full h-full object-cover transition duration-300 ease-in-out group-hover:blur-sm group-hover:brightness-75 cursor-pointer"
+                    src={
+                      import.meta.env.VITE_APP_API_BASE_URL + item?.Photo?.url
+                    }
+                  />
+
+                  {/* Hover circle with arrow in center */}
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <Link
+                      to="/project"
+                      className="w-20 h-20 bg-[#d5c0a955] hover:bg-[#997455] backdrop-blur-sm rounded-full flex items-center justify-center border border-white border-opacity-30 transition-colors duration-300 cursor-pointer"
+                    >
+                      <svg
+                        className="h-8 w-8 text-black"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M5 12h14m-7-7l7 7-7 7"
+                        />
+                      </svg>
+                    </Link>
+                  </div>
+
+                  {/* Bottom text content */}
+                  <div className="absolute inset-0 bg-opacity-30 flex flex-col justify-end p-6">
+                    <h3 className="text-white text-2xl font-bold text-shadow-custom">
+                      {item?.Title}
+                    </h3>
+                    <p className="text-white text-sm text-shadow-custom mt-1">
+                      {item?.Paragraph || item?.Title}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <h3 className="text-white text-2xl font-bold text-shadow-custom">
-                Water for Life
-              </h3>
-              <p className="text-white text-sm text-shadow-custom mt-1">
-                Bringing Clean Water to Drought-Affected Communities
-              </p>
-            </div>
-          </div>
-          <div className="relative rounded-2xl overflow-hidden col-span-1 lg:row-span-1">
-            <img
-              alt="Green landscape with trees in Somalia"
-              className="w-full h-full object-cover"
-              src={sec}
-            />
-            <div className="absolute inset-0  bg-opacity-30 flex flex-col justify-end p-6">
-              <h3 className="text-white text-2xl font-bold text-shadow-custom">
-                Green Somalia
-              </h3>
-              <p className="text-white text-sm text-shadow-custom mt-1">
-                Combating Climate Change with Reforestation
-              </p>
-            </div>
-          </div>
-          <div className="relative rounded-2xl overflow-hidden col-span-1 lg:col-span-1 lg:row-span-1">
-            <img
-              alt="Doctor taking a patient's blood pressure"
-              className="w-full h-full object-cover"
-              src={trd}
-            />
-            <div className="absolute inset-0  bg-opacity-30 flex flex-col justify-end p-6">
-              <h3 className="text-white text-2xl font-bold text-shadow-custom">
-                Healthy Futures
-              </h3>
-              <p className="text-white text-sm text-shadow-custom mt-1">
-                Strengthening Healthcare in Remote Villages
-              </p>
-            </div>
-          </div>
-          <div className="relative rounded-2xl overflow-hidden col-span-1 lg:row-span-1">
-            <img
-              alt="Close-up of a plant with berries"
-              className="w-full h-full object-cover"
-              src={frt}
-            />
-            <div className="absolute inset-0  bg-opacity-30 flex flex-col justify-end p-6">
-              <h3 className="text-white text-2xl font-bold text-shadow-custom">
-                Educate to Elevate
-              </h3>
-              <p className="text-white text-sm text-shadow-custom mt-1">
-                Breaking Barriers Through Access to Quality Education
-              </p>
-            </div>
-          </div>
+              ))}
         </div>
       </div>
     </>

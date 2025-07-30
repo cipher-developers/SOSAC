@@ -5,9 +5,9 @@ const Sectionfour = () => {
     <>
       <div className="w-full mx-auto">
         <div className="text-center py-8">
-          <h1 className="text-3xl font-light text-gray-800">
+          <h1 className="text-3xl font-blod text-black">
             This Month's{" "}
-            <span className="font-normal text-amber-800">Impact</span>
+            <span className="font-normal text-[#997455]">Impact</span>
           </h1>
         </div>
         <div className="bg-[#F2EDE9] py-10">

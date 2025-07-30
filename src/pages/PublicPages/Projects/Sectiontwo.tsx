@@ -1,12 +1,35 @@
-import React from "react";
-import fst from "../../../assets/Projects_img/2.png";
-import sec from "../../../assets/Projects_img/3.png";
-import trd from "../../../assets/Projects_img/4.png";
-import frt from "../../../assets/Projects_img/5.png";
-import fiv from "../../../assets/Projects_img/6.png";
-import six from "../../../assets/Projects_img/7.png";
+import React, { useEffect, useState } from "react";
+import { ProjectService, Project } from "@generated/index";
+import { toast } from "react-toastify";
+import Skeleton from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 const Sectiontwo = () => {
+  const [projects, setProjects] = React.useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    ProjectService.getProjects(
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      "*"
+    )
+      .then((response) => {
+        if (response.data?.length) {
+          setProjects(response.data);
+          setLoading(false);
+        }
+      })
+      .catch(() => toast.error("Failed to fetch projects"));
+  }, []);
+
+  console.log(projects);
+
   return (
     <>
       <div>
@@ -25,101 +48,42 @@ const Sectiontwo = () => {
       </div>
       <div className="w-[80%] mx-auto py-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-          {/* Large Image: spans 2 rows */}
-          <div className="relative row-span-2">
-            <img
-              src={fst}
-              alt="..."
-              className="w-full h-full object-cover rounded-lg"
-            />
-            <div className="absolute bottom-2 left-2 text-white  px-2 py-1 text-sm rounded">
-              <p>Harvest Artists</p>
-              <p>
-                An agricultural initiative empowering Somali farmers with
-                sustainable practices
-              </p>{" "}
-            </div>
-          </div>
+          {loading
+            ? Array(4)
+                .fill()
+                .map((_, index) => (
+                  <div key={index} className="p-4  rounded shadow">
+                    <Skeleton height={150} /> {/* image placeholder */}
+                    <Skeleton height={20} width="80%" className="mt-2" />
+                    <Skeleton height={15} width="60%" />
+                  </div>
+                ))
+            : projects?.map((item, index) => {
+                // Optional logic for layout style
+                const isTall = index === 0 || index === 5;
+                const isWide = index === 3;
 
-          {/* Standard Image */}
-          <div className="relative">
-            <img
-              src={sec}
-              alt="..."
-              className="w-full h-full object-cover rounded-lg"
-            />
-            <div className="absolute bottom-2 left-2 text-white  px-2 py-1 text-sm rounded">
-              <p>Harvest Artists</p>
-              <p>
-                An agricultural initiative empowering Somali farmers with
-                sustainable practices
-              </p>{" "}
-            </div>
-          </div>
-
-          {/* Standard Image */}
-          <div className="relative">
-            <img
-              src={trd}
-              alt="..."
-              className="w-full h-full object-cover rounded-lg"
-            />
-            <div className="absolute bottom-2 left-2 text-white  px-2 py-1 text-sm rounded">
-              <p>Harvest Artists</p>
-              <p>
-                An agricultural initiative empowering Somali farmers with
-                sustainable practices
-              </p>{" "}
-            </div>
-          </div>
-
-          {/* Wide Image - spans 2 columns */}
-          <div className="relative col-span-2">
-            <img
-              src={frt}
-              alt="..."
-              className="w-full h-full object-cover rounded-lg"
-            />
-            <div className="absolute bottom-2 left-2 text-white  px-2 py-1 text-sm rounded">
-              <p>Harvest Artists</p>
-              <p>
-                An agricultural initiative empowering Somali farmers with
-                sustainable practices
-              </p>{" "}
-            </div>
-          </div>
-
-          {/* Standard Image */}
-          <div className="relative">
-            <img
-              src={fiv}
-              alt="..."
-              className="w-full h-full object-cover rounded-lg"
-            />
-            <div className="absolute bottom-2 left-2 text-white  px-2 py-1 text-sm rounded">
-              <p>Harvest Artists</p>
-              <p>
-                An agricultural initiative empowering Somali farmers with
-                sustainable practices
-              </p>{" "}
-            </div>
-          </div>
-
-          {/* Tall Image */}
-          <div className="relative row-span-2">
-            <img
-              src={six}
-              alt="..."
-              className="w-full h-full object-cover rounded-lg"
-            />
-            <div className="absolute bottom-2 left-2 text-white  px-2 py-1 text-sm rounded">
-              <p>Harvest Artists</p>
-              <p>
-                An agricultural initiative empowering Somali farmers with
-                sustainable practices
-              </p>{" "}
-            </div>
-          </div>
+                return (
+                  <div
+                    key={index}
+                    className={`relative ${isTall ? "row-span-2" : ""} ${
+                      isWide ? "col-span-2" : ""
+                    }`}
+                  >
+                    <img
+                      src={
+                        import.meta.env.VITE_APP_API_BASE_URL + item?.Photo?.url
+                      }
+                      alt={item?.Title || "Project Image"}
+                      className="w-full h-full object-cover rounded-lg"
+                    />
+                    <div className="absolute bottom-2 left-2 text-white px-2 py-1 text-sm rounded">
+                      <p className="font-bold">{item?.Title}</p>
+                      <p>{item?.Paragraph}</p>
+                    </div>
+                  </div>
+                );
+              })}
         </div>
       </div>
     </>
