@@ -1,5 +1,5 @@
 import logoImg from "../../assets/navbar/logoo.png";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 const Navbar = () => {
   const navLinks = [
@@ -39,9 +39,11 @@ const Navbar = () => {
 
         {/* Contact Button */}
         <div className="flex items-center">
-          <button className="bg-white border  hover:bg-[#D5C0A9] text-black font-semibold py-2 px-6 rounded-full cursor-pointer  transition duration-300">
-            Contact Us
-          </button>
+          <Link to="/contactus">
+            <button className="bg-white border  hover:bg-[#D5C0A9] text-black font-semibold py-2 px-6 rounded-full cursor-pointer  transition duration-300">
+              Contact Us
+            </button>
+          </Link>
         </div>
       </nav>
     </>
