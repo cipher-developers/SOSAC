@@ -1,7 +1,20 @@
+import { useState } from "react";
 import header_shop_arrow from "../../../../assets/Dashboard/arrow-right.png";
 import dashboard_img from "../../../../assets/Dashboard/Dashboard.png";
+import DonateModal from "../../Payment/DonateModal";
+import { useSearchParams } from "react-router-dom";
+import Successfull from "../../Payment/Successfull";
+import Failed from "../../Payment/Failed";
 
 const Header = () => {
+  const [searchParams] = useSearchParams();
+  const status = searchParams.get("status");
+  console.log(status);
+  const [showmodal, setShowmodal] = useState(false);
+  const toggleModal = (e) => {
+    e.preventDefault(); // prevent default <a> behavior
+    setShowmodal((prev) => !prev); // toggle true/false
+  };
   return (
     <>
       <div className="container mx-auto p-14">
@@ -18,12 +31,17 @@ const Header = () => {
               lasting impact.
             </p>
             <a
-              className="inline-flex items-center w-[300px] m-auto justify-center bg-[#D5C0A9]  text-gray-800 font-semibold py-3 px-6 rounded-full shadow-lg hover:shadow-[#c2ac97]/60 transition duration-300"
               href="#"
+              onClick={toggleModal}
+              className="inline-flex items-center w-[300px] m-auto cursor-pointer justify-center bg-[#D5C0A9] text-gray-800 font-semibold py-3 px-6 rounded-full shadow-lg hover:shadow-[#c2ac97]/60 transition duration-300"
             >
               Donate Now
               <img src={header_shop_arrow} alt="" className="ml-2" />
             </a>
+
+            {showmodal && <DonateModal onClose={toggleModal} />}
+            {status == "success" && <Successfull />}
+            {status == "cancel" && <Failed />}
           </div>
         </div>
         <div className="mt-12">

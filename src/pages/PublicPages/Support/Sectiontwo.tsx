@@ -1,9 +1,21 @@
-import React from "react";
+import React, { useState } from "react";
 import fst from "../../../assets/Support_img/2.png";
 import sec from "../../../assets/Support_img/3.png";
 import arrowImg from "../../../assets/Dashboard/arrow-right.png";
+import { useSearchParams } from "react-router-dom";
+import DonateModal from "../Payment/DonateModal";
+import Successfull from "../Payment/Successfull";
+import Failed from "../Payment/Failed";
 
 const Sectiontwo = () => {
+  const [searchParams] = useSearchParams();
+  const status = searchParams.get("status");
+  console.log(status);
+  const [showmodal, setShowmodal] = useState(false);
+  const toggleModal = (e) => {
+    e.preventDefault(); // prevent default <a> behavior
+    setShowmodal((prev) => !prev); // toggle true/false
+  };
   return (
     <>
       <div className="max-w-6xl mx-auto p-4">
@@ -26,12 +38,18 @@ const Sectiontwo = () => {
             <p className="text-gray-600 mt-2">
               Fund urgent needs like food, medicine, or education.
             </p>
-            <button className="bg-[#D5C0A9] bg-opacity-20 text-black font-[Helvetica] py-2 px-6 rounded-full mt-6 inline-flex items-center shadow-lg hover:shadow-[#c2ac97]/60 transition duration-300">
-              Donate Now{" "}
-              <span className="material-icons ml-2">
-                <img src={arrowImg} alt="" />
-              </span>
-            </button>
+            <a
+              href="#"
+              onClick={toggleModal}
+              className="bg-[#D5C0A9]  text-black font-[Helvetica] py-2 px-6 rounded-full mt-8 inline-flex items-center shadow-lg hover:shadow-[#c2ac97]/60 transition duration-300"
+            >
+              Donate Now
+              <img src={arrowImg} alt="" className="ml-2" />
+            </a>
+
+            {showmodal && <DonateModal onClose={toggleModal} />}
+            {status == "success" && <Successfull />}
+            {status == "cancel" && <Failed />}
           </div>
         </div>
         <div className="grid md:grid-cols-2 gap-8 items-center">
