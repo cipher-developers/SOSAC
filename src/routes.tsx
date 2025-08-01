@@ -50,7 +50,7 @@ const routes = (): RouteConfig[] => [
   { path: "support", element: withSuspense(<Support />) },
   { path: "impact", element: withSuspense(<Impact />) },
   { path: "projects", element: withSuspense(<Projects />) },
-  { path: "project", element: withSuspense(<Project />) },
+  { path: "project/:documentId", element: withSuspense(<Project />) },
 ];
 
 export default routes;

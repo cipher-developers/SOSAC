@@ -98,13 +98,13 @@ const Sub_section = () => {
                   />
 
                   {/* Hover circle with arrow in center */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="absolute  inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <Link
-                      to="/project"
-                      className="w-20 h-20 bg-[#d5c0a955] hover:bg-[#997455] backdrop-blur-sm rounded-full flex items-center justify-center border border-white border-opacity-30 transition-colors duration-300 cursor-pointer"
+                      to={`/project/${item?.documentId}`}
+                      className="w-20 h-20 bg-[#d5c0a955] z-10  hover:bg-[#997455] backdrop-blur-sm rounded-full flex items-center justify-center border border-[#997455] border-opacity-30 transition-colors duration-300 cursor-pointer"
                     >
                       <svg
-                        className="h-8 w-8 text-black"
+                        className="h-10 w-10 stroke-white"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth={2}
