@@ -20,7 +20,7 @@ const DonateModal = ({ onClose }) => {
       const stripe = await stripePromise;
 
       const response = await fetch(
-        "http://localhost:1337/api/payment/checkout",
+        `${import.meta.env.VITE_APP_API_BASE_URL}/api/payment/checkout`,
         {
           method: "POST",
           headers: {
