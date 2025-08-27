@@ -46,6 +46,8 @@ const DonateModal = ({ onClose }) => {
       setIsLoading(false); // stop loading
     }
   };
+  // commenting donate modal for now
+  return <></>;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80 transition duration-300 ease-in-out">
       <div className="bg-white rounded-2xl shadow-lg p-8 max-w-xl w-full relative">
